@@ -216,7 +216,7 @@ details.fold summary{cursor:pointer;font-weight:700;padding:4px 0}
 
 <div class="app">
   <header class="band">
-    <div class="brand"><h1>세계 선거 지도</h1><span class="asof">자료 수집 2026.12.03 · 상태와 D-day는 열어 본 날짜 기준으로 계산됩니다</span></div>
+    <div class="brand"><h1>세계 선거 지도</h1><span class="asof">자료 수집 2026.12.04 · 상태와 D-day는 열어 본 날짜 기준으로 계산됩니다</span></div>
     <div class="tickrow"><span class="onair">속보</span><div class="tickwrap"><div class="tick" id="tick"></div></div></div>
   </header>
 
@@ -344,10 +344,10 @@ const E=[
 
 {id:"gmb",c:"감비아",iso:"GMB",reg:"africa",type:"대선",title:"감비아 대통령 선거",date:"2026-12-05",end:"2026-12-07",ll:[13.45,-16.6],
  sum:"아다마 바로 대통령이 3선에 도전합니다. 선관위가 바로를 포함해 후보 9명을 승인했고(11.16 로이터 보도), 야당은 우사이누 다르보, 탈리브 벤수다 등으로 나뉘어 있습니다. 결선 없이 한 번에 결정합니다.",
- facts:[["투표일","2026.12.05 (토), 단일 투표"],["현직","아다마 바로 (NPP), 3선 도전"],["후보 승인","선관위가 바로 포함 9명 승인 (11.16, 로이터). 이후 2명 사퇴(11.25 기준), 후보 약 7명 남음(보도별 차이, 확인 필요)"],["선거운동","12.03 종료 (Rio Times)"],["주요 후보","바로 (NPP), 다르보 (UDP), 벤수다 (UNITE), 깁바 (무소속), 투라이 (무소속)"],["의회 선거","2027.04.10"],["쟁점","대통령 임기 제한 없는 헌법"]],
+ facts:[["투표일","2026.12.05 (토), 단일 투표"],["현직","아다마 바로 (NPP), 3선 도전"],["후보 승인","선관위가 바로 포함 9명 승인 (11.16, 로이터). 12.1 기준 바로 포함 후보 7명 보도(Kuwait Times), 최종 명단 확인 필요"],["유권자","등록 유권자 110만 명 이상, 임기 5년 (Kuwait Times)"],["선거운동","12.03 종료 (Rio Times)"],["주요 후보","바로 (NPP), 다르보 (UDP), 벤수다 (UNITE), 깁바 (무소속), 투라이 (무소속)"],["의회 선거","2027.04.10"],["쟁점","대통령 임기 제한 없는 헌법"]],
  fc:{note:"예측시장은 현직 바로를 크게 앞세우지만 거래량이 적습니다(아래 예측시장). 야당 분열이 현직에 유리하다는 분석이 있습니다.",bars:[],src:["gmb1","gmbrt"]},
  poll:{head:"CepRass 조사 (10.17~11.1, 1,180명, 투표 의향)",bars:[["바로 (NPP)",37.9,"37.9%"],["다르보 (UDP)",24.2,"24.2%"],["벤수다 (UNITE)",11.3,"11.3%"],["깁바 (무소속)",5.8,"5.8%"],["부동층",11.6,"11.6%"]],note:"예측이 아니라 투표 의향 조사입니다. 응답자 52%는 정부의 공약 이행을 비효과적이라고 평가했습니다 (Rio Times 인용). 7월 조사는 바로 31%였습니다 (AllAfrica).",src:["gmbrt","gmb2"]},
- src:["gmb1","gmb2","gmb3","gmb4","gmbrt"]},
+ src:["gmb1","gmb2","gmb3","gmb4","gmbrt","gmbk"]},
 
 {id:"hti",c:"아이티",iso:"HTI",reg:"americas",type:"대선·총선",title:"아이티 대선·총선",date:"2027-07-18",ll:[18.9,-72.3],
  sum:"선거위원회(CEP)가 10월 28일 새 일정을 공표했습니다. 대선·총선 1차 투표는 2027년 7월 18일, 결선은 지방선거와 함께 2027년 10월 4일입니다(기존 2026년 12월 13일 투표는 치르지 않습니다). 치안 악화가 연기 이유로 거론됩니다.",
@@ -360,8 +360,12 @@ const E=[
 {id:"fji",c:"피지",iso:"FJI",reg:"oceania",type:"총선",title:"피지 총선",date:"2026-12-31",approx:true,ll:[-17.7,178.1],
  sum:"2026년 말에서 2027년 사이로 예상되며 날짜가 정해지지 않았습니다.",facts:[["일정","미확정"]],src:["idea"]},
 
-{id:"zaf",c:"남아프리카공화국",iso:"ZAF",reg:"africa",type:"지방선거",title:"남아공 지방선거",date:"2026-11-30",approx:true,ll:[-29,24],
- sum:"2026년 11월에서 2027년 초 사이로 알려졌습니다. 정확한 투표일은 확인하지 못했으니 선관위 공지를 확인해야 합니다.",facts:[["일정","미확정, 확인 필요"]],src:["zaf"]},
+{id:"zaf",c:"남아프리카공화국",iso:"ZAF",reg:"africa",type:"지방선거",title:"남아공 지방선거",date:"2026-11-04",end:"2026-11-08",ll:[-29,24],
+ sum:"11월 4일에 치러졌고 11월 8일 선관위가 자유롭고 공정했다고 선언했습니다. ANC가 전국 득표 약 32.5%로 1위였지만 역대 최저이고, 어느 대도시에서도 단독 과반을 얻지 못했습니다.",
+ facts:[["투표일","2026.11.04 (관보 공고 8.7)"],["결과 선언","2026.11.08 (선관위)"],["투표율","52% (2021년 45.9%)"],["의회 구도","전체 213개 지방의회 중 72곳만 단독 과반, 127곳은 과반 없음 (SAnews)"]],
+ res:{head:"ANC 1위지만 역대 최저, 대도시 단독 과반 없음",rows:[["정당","득표율 · 의석"],["ANC","약 32.5% · 3,246석"],["DA","약 22.9% · 1,695석"],["MK당","약 9.9% · 785석"],["EFF","588석"],["ActionSA","313석"]],
+  pts:["득표율은 Africanews, 의석은 SAnews(선관위 발표) 기준이며 득표율은 '약'으로 표시한 보도 수치입니다.","ANC는 대도시 8곳 중 요하네스버그·망가웅·버팔로시티 등 4곳에서 1위, DA는 넬슨만델라베이·츠와니 1위와 케이프타운 과반, MK당은 에테퀴니 1위입니다 (Africanews).","대도시 단독 과반이 없어 연립 협상이 필요합니다. 협상 결과는 확인하지 못했습니다(확인 필요)."],src:["zafs","zafa"]},
+ src:["zafs","zafa","zafg","zaf"]},
 
 {id:"nga",c:"나이지리아",iso:"NGA",reg:"africa",type:"대선·총선",title:"나이지리아 대선·국회 선거",date:"2027-01-16",ll:[9.1,7.5],
  sum:"선관위가 일정을 당겼습니다. 대통령과 국회 선거는 2027년 1월 16일, 주지사와 주의회 선거는 2월 6일입니다.",
@@ -400,9 +404,9 @@ const E=[
 
 {id:"isr",c:"이스라엘",iso:"ISR",reg:"mideast",type:"총선",title:"이스라엘 총선",date:"2026-10-27",ll:[31.4,35],
  sum:"리쿠드가 최다 의석을 얻었지만, 헤르조그 대통령이 의원 67명의 추천을 받은 가디 아이젠코트에게 정부 구성을 맡기기로 했습니다(11.7 발표). 네타냐후는 46명 추천에 그쳤고 관리 총리로 남아 있습니다.",
- facts:[["투표일","2026.10.27"],["의석","120석, 과반 61"],["투표율 (잠정)","77.97%"],["정부 구성 시한","11.8 아이젠코트에 위임, 28일 + 최대 14일 연장 (HNGN, 11.16)"]],
+ facts:[["투표일","2026.10.27"],["의석","120석, 과반 61"],["투표율 (잠정)","77.97%"],["정부 구성 시한","11.8 아이젠코트에 위임, 시한 12.6 + 2주 연장 가능 (Al Jazeera, 12.1)"]],
  res:{head:"리쿠드 최다당 (잠정), 블록별 과반은 미정",rows:[["구분","의석"],["리쿠드","27"],["네타냐후 연정 블록 (Al Jazeera)","53"],["아이젠코트 야당 4당 연합","48"],["아랍계 정당 2곳","19"]],
-  pts:["위 수치는 잠정 개표 기준이며 확정 결과와 다를 수 있습니다.","총리 후보로 네타냐후와 가디 아이젠코트가 맞붙었습니다.","아랍계 정당 16석이 연정 구성의 변수입니다.","대통령 헤르조그가 11.4~11.5 각 정당 대표와 협의를 진행했습니다. 리쿠드와 아이젠코트의 야샤르 모두 61석 과반으로 가는 길이 분명하지 않다고 합니다. 총리 지명을 받은 의원은 28일(최대 14일 연장) 안에 연정을 구성해야 합니다 (Jerusalem Post 11.2).","헤르조그는 11.7 아이젠코트를 지명했고 11.8 오후 5시 공식 위임식이 예정됐습니다. 추천은 아이젠코트 67명(아랍계 정당 19석 포함), 네타냐후 46명이며 통일토라유대주의(UTJ) 7명은 추천을 거부했고 샤스(6석)는 네타냐후를 추천했습니다. 아이젠코트는 28일(최대 14일 연장) 안에 61석 연정을 만들어야 하며, 본인과 네타냐후 모두 아랍계 정당과의 연정을 배제했습니다. 연정 구성에 실패하면 재선거를 치릅니다. 네타냐후는 일부 개표 결과에 이의를 제기해 왔고 중앙선거위원회는 선거의 공정성에 문제가 없다고 밝혔습니다 (Al Jazeera 11.6, Fox News 11.7). 11.8 위임식 진행 여부는 확인하지 못했습니다.","최신(11.21 Jerusalem Post 라이브): 의석은 리쿠드 27, 야샤르 21, 비야하드(B'Yachad) 12입니다. 베넷은 리쿠드와 협상 중임을 확인하면서도 네타냐후 밑에서는 일하지 않겠다고 했고, 아이젠코트는 리쿠드 협상단과 하레디 정당 모두와 접촉 중입니다. 두 트랙이 모두 실패하면 12.6 이전에 소수 정부 신임 투표를 준비 중이며, 정부가 끝내 구성되지 않으면 재선거 가능성이 있습니다. 12.2 시점 상황은 확인하지 못했습니다(확인 필요)."],src:["isr1","isr2","jpo","isr3","isr4","isr5","isr6"]},src:["isr1","isr2","jpo","isr3","isr4","isr5","isr6"]},
+  pts:["위 수치는 잠정 개표 기준이며 확정 결과와 다를 수 있습니다.","총리 후보로 네타냐후와 가디 아이젠코트가 맞붙었습니다.","아랍계 정당 16석이 연정 구성의 변수입니다.","대통령 헤르조그가 11.4~11.5 각 정당 대표와 협의를 진행했습니다. 리쿠드와 아이젠코트의 야샤르 모두 61석 과반으로 가는 길이 분명하지 않다고 합니다. 총리 지명을 받은 의원은 28일(최대 14일 연장) 안에 연정을 구성해야 합니다 (Jerusalem Post 11.2).","헤르조그는 11.7 아이젠코트를 지명했고 11.8 오후 5시 공식 위임식이 예정됐습니다. 추천은 아이젠코트 67명(아랍계 정당 19석 포함), 네타냐후 46명이며 통일토라유대주의(UTJ) 7명은 추천을 거부했고 샤스(6석)는 네타냐후를 추천했습니다. 아이젠코트는 28일(최대 14일 연장) 안에 61석 연정을 만들어야 하며, 본인과 네타냐후 모두 아랍계 정당과의 연정을 배제했습니다. 연정 구성에 실패하면 재선거를 치릅니다. 네타냐후는 일부 개표 결과에 이의를 제기해 왔고 중앙선거위원회는 선거의 공정성에 문제가 없다고 밝혔습니다 (Al Jazeera 11.6, Fox News 11.7). 11.8 위임식 진행 여부는 확인하지 못했습니다.","최신(11.21 Jerusalem Post 라이브): 의석은 리쿠드 27, 야샤르 21, 비야하드(B'Yachad) 12입니다. 베넷은 리쿠드와 협상 중임을 확인하면서도 네타냐후 밑에서는 일하지 않겠다고 했고, 아이젠코트는 리쿠드 협상단과 하레디 정당 모두와 접촉 중입니다. 두 트랙이 모두 실패하면 12.6 이전에 소수 정부 신임 투표를 준비 중이며, 정부가 끝내 구성되지 않으면 재선거 가능성이 있습니다. 12.1 Al Jazeera: 아이젠코트가 베넷(비야하드)·라피드(예쉬 아티드)와 연정 합의를 발표했고 이스라엘 우리집 등 3개 정당과도 합의했습니다. 야당 블록 48석(야샤르 21)에 아랍계 정당 19석이 지지 의사를 밝혔으나 연정 참여 여부는 보도에 없고, 정부는 아직 출범하지 않았습니다. 시한은 12.6이며 2주 연장이 가능합니다. 네타냐후와의 거국 정부 협상은 중단됐고, 트럼프 대통령이 아이젠코트와 처음 통화했습니다."],src:["isr7","isr1","isr2","jpo","isr3","isr4","isr5","isr6"]},src:["isr7","isr1","isr2","jpo","isr3","isr4","isr5","isr6"]},
 
 {id:"bgr",c:"불가리아",iso:"BGR",reg:"europe",type:"대선",title:"불가리아 대통령 선거",date:"2026-11-01",ll:[42.7,25.5],
  sum:"현직 일리아나 요토바 대통령이 결선에서 안드레이 규로프를 꺾었습니다. 1차 투표율은 사상 최저였습니다.",
@@ -471,6 +475,7 @@ const S={
   nzap:["AP 뉴질랜드 최종 개표, 중도 신당이 결정권 (11.27)","https://www.ksat.com/news/world/2026/11/27/final-count-in-new-zealands-election-gives-neither-right-nor-left-bloc-enough-seats-for-a-majority/"],
   espinf:["Infobae 스페인 29N 총선 속보 (11.29)","https://www.infobae.com/espana/2026/11/29/elecciones-generales-en-espana-29-n-en-directo-apertura-de-las-mesas-electorales-y-ultima-hora-de-los-candidatos/"],
   espdem:["Demócrata 29N 개표 약 100% 잠정 집계 (11.30)","https://www.democrata.es/politica/congreso-y-senado/el-escrutinio-roza-el-100-pp-y-vox-afianzan-la-mayoria-absoluta-con-185-escanos-y-el-psoe-baja-a-116/"],
+  gmbk:["Kuwait Times: 감비아 토요일 투표, 바로 3선 도전 (12.1)","https://kuwaittimes.com/article/54645/world/gambia-votes-saturday-in-key-test-for-democracy-as-barrow-seeks-3rd-term/"],
   gmbrt:["Rio Times: 바로 '의심 없다', CepRass 조사·폴리마켓 (11.28 갱신)","https://www.riotimesonline.com/gambia-barrow-says-no-doubt-he-wins-december-vote-2026/"],
   espeld:["elDiario.es 29N 총선 개표 속보 (11.29)","https://www.eldiario.es/politica/elecciones-2026-directo-ultima-hora-elecciones-generales-29n_133_13701663.html"],
   espeda:["EDATV 29N 개표 32.7% 시점 결과 (11.29)","https://edatv.news/politica/resultados-elecciones-generales-29n-pp-vox-amplian-mayoria-absoluta-30-escrutado"],
@@ -528,6 +533,9 @@ const S={
   gmb3:["Trust Radio","https://trustradio.com.ng/en/gambia-sets-december-2026-presidential-election-date"],
   idea:["IDEA 선거 추적","https://www.idea.int/democracytracker/elections-list"],
   hti:["ASCOA 중남미 선거 안내","https://www.as-coa.org/content/guide-2026-latin-american-elections"],
+  zafs:["SAnews: 선관위, 지방선거 자유롭고 공정했다고 선언 (11.8)","https://www.sanews.gov.za/index.php/south-africa/iec-declares-lge-2026-free-and-fair"],
+  zafa:["Africanews: ANC 1위지만 역대 최저, 최종 결과 (11.8)","https://www.africanews.com/amp/2026/11/08/anc-leads-south-africas-local-polls-but-records-all-time-election-low-final-results/"],
+  zafg:["남아공 정부: 지방선거 11월 4일 관보 공고 (8.7)","https://www.gov.za/news/media-statements/minister-velenkosini-hlabisa-gazettes-date-2026-local-government-elections-07"],
   zaf:["Wikipedia 2026 선거 목록","https://en.wikipedia.org/wiki/List_of_elections_in_2026"],
   nga:["Nairametrics","https://nairametrics.com/?p=533202"],
   slv:["엘살바도르 선거관리위원회 보도","https://dinero.com.sv/en/breaking_news/tse-officially-presents-the-electoral-calendar-for-the-2027-elections/"],
@@ -535,6 +543,7 @@ const S={
   mex:["Expansión","https://politica.expansion.mx/mexico/2026/08/09/elecciones-2027-calendario-fechas-cargos"],
   bra1:["Rio Times 1차 개표","https://www.riotimesonline.com/brazil-election-results-2026"],
   bra2:["Benin Web TV 결선","https://beninwebtv.bj/en/brazil-lula-re-elected-against-flavio-bolsonaro-in-runoff/"],
+  isr7:["Al Jazeera: 아이젠코트, 베넷·라피드와 연정 합의 (12.1)","https://aljazeera.com/news/2026/12/1/israels-eisenkot-reaches-coalition-deal-with-naftali-bennett-yair-lapid"],
   isr1:["i24NEWS 개표","https://www.i24news.tv/en/news/israel-election-s-2026/final-results"],
   isr2:["Wikipedia 여론조사와 잠정 결과","https://en.wikipedia.org/wiki/Opinion_polling_for_the_2026_Israeli_legislative_election"],
   bgr1:["Wikipedia 불가리아 대선","https://en.wikipedia.org/wiki/2026_Bulgarian_presidential_election"],
@@ -630,7 +639,8 @@ const EASY={
 };
 /* 관련 기사: [출처 키, 한 줄 설명] */
 const NEWS={
- gmb:[["gmbrt","Rio Times: 바로 '의심 없다', CepRass 조사·폴리마켓 82% (11.28 갱신)"],["gmb4","TimesLIVE/로이터: 바로 3선 출마 승인, 후보 9명 (11.16)"]],
+ zaf:[["zafs","SAnews: 선관위, 투표율 52%·ANC 3,246석 (11.8)"],["zafa","Africanews: ANC 약 32.5%, 역대 최저 (11.8)"],["zafg","남아공 정부: 선거일 11월 4일 관보 공고 (8.7)"]],
+ gmb:[["gmbk","Kuwait Times: 바로 3선 도전, 소폭 우세·물가와 정전이 쟁점 (12.1)"],["gmbrt","Rio Times: 바로 '의심 없다', CepRass 조사·폴리마켓 82% (11.28 갱신)"],["gmb4","TimesLIVE/로이터: 바로 3선 출마 승인, 후보 9명 (11.16)"]],
  us:[["scr","Scripps News: 민주당 하원 258석 이상, 미확정 4석 (11.22)"],["ymid","Yahoo: 중간선거 최종 집계, 하원 민주 257석·미결정 7곳 (11.18)"],["akbg","Alaska's News Source: 베기치, 선호순위 집계 끝에 재선 (11.18)"],["fvak","FairVote: 알래스카 하원 베기치 51.4 대 48.6 예비 집계 (11.18)"],["aknews","Alaska's News Source: AP, 펠톨라 승리 선언 (11.17)"],["wral","WRAL/AP: AP가 알래스카 상원을 펠톨라로 선언한 이유 (11.18)"],["dmdk2","Democracy Docket: 펠톨라 1.1만 표 우세, 11.18 선호순위 집계 예정 (11.17)"],["jind","Juneau Independent: 펠톨라 설리번에 10,412표 앞서, 개표 96% (11.13)"],["apub","Alaska Public Media: 격차 3,975표, 11.18 마감 (11.11)"],["fxak","Fox News: 펠톨라 알래스카 상원 격차 2,517표 (11.10)"],["dmdk","Democracy Docket: 콜롬 승리, 하이드스미스 패배 인정 (11.11)"],["wlbt","WLBT: 하이드스미스 '결정을 존중한다' (11.12)"],["t270","270toWin: 미결정 경합 정리, 상원 다수 확정 (11.10)"],["msfp","Mississippi Free Press: 상원 개표 실시간 중계 (11.11)"],["wlrn","WLRN: 오하이오 브라운 승리 (11.3)"],["yhm","Yahoo: AP 집계 의석 현황, 미시시피·알래스카 미결정 (11.7)"],["cnn","CNN: 실시간 중계, 의회 승패 속보"],["cbs","CBS: 하원 개표 결과와 출구조사"],["cnbc","CNBC: 실시간 중계, 트럼프 결과 수용 발언"],["nbc","NBC: 개표 현황과 상원 탈환 보도"],["msnow","MS NOW: 민주당이 양원을 가져가는 흐름 분석"],["fnn","Federal News Network: 상원 예측시장 현황 (10.20)"],["nwk1","Newsweek: 예측시장 속 민주당 기대치 (3월)"],["nwk2","Newsweek: 민주당 양원 승리와 알래스카 상원 접전 (11.4)"],["akp","Alaska Public Media: 알래스카 개표 현황 (11.4)"],["rsn","Reason: 펠톨라 근소 우세, 개표 약 3/4 (11.6)"],["defi","DeFi Rate: 예측시장 확률 모음"],["pollcheck","PollCheck: 일반 투표와 지지율 평균"],["poliwave","Poliwave: 모델 예측"]],
  nz:[["nzabc","ABC/로이터: 공식 결과, 중도우파 65석·좌파 58석·Opportunity 7석 (11.27)"],["nzap","AP: 최종 개표, 중도 신당이 결정권 (11.27)"],["n1x","1News: 룩슨, 특별투표 약 40만 표 대기·정식 연정 협상은 확정 뒤 (11.16)"],["n1w","1News: Opportunity, 룩슨·힙킨스와 회동 (11.10)"],["n1e","1News: 초접전 선거구 5곳 (11.8)"],["opb","OPB: 승자 불분명, 특별투표 3주 (11.8)"],["nzel","선거관리위원회: 잠정 결과 (11.7)"],["nwk2","Newsweek: 중도우파 67석, 초접전"],["pred","PredScope: 폴리마켓 총리 시장 현황"],["n1v","1News: 마지막 여론조사, 접전 (11.3)"],["nzp","Wikipedia: 여론조사 모음"],["odt","ODT: RNZ 조사에서 NZ First 3위"],["spin","The Spinoff: 룩슨과 힙킨스 접전 분석 (3월)"],["itst","interest.co.nz: 총선 일정 발표"],["nzw","Wikipedia: 선거 개요"]],
  vic:[["vicabc","ABC: 연합 압승·노동당 참패 속보 (11.28~29)"],["kal","Kalshi: 승자 예측시장"],["vicn","The Nightly: 야당 대표 윌슨 우세 보도"],["vicp","빅토리아 의회: 선거 일정"],["vicw","Wikipedia: 선거 개요"]],
@@ -651,7 +661,7 @@ const reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: r
 const REGC={all:[25,-20],asia:[30,100],europe:[50,15],africa:[5,20],americas:[10,-80],oceania:[-25,150],mideast:[28,45]};
 
 /* 결과의 믿을 만한 정도 */
-const CF={vic:["prelim","잠정 개표 · 연합 과반 확보"],nz:["final","공식 결과 · 연정 협상 중"],us:["proj","AP 집계 · 일부 미확정"],isr:["prelim","잠정 개표"],swe:["prelim","잠정 개표"],srb:["prelim","잠정 · 패배 인정"],bra:["final","확정 · 불복 주장"],zmb:["final","확정 · 이의 제기"],cpv:["prelim","잠정 개표 · 개표율 약 97%"],esp:["prelim","잠정 개표 약 100% · 국민당+복스 과반"]};
+const CF={zaf:["final","선관위 결과 선언 · 대도시 연정 협상"],vic:["prelim","잠정 개표 · 연합 과반 확보"],nz:["final","공식 결과 · 연정 협상 중"],us:["proj","AP 집계 · 일부 미확정"],isr:["prelim","잠정 개표"],swe:["prelim","잠정 개표"],srb:["prelim","잠정 · 패배 인정"],bra:["final","확정 · 불복 주장"],zmb:["final","확정 · 이의 제기"],cpv:["prelim","잠정 개표 · 개표율 약 97%"],esp:["prelim","잠정 개표 약 100% · 국민당+복스 과반"]};
 function conf(e){
   if(CF[e.id])return CF[e.id];
   if(e.st==="done")return e.res?["final","결과 확정"]:["none","결과 미수록"];
