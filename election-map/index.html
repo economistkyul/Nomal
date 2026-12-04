@@ -216,7 +216,7 @@ details.fold summary{cursor:pointer;font-weight:700;padding:4px 0}
 
 <div class="app">
   <header class="band">
-    <div class="brand"><h1>세계 선거 지도</h1><span class="asof">자료 수집 2026.12.04 · 상태와 D-day는 열어 본 날짜 기준으로 계산됩니다</span></div>
+    <div class="brand"><h1>세계 선거 지도</h1><span class="asof">자료 수집 2026.12.05 · 상태와 D-day는 열어 본 날짜 기준으로 계산됩니다</span></div>
     <div class="tickrow"><span class="onair">속보</span><div class="tickwrap"><div class="tick" id="tick"></div></div></div>
   </header>
 
@@ -343,11 +343,11 @@ const E=[
  src:["esp1","esp2","esp3","esp4","esp5","esp8"]},
 
 {id:"gmb",c:"감비아",iso:"GMB",reg:"africa",type:"대선",title:"감비아 대통령 선거",date:"2026-12-05",end:"2026-12-07",ll:[13.45,-16.6],
- sum:"아다마 바로 대통령이 3선에 도전합니다. 선관위가 바로를 포함해 후보 9명을 승인했고(11.16 로이터 보도), 야당은 우사이누 다르보, 탈리브 벤수다 등으로 나뉘어 있습니다. 결선 없이 한 번에 결정합니다.",
- facts:[["투표일","2026.12.05 (토), 단일 투표"],["현직","아다마 바로 (NPP), 3선 도전"],["후보 승인","선관위가 바로 포함 9명 승인 (11.16, 로이터). 12.1 기준 바로 포함 후보 7명 보도(Kuwait Times), 최종 명단 확인 필요"],["유권자","등록 유권자 110만 명 이상, 임기 5년 (Kuwait Times)"],["선거운동","12.03 종료 (Rio Times)"],["주요 후보","바로 (NPP), 다르보 (UDP), 벤수다 (UNITE), 깁바 (무소속), 투라이 (무소속)"],["의회 선거","2027.04.10"],["쟁점","대통령 임기 제한 없는 헌법"]],
+ sum:"아다마 바로 대통령이 3선에 도전합니다. 선관위가 11.16 바로를 포함해 후보 9명을 승인했으나, 투표 직전 AP·신화통신은 바로와 도전자 6명, 모두 7명이 출마한다고 보도했습니다. 야당은 우사이누 다르보, 탈리브 벤수다 등으로 나뉘어 있습니다. 결선 없이 한 번에 결정합니다.",
+ facts:[["투표일","2026.12.05 (토), 단일 투표"],["현직","아다마 바로 (NPP), 3선 도전"],["후보 승인","선관위가 바로 포함 9명 승인 (11.16, 로이터). 투표 직전(12.2 AP, 12.4 신화) 바로 포함 후보 7명으로 보도, 승인 9명과의 차이 이유는 확인 필요"],["유권자","등록 유권자 1,146,474명, 투표소 1,773곳, 임기 5년 (신화통신 12.4)"],["개표","선거구 53곳별로 개표 결과를 순차 발표하고, 개표가 끝나면 당선자 발표 (신화통신). AP는 결과가 투표 다음 날쯤 나올 것으로 전망"],["선거운동","12.03 종료 (Rio Times)"],["주요 후보","바로 (NPP), 다르보 (UDP), 벤수다 (UNITE), 깁바 (무소속), 투라이 (무소속)"],["의회 선거","2027.04.10"],["쟁점","대통령 임기 제한 없는 헌법"]],
  fc:{note:"예측시장은 현직 바로를 크게 앞세우지만 거래량이 적습니다(아래 예측시장). 야당 분열이 현직에 유리하다는 분석이 있습니다.",bars:[],src:["gmb1","gmbrt"]},
  poll:{head:"CepRass 조사 (10.17~11.1, 1,180명, 투표 의향)",bars:[["바로 (NPP)",37.9,"37.9%"],["다르보 (UDP)",24.2,"24.2%"],["벤수다 (UNITE)",11.3,"11.3%"],["깁바 (무소속)",5.8,"5.8%"],["부동층",11.6,"11.6%"]],note:"예측이 아니라 투표 의향 조사입니다. 응답자 52%는 정부의 공약 이행을 비효과적이라고 평가했습니다 (Rio Times 인용). 7월 조사는 바로 31%였습니다 (AllAfrica).",src:["gmbrt","gmb2"]},
- src:["gmb1","gmb2","gmb3","gmb4","gmbrt","gmbk"]},
+ src:["gmb1","gmb2","gmb3","gmb4","gmbrt","gmbk","gmbap","gmbxh"]},
 
 {id:"hti",c:"아이티",iso:"HTI",reg:"americas",type:"대선·총선",title:"아이티 대선·총선",date:"2027-07-18",ll:[18.9,-72.3],
  sum:"선거위원회(CEP)가 10월 28일 새 일정을 공표했습니다. 대선·총선 1차 투표는 2027년 7월 18일, 결선은 지방선거와 함께 2027년 10월 4일입니다(기존 2026년 12월 13일 투표는 치르지 않습니다). 치안 악화가 연기 이유로 거론됩니다.",
@@ -475,6 +475,8 @@ const S={
   nzap:["AP 뉴질랜드 최종 개표, 중도 신당이 결정권 (11.27)","https://www.ksat.com/news/world/2026/11/27/final-count-in-new-zealands-election-gives-neither-right-nor-left-bloc-enough-seats-for-a-majority/"],
   espinf:["Infobae 스페인 29N 총선 속보 (11.29)","https://www.infobae.com/espana/2026/11/29/elecciones-generales-en-espana-29-n-en-directo-apertura-de-las-mesas-electorales-y-ultima-hora-de-los-candidatos/"],
   espdem:["Demócrata 29N 개표 약 100% 잠정 집계 (11.30)","https://www.democrata.es/politica/congreso-y-senado/el-escrutinio-roza-el-100-pp-y-vox-afianzan-la-mayoria-absoluta-con-185-escanos-y-el-psoe-baja-a-116/"],
+  gmbap:["AP/ABC News: 감비아 구슬 투표, 바로 3선 도전·후보 7명 (12.2)","https://abcnews.com/International/wireStory/gambians-prepare-vote-marbles-president-seeks-term-138593321"],
+  gmbxh:["신화통신: 감비아 구슬 투표, 유권자 1,146,474명·투표소 1,773곳 (12.4)","https://english.news.cn/africa/20261204/de9f3b9ba0074dd7b0ebe46ecdaf0d94/c.html"],
   gmbk:["Kuwait Times: 감비아 토요일 투표, 바로 3선 도전 (12.1)","https://kuwaittimes.com/article/54645/world/gambia-votes-saturday-in-key-test-for-democracy-as-barrow-seeks-3rd-term/"],
   gmbrt:["Rio Times: 바로 '의심 없다', CepRass 조사·폴리마켓 (11.28 갱신)","https://www.riotimesonline.com/gambia-barrow-says-no-doubt-he-wins-december-vote-2026/"],
   espeld:["elDiario.es 29N 총선 개표 속보 (11.29)","https://www.eldiario.es/politica/elecciones-2026-directo-ultima-hora-elecciones-generales-29n_133_13701663.html"],
@@ -640,7 +642,7 @@ const EASY={
 /* 관련 기사: [출처 키, 한 줄 설명] */
 const NEWS={
  zaf:[["zafs","SAnews: 선관위, 투표율 52%·ANC 3,246석 (11.8)"],["zafa","Africanews: ANC 약 32.5%, 역대 최저 (11.8)"],["zafg","남아공 정부: 선거일 11월 4일 관보 공고 (8.7)"]],
- gmb:[["gmbk","Kuwait Times: 바로 3선 도전, 소폭 우세·물가와 정전이 쟁점 (12.1)"],["gmbrt","Rio Times: 바로 '의심 없다', CepRass 조사·폴리마켓 82% (11.28 갱신)"],["gmb4","TimesLIVE/로이터: 바로 3선 출마 승인, 후보 9명 (11.16)"]],
+ gmb:[["gmbxh","신화통신: 유권자 1,146,474명·투표소 1,773곳, 선거구별 개표 (12.4)"],["gmbap","AP: 구슬 투표, 바로 포함 후보 7명, 결과는 다음 날쯤 (12.2)"],["gmbk","Kuwait Times: 바로 3선 도전, 소폭 우세·물가와 정전이 쟁점 (12.1)"],["gmbrt","Rio Times: 바로 '의심 없다', CepRass 조사·폴리마켓 82% (11.28 갱신)"],["gmb4","TimesLIVE/로이터: 바로 3선 출마 승인, 후보 9명 (11.16)"]],
  us:[["scr","Scripps News: 민주당 하원 258석 이상, 미확정 4석 (11.22)"],["ymid","Yahoo: 중간선거 최종 집계, 하원 민주 257석·미결정 7곳 (11.18)"],["akbg","Alaska's News Source: 베기치, 선호순위 집계 끝에 재선 (11.18)"],["fvak","FairVote: 알래스카 하원 베기치 51.4 대 48.6 예비 집계 (11.18)"],["aknews","Alaska's News Source: AP, 펠톨라 승리 선언 (11.17)"],["wral","WRAL/AP: AP가 알래스카 상원을 펠톨라로 선언한 이유 (11.18)"],["dmdk2","Democracy Docket: 펠톨라 1.1만 표 우세, 11.18 선호순위 집계 예정 (11.17)"],["jind","Juneau Independent: 펠톨라 설리번에 10,412표 앞서, 개표 96% (11.13)"],["apub","Alaska Public Media: 격차 3,975표, 11.18 마감 (11.11)"],["fxak","Fox News: 펠톨라 알래스카 상원 격차 2,517표 (11.10)"],["dmdk","Democracy Docket: 콜롬 승리, 하이드스미스 패배 인정 (11.11)"],["wlbt","WLBT: 하이드스미스 '결정을 존중한다' (11.12)"],["t270","270toWin: 미결정 경합 정리, 상원 다수 확정 (11.10)"],["msfp","Mississippi Free Press: 상원 개표 실시간 중계 (11.11)"],["wlrn","WLRN: 오하이오 브라운 승리 (11.3)"],["yhm","Yahoo: AP 집계 의석 현황, 미시시피·알래스카 미결정 (11.7)"],["cnn","CNN: 실시간 중계, 의회 승패 속보"],["cbs","CBS: 하원 개표 결과와 출구조사"],["cnbc","CNBC: 실시간 중계, 트럼프 결과 수용 발언"],["nbc","NBC: 개표 현황과 상원 탈환 보도"],["msnow","MS NOW: 민주당이 양원을 가져가는 흐름 분석"],["fnn","Federal News Network: 상원 예측시장 현황 (10.20)"],["nwk1","Newsweek: 예측시장 속 민주당 기대치 (3월)"],["nwk2","Newsweek: 민주당 양원 승리와 알래스카 상원 접전 (11.4)"],["akp","Alaska Public Media: 알래스카 개표 현황 (11.4)"],["rsn","Reason: 펠톨라 근소 우세, 개표 약 3/4 (11.6)"],["defi","DeFi Rate: 예측시장 확률 모음"],["pollcheck","PollCheck: 일반 투표와 지지율 평균"],["poliwave","Poliwave: 모델 예측"]],
  nz:[["nzabc","ABC/로이터: 공식 결과, 중도우파 65석·좌파 58석·Opportunity 7석 (11.27)"],["nzap","AP: 최종 개표, 중도 신당이 결정권 (11.27)"],["n1x","1News: 룩슨, 특별투표 약 40만 표 대기·정식 연정 협상은 확정 뒤 (11.16)"],["n1w","1News: Opportunity, 룩슨·힙킨스와 회동 (11.10)"],["n1e","1News: 초접전 선거구 5곳 (11.8)"],["opb","OPB: 승자 불분명, 특별투표 3주 (11.8)"],["nzel","선거관리위원회: 잠정 결과 (11.7)"],["nwk2","Newsweek: 중도우파 67석, 초접전"],["pred","PredScope: 폴리마켓 총리 시장 현황"],["n1v","1News: 마지막 여론조사, 접전 (11.3)"],["nzp","Wikipedia: 여론조사 모음"],["odt","ODT: RNZ 조사에서 NZ First 3위"],["spin","The Spinoff: 룩슨과 힙킨스 접전 분석 (3월)"],["itst","interest.co.nz: 총선 일정 발표"],["nzw","Wikipedia: 선거 개요"]],
  vic:[["vicabc","ABC: 연합 압승·노동당 참패 속보 (11.28~29)"],["kal","Kalshi: 승자 예측시장"],["vicn","The Nightly: 야당 대표 윌슨 우세 보도"],["vicp","빅토리아 의회: 선거 일정"],["vicw","Wikipedia: 선거 개요"]],
