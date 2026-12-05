@@ -62,6 +62,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 .gt{position:relative;min-height:122px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:"Black Han Sans";font-size:23px;text-shadow:0 2px 0 rgba(0,0,0,.35);padding:8px}
 .gt svg{width:58px;height:50px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
 .gt em{font-style:normal;font-family:Jua;font-size:15px;text-shadow:none;background:rgba(0,0,0,.28);border-radius:8px;padding:0 8px}
+.c5{background:#8e5cff!important;grid-column:1/-1;min-height:96px!important;flex-direction:row!important;gap:14px!important}.c5 em{margin-left:4px}
 .c1{background:#ff5b4f!important}.c2{background:#3d8ef0!important}.c3{background:#f2a900!important}.c4{background:#25ad57!important}
 .shelf{margin-top:18px}
 .shelf h2{font-size:22px;margin:0 0 6px}
@@ -81,6 +82,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 <button class="gt bk c2" data-g="shadow"><svg viewBox="0 0 30 26" aria-hidden="true"><rect x="20" y="1" width="8" height="8" fill="#ffd23f" stroke="#1b1f2e" stroke-width=".8"/><path d="M13 12l10 5-10 5-10-5z" fill="#1b1f2e" opacity=".55"/></svg>그림자 찾기<em data-s="shadow"></em></button>
 <button class="gt bk c3" data-g="rotate"><svg viewBox="0 0 30 26" aria-hidden="true"><rect x="10" y="9" width="11" height="11" rx="2" fill="#6fb6ff" stroke="#1b1f2e" stroke-width=".8"/><path d="M5 15A10 10 0 0 1 22 6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M23 1.5v5h-5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>모양 돌리기<em data-s="rotate"></em></button>
 <button class="gt bk c4" data-g="build"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M15 12l7 4-7 4-7-4z" fill="#ff8a7d" stroke="#1b1f2e" stroke-width=".8"/><path d="M8 16v6l7 4v-6z" fill="#e84a3d" stroke="#1b1f2e" stroke-width=".8"/><path d="M22 16v6l-7 4v-6z" fill="#c13328" stroke="#1b1f2e" stroke-width=".8"/><path d="M15 3l7 4-7 4-7-4z" fill="#ffe066" stroke="#1b1f2e" stroke-width=".8"/><path d="M8 7v6l7 4v-6z" fill="#f7c331" stroke="#1b1f2e" stroke-width=".8"/><path d="M22 7v6l-7 4v-6z" fill="#d9a210" stroke="#1b1f2e" stroke-width=".8"/></svg>똑같이 쌓기<em data-s="build"></em></button>
+<button class="gt bk c5" data-g="match"><svg viewBox="0 0 30 26" aria-hidden="true"><g transform="rotate(-30 15 13)"><rect x="3" y="11" width="22" height="4" rx="1.5" fill="#f3cf8a" stroke="#1b1f2e" stroke-width=".8"/><ellipse cx="24" cy="13" rx="3.4" ry="2.8" fill="#e8402f" stroke="#1b1f2e" stroke-width=".8"/></g><g transform="rotate(30 15 13)"><rect x="3" y="11" width="22" height="4" rx="1.5" fill="#f3cf8a" stroke="#1b1f2e" stroke-width=".8"/><ellipse cx="24" cy="13" rx="3.4" ry="2.8" fill="#e8402f" stroke="#1b1f2e" stroke-width=".8"/></g></svg>성냥 퍼즐<em data-s="match"></em></button>
 </div>
 <div class="shelf" id="shelf" hidden><h2>트로피 진열장</h2><div class="tros" id="tros"></div></div>
 
@@ -105,6 +107,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 <div class="r"><button class="bk sb" id="snd">소리 켬</button><button class="bk sb danger" id="reset">처음부터 다시</button></div>
 <ul>
 <li>한 번에 맞히면 별을 받고, 그 게임의 단계가 조금씩 올라가요(20단계까지). 틀린 뒤 맞히면 단계가 살짝 내려가 아이 수준에 맞춰져요.</li>
+<li>성냥 퍼즐은 '그림처럼 만들기' → '정사각형 만들기' → '성냥 숫자 식 고치기' 순서로 어려워져요. 힌트를 쓰면 별은 받지 않아요.</li>
 <li>5레벨마다 이벤트 게임(길 찾기·거울 블록·반짝 기억)이 열리고, 깨면 트로피를 받아요.</li>
 <li>높은 단계에서는 앞·옆에서 본 모양, 숫자 지도만 보고 쌓기, 뒤집은 모양 구별처럼 초등 쌓기나무 단원과 이어지는 문제가 나와요.</li>
 </ul>
@@ -147,6 +150,17 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .opts.pic,.opts.bld{grid-template-columns:repeat(3,minmax(0,1fr))}
 .opts.pic4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.mopt{grid-template-columns:minmax(0,1fr)}
+.mstat{text-align:center;font-size:20px}.mstat b{font-family:"Black Han Sans";font-weight:400;font-size:30px;color:#8e5cff}
+.mz svg{max-height:46vh;touch-action:manipulation}
+.mtg svg{max-height:18vh}
+.mb{fill:#f3cf8a;stroke:#1b1f2e;stroke-width:1.5}.mh{fill:#e8402f;stroke:#1b1f2e;stroke-width:1.5}
+.st[data-s]{cursor:pointer}.sl{cursor:pointer}
+.st.sel .mb{fill:#fff1a6}.st.sel{filter:drop-shadow(0 0 6px #ffd23f)}
+.slotl{stroke:var(--soft);stroke-opacity:.22;stroke-width:4;stroke-dasharray:2 7;stroke-linecap:round}
+.holding .slotl{stroke:#3d8ef0;stroke-opacity:.75}
+.st.hint .mb{fill:#ffd23f;animation:tw .6s infinite alternate}
+.sl.hint .slotl{stroke:#22b35e;stroke-opacity:1;stroke-width:7;animation:tw .6s infinite alternate}
 .opt{min-height:70px;font-family:"Black Han Sans";font-size:36px;padding:6px}
 .opt svg{width:100%;display:block;max-height:24vh}
 .opt.sm{font-family:Jua;font-size:19px;min-height:54px}
@@ -428,10 +442,93 @@ function poly(c,col){
     return `<rect x="${X+1}" y="${Y+1}" width="${S-2}" height="${S-2}" rx="4" fill="${col.l}" stroke="#1b1f2e" stroke-width="2"/><circle cx="${X+S/2}" cy="${Y+S/2}" r="${S/4.5}" fill="${col.t}" stroke="${col.r}" stroke-width="2"/>`}).join('')+'</svg>';
 }
 
+/* ================= 성냥 퍼즐 ================= */
+const ML=60,EL=40;
+const setEq=(a,b)=>a.size===b.size&&[...a].every(i=>b.has(i));
+function gridSlots(W,H){const s=[];for(let y=0;y<=H;y++)for(let x=0;x<W;x++)s.push({id:`h${x}_${y}`,x1:x*ML,y1:y*ML,x2:(x+1)*ML,y2:y*ML});for(let y=0;y<H;y++)for(let x=0;x<=W;x++)s.push({id:`v${x}_${y}`,x1:x*ML,y1:y*ML,x2:x*ML,y2:(y+1)*ML});return s}
+const cellEdges=(x,y)=>[`h${x}_${y}`,`h${x}_${y+1}`,`v${x}_${y}`,`v${x+1}_${y}`];
+function sqInfo(on,W,H){let k=0;const used=new Set();for(let y=0;y<H;y++)for(let x=0;x<W;x++){const e=cellEdges(x,y);if(e.every(i=>on.has(i))){k++;e.forEach(i=>used.add(i))}}return {k,stray:[...on].filter(i=>!used.has(i)).length}}
+function polyCells(W,H,K){for(let t=0;t<200;t++){const c=[[R(0,W-1),R(0,H-1)]];let g=0;while(c.length<K&&g++<300){const [x,y]=pick(c),[dx,dy]=pick(DIR),p=[x+dx,y+dy];if(p[0]>=0&&p[1]>=0&&p[0]<W&&p[1]<H&&!has2(c,p))c.push(p)}if(c.length===K)return c}return null}
+function sqPuzzle(W,H,K,M,mode){
+  const slots=gridSlots(W,H),by=Object.fromEntries(slots.map(s=>[s.id,s]));
+  const ends=i=>{const s=by[i];return [s.x1+','+s.y1,s.x2+','+s.y2]};
+  for(let t=0;t<400;t++){
+    const cells=polyCells(W,H,K);if(!cells)continue;
+    const tgt=new Set();cells.forEach(([x,y])=>cellEdges(x,y).forEach(i=>tgt.add(i)));
+    if(sqInfo(tgt,W,H).k!==K)continue;
+    const on=new Set(tgt);let ok=true;
+    for(let m=0;m<M;m++){
+      const rem=pick([...on].filter(i=>tgt.has(i)));on.delete(rem);
+      const pts=new Set([...on].flatMap(ends));
+      const cand=slots.map(s=>s.id).filter(i=>!on.has(i)&&!tgt.has(i)&&ends(i).some(p=>pts.has(p)));
+      if(!cand.length){ok=false;break}
+      on.add(pick(cand));
+    }
+    if(!ok)continue;
+    const goal=mode==='copy'?(o=>setEq(o,tgt)):(o=>{const q=sqInfo(o,W,H);return q.k===K&&q.stray===0});
+    if(goal(on))continue;
+    return {kind:'sq',mode,W,H,K,M,slots,start:new Set(on),on,sol:tgt,goal,vb:[-24,-24,W*ML+48,H*ML+48]};
+  }
+  return null;
+}
+// 숫자 성냥(7칸 숫자)
+const SEG={a:[0,0,1,0],b:[1,0,1,1],c:[1,1,1,2],d:[0,2,1,2],e:[0,1,0,2],f:[0,0,0,1],g:[0,1,1,1]};
+const DIG=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'];
+const EX=[0,EL+28,2*EL+56,3*EL+84,4*EL+112];
+const EQS=(()=>{const s=[];[0,2,4].forEach(p=>[...'abcdefg'].forEach(l=>{const [x1,y1,x2,y2]=SEG[l];s.push({id:`d${p}${l}`,x1:EX[p]+x1*EL,y1:y1*EL,x2:EX[p]+x2*EL,y2:y2*EL})}));
+  s.push({id:'oh',x1:EX[1],y1:EL,x2:EX[1]+EL,y2:EL},{id:'ov',x1:EX[1]+EL/2,y1:EL/2,x2:EX[1]+EL/2,y2:1.5*EL});return s})();
+const MOV=EQS.map(s=>s.id);
+function eqRead(on){
+  const d=[0,2,4].map(p=>DIG.indexOf([...'abcdefg'].filter(l=>on.has(`d${p}${l}`)).join('')));
+  const op=on.has('oh')?(on.has('ov')?'+':'-'):null;
+  if(d.includes(-1)||!op)return null;
+  return {a:d[0],b:d[1],c:d[2],op,ok:(op==='+'?d[0]+d[1]:d[0]-d[1])===d[2]};
+}
+const eqTrue=on=>{const r=eqRead(on);return !!r&&r.ok};
+const eqFalse=on=>{const r=eqRead(on);return !!r&&!r.ok};
+const eqText=on=>{const r=eqRead(on);return r?`${r.a} ${r.op==='-'?'−':'+'} ${r.b} = ${r.c}`:''};
+function eqOn(a,op,b,c){const on=new Set(['oh']);if(op==='+')on.add('ov');[[0,a],[2,b],[4,c]].forEach(([p,v])=>[...DIG[v]].forEach(l=>on.add(`d${p}${l}`)));return on}
+function oneMoves(on){const out=[];for(const s of on)for(const t of MOV){if(on.has(t))continue;const n=new Set(on);n.delete(s);n.add(t);out.push(n)}return out}
+const TRUE_EQ=(()=>{const r=[];for(let a=0;a<10;a++)for(let b=0;b<10;b++){if(a+b<10)r.push([a,'+',b,a+b]);if(a-b>=0)r.push([a,'-',b,a-b])}return r})();
+function eqPuzzle(M){
+  for(let t=0;t<600;t++){
+    const T=pick(TRUE_EQ),sol=eqOn(...T);let st=sol;
+    for(let m=0;m<M;m++)st=pick(oneMoves(st));
+    if(!eqFalse(st))continue;
+    if(M>1&&oneMoves(st).some(eqTrue))continue;
+    return {kind:'eq',mode:'eq',M,slots:EQS,start:new Set(st),on:new Set(st),sol,goal:eqTrue,vb:[-20,-20,4*EL+112+EL+40,2*EL+40]};
+  }
+  return null;
+}
+function matchQ(st){
+  if(st<=3){const [W,H,K,M]=[[3,2,2,1],[3,2,3,1],[4,2,3,2]][st-1];return sqPuzzle(W,H,K,M,'copy')}
+  const type=st<9?'sq':st<=10?pick(['sq','eq']):pick(['sq','eq','eq']);
+  if(type==='eq'){const p=eqPuzzle(st>=16?2:1);if(p)return p}
+  const T={4:[3,2,2,1],5:[3,2,3,1],6:[4,2,3,1],7:[4,2,4,1],8:[4,3,4,2],9:[4,3,4,2],10:[4,3,5,2],11:[5,3,5,2],12:[5,3,5,2],13:[5,3,6,2],14:[5,3,6,3],15:[5,3,7,3],16:[5,4,7,3],17:[5,4,8,3],18:[5,4,8,3],19:[6,4,9,3],20:[6,4,10,4]}[st];
+  return sqPuzzle(...T,'sq')||sqPuzzle(3,2,2,1,'sq');
+}
+const moved=q=>[...q.start].filter(i=>!q.on.has(i)).length;
+function stick(s,cls,attr){
+  const dx=s.x2-s.x1,dy=s.y2-s.y1,len=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)*180/Math.PI,p=4;
+  const body=cls.includes('st')?`<rect class="mb" x="${p}" y="-4.5" width="${len-2*p}" height="9" rx="3"/><ellipse class="mh" cx="${len-p-(len>50?6:4)}" cy="0" rx="${len>50?7.5:5}" ry="${len>50?6:4.2}"/>`:`<line class="slotl" x1="${p+5}" y1="0" x2="${len-p-5}" y2="0"/>`;
+  return `<g class="${cls}" transform="translate(${s.x1} ${s.y1}) rotate(${ang})"${attr}><line x1="0" y1="0" x2="${len}" y2="0" stroke="transparent" stroke-width="28"/>${body}</g>`;
+}
+function matchSVG(q,o={}){
+  let s=`<svg viewBox="${q.vb.join(' ')}" class="msvg${q.sel?' holding':''}" role="img" aria-label="성냥 퍼즐">`;
+  if(q.kind==='eq'){const x=EX[3];s+=stick({x1:x,y1:EL-10,x2:x+EL,y2:EL-10},'st fix','')+stick({x1:x,y1:EL+10,x2:x+EL,y2:EL+10},'st fix','')}
+  const hs=o.hint?[...q.on].find(i=>!q.sol.has(i)):null,he=o.hint?[...q.sol].find(i=>!q.on.has(i)):null;
+  for(const sl of q.slots){
+    if(o.only){if(o.only.has(sl.id))s+=stick(sl,'st fix','');continue}
+    if(q.on.has(sl.id))s+=stick(sl,`st${q.sel===sl.id?' sel':''}${hs===sl.id?' hint':''}`,` data-s="${sl.id}"`);
+    else s+=stick(sl,`sl${he===sl.id?' hint':''}`,` data-e="${sl.id}"`);
+  }
+  return s+'</svg>';
+}
+
 /* ================= 저장 상태 ================= */
-const GAMES=['count','shadow','rotate','build'];
-const GNAME={count:'블록 세기',shadow:'그림자 찾기',rotate:'모양 돌리기',build:'똑같이 쌓기'};
-const fresh=()=>({lv:1,xp:0,stars:0,sk:{count:1,shadow:1,rotate:1,build:1},tro:[],pend:0,sound:true});
+const GAMES=['count','shadow','rotate','build','match'];
+const GNAME={count:'블록 세기',shadow:'그림자 찾기',rotate:'모양 돌리기',build:'똑같이 쌓기',match:'성냥 퍼즐'};
+const fresh=()=>({lv:1,xp:0,stars:0,sk:{count:1,shadow:1,rotate:1,build:1,match:1},tro:[],pend:0,sound:true});
 let S=fresh(),trial=false;
 const KEY='blockisland2';
 function load(){
@@ -492,7 +589,7 @@ $('m2').onclick=()=>{$('modal').hidden=true;drawHud();if(mFns[1])mFns[1]()};
 
 /* ================= 문제 게임 ================= */
 let G='count',solved=false,tries=0,hint=false,rotDeg=0;
-const HINT={count:'층마다 색칠',shadow:'꼭대기에 점',rotate:'돌려 보기',build:'숫자로 보기'};
+const HINT={count:'층마다 색칠',shadow:'꼭대기에 점',rotate:'돌려 보기',build:'숫자로 보기',match:'힌트'};
 function drawStage(){
   const st=$('stage');st.className='stage';
   if(G==='count')st.innerHTML=`<div class="box">${scene(Q.h,{mh:Q.mh,layers:hint})}</div>`;
@@ -501,6 +598,10 @@ function drawStage(){
     else st.innerHTML=`<div class="box">${scene(Q.h,{mh:Q.mh,col:BLUE,light:Q.view,hl:hint?Q.view:''})}</div>`;
   }
   else if(G==='rotate')st.innerHTML=`<div class="box"><div class="lb">보기</div><div class="tgt" id="tgt" style="transform:rotate(${rotDeg}deg)">${poly(Q.t,LAYER[2])}</div></div>`;
+  else if(G==='match'){
+    const tg=Q.mode==='copy'?`<div class="box"><div class="lb">이 모양처럼</div><div class="mtg">${matchSVG(Q,{only:Q.sol})}</div></div>`:'';
+    st.innerHTML=`${tg}<div class="box mz">${matchSVG(Q,{hint})}</div>`;if(tg)st.classList.add('wide');
+  }
   else{
     if(Q.h.length>3)st.classList.add('wide');
     const tv=Q.map&&!hint?scene(Q.h,{flat:1,nums:1,mh:0,label:'숫자 지도'}):scene(Q.h,{mh:Q.tmh,label:'보기 모양'});
@@ -513,6 +614,7 @@ function drawOpts(){
   if(G==='count'){o.className='opts';o.innerHTML=Q.opts.map((v,i)=>`<button class="opt bk" data-i="${i}" aria-label="${v}개">${v}</button>`).join('')}
   else if(G==='shadow'){o.className=pc;o.innerHTML=Q.opts.map((v,i)=>`<button class="opt bk" data-i="${i}" aria-label="${i+1}번">${Q.view==='top'?scene(v.f,{flat:1,mh:0,label:'그림자'}):sil(v.f,Q.mh)}</button>`).join('')}
   else if(G==='rotate'){o.className=pc;o.innerHTML=Q.opts.map((v,i)=>`<button class="opt bk" data-i="${i}" aria-label="${i+1}번 모양">${poly(v.c,LAYER[2])}</button>`).join('')}
+  else if(G==='match'){const mv=moved(Q);o.className='opts mopt';o.innerHTML=`<div class="mstat">옮긴 성냥 <b>${mv}</b> / ${Q.M}개</div><button class="opt sm bk" data-m="reset">처음으로</button>`}
   else{o.className='opts bld';o.innerHTML=`<button class="opt sm bk" data-m="add" aria-pressed="${Q.mode==='add'}">+ 쌓기</button><button class="opt sm bk" data-m="del" aria-pressed="${Q.mode==='del'}">− 빼기</button><button class="opt sm bk" data-m="clr">다시</button>`}
 }
 function newQ(){
@@ -529,6 +631,10 @@ function newQ(){
       q='손전등 쪽에서 보면?';sub='벽에 생기는 그림자 모양을 찾아요';hn='빛 닿는 면';}
   }
   else if(G==='rotate'){Q=rotQ(st);q='돌리면 똑같은 모양은?';sub=st>=10?'뒤집은 모양은 안 돼요!':'빙글 돌리는 걸 상상해 봐요';}
+  else if(G==='match'){Q=matchQ(st);Q.sel=null;
+    if(Q.mode==='copy'){q='성냥을 옮겨 똑같이!';sub=`성냥 ${Q.M}개를 옮겨서 위 그림처럼 만들어요`}
+    else if(Q.mode==='sq'){q=`정사각형 ${Q.K}개 만들기`;sub=`성냥 ${Q.M}개만 옮겨요 · 남는 성냥 없이!`}
+    else{q='식을 맞게 고쳐요!';sub=`성냥 ${Q.M}개를 옮겨서 맞는 식으로 만들어요`}}
   else{const [n,mh,a,b,mp]=BT[st];const h=genH(n,mh,a,b);const map=!!mp&&Math.random()<mp;
     Q={h,map,tmh:mh,bmh:Math.min(4,mh+1),b:Array.from({length:n},()=>Array(n).fill(0)),mode:'add'};
     q=map?'숫자만큼 쌓아 봐요!':'똑같이 쌓아 봐요!';sub=map?'숫자는 그 자리에 쌓을 블록 수예요':'내 땅을 누르면 블록이 올라가요';hn=map?'모양 보기':'숫자로 보기';}
@@ -566,7 +672,8 @@ function win(){
   else if(G==='rotate'){
     rotDeg+=((Q.k*90-rotDeg)%360+360)%360;const t=$('tgt');if(t)t.style.transform=`rotate(${rotDeg}deg)`;
     ex=`<p>보기를 ${['','오른쪽으로 한 번','두 번(반 바퀴)','왼쪽으로 한 번'][Q.k]} 돌리면 똑같아요</p>`;
-  }else{if(Q.map){hint=true;drawStage()}ex='<p>진짜 블록으로도 쌓아 볼까요?</p>'}
+  }else if(G==='match'){Q.sel=null;hint=false;drawStage();ex=Q.mode==='copy'?'<p>그림과 똑같아요!</p>':Q.mode==='sq'?`<p>정사각형 ${Q.K}개 완성!</p>`:`<p><b>${eqText(Q.on)}</b> 맞는 식이에요!</p>`}
+  else{if(Q.map){hint=true;drawStage()}ex='<p>진짜 블록으로도 쌓아 볼까요?</p>'}
   $('fb').className='fb good';
   $('fb').innerHTML=`<div class="big">${pick(['정답!','최고야!','우와, 맞았어!','블록 박사!'])}</div>${up?`<span class="up">단계 업! ${stage(G)}단계</span>`:''}${first?'':'<p class="note">다시 생각해서 찾았어요! 별은 한 번에 맞히면 받아요</p>'}${ex}`;
   $('next').textContent='다음 ▶';$('next').classList.add('go');
@@ -581,6 +688,7 @@ function lose(o){
 }
 $('opts').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(G==='match'){if(b.dataset.m==='reset'&&!solved){Q.on=new Set(Q.start);Q.sel=null;drawStage();drawOpts();$('fb').className='fb';$('fb').innerHTML=''}return}
   if(G==='build'){const m=b.dataset.m;if(m==='clr'){if(!solved)Q.b=Q.b.map(r=>r.map(()=>0))}else Q.mode=m;drawOpts();drawStage();return}
   if(solved||b.disabled)return;
   tries++;const o=Q.opts[+b.dataset.i];
@@ -588,6 +696,7 @@ $('opts').addEventListener('click',e=>{
   else{b.classList.add('no');b.disabled=true;tone([220,165],.14,.3,.14);lose(o)}
 });
 $('stage').addEventListener('click',e=>{
+  if(G==='match'){if(solved)return;matchTap(e);return}
   if(G!=='build'||solved)return;
   const t=e.target.closest('[data-x]');if(!t)return;
   const x=+t.dataset.x,y=+t.dataset.y;
@@ -596,7 +705,22 @@ $('stage').addEventListener('click',e=>{
   drawStage();
   if(same(Q.b,Q.h)){tries=Q.peek?2:1;win()}
 });
+function mMsg(t){$('fb').className='fb';$('fb').innerHTML=`<p>${t}</p>`}
+function matchTap(e){
+  const sk=e.target.closest('[data-s]'),em=e.target.closest('[data-e]');
+  if(sk){const id=sk.dataset.s;Q.sel=Q.sel===id?null:id;tone([700],.1,.06,.08);drawStage();if(Q.sel)mMsg('놓을 자리를 눌러요');return}
+  if(em){
+    if(!Q.sel){mMsg('먼저 옮길 성냥을 눌러요');return}
+    const n=new Set(Q.on);n.delete(Q.sel);n.add(em.dataset.e);
+    const mv=[...Q.start].filter(i=>!n.has(i)).length;
+    if(mv>Q.M){mMsg(`성냥은 ${Q.M}개만 옮길 수 있어요. 옮긴 성냥을 제자리에 두거나 '처음으로'를 눌러요`);tone([220],.1,.2,.12);return}
+    Q.on=n;Q.sel=null;tone([520],.1,.1,.12);drawStage();drawOpts();$('fb').className='fb';$('fb').innerHTML='';
+    if(Q.goal(Q.on)){tries=Q.peek?2:1;win()}
+    else if(mv===Q.M)mMsg(Q.kind==='eq'?`지금은 ${eqText(Q.on)||'숫자가 아닌 모양'}이에요. 다시 생각해 볼까?`:'아직 아니에요. 다른 성냥을 옮겨 볼까?');
+  }
+}
 $('hint').onclick=()=>{
+  if(G==='match'){if(solved)return;Q.peek=1;hint=true;drawStage();mMsg('반짝이는 성냥을 반짝이는 자리로 옮겨 봐요');return}
   if(G==='rotate'){rotDeg+=90;const t=$('tgt');if(t)t.style.transform=`rotate(${rotDeg}deg)`;return}
   if(solved&&G!=='build')return;
   if(G==='build'&&Q.map&&!solved)Q.peek=1;
