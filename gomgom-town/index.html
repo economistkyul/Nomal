@@ -248,7 +248,7 @@ const PADS=[
   {id:'house3',name:'세 번째 집',icon:'🏘️',cost:1200,x:2,z:19.5,req:['house2'],pop:3,info:'주민 3명이 더 이사 와요. 이제 곧 읍이 돼요!'},
   {id:'cheesef',name:STG.f2,icon:IC('cheese'),cost:2000,x:16.5,z:-1.5,req:['milks','cashier'],info:`${N('milk')}(${B('milk')}원)을 넣으면 ${N('cheese')}(${B('cheese')}원)가 나와요. 그냥 팔까, 만들어서 팔까?`},
   {id:'cheeses',name:`${N('cheese')} 진열대`,icon:IC('cheese'),cost:500,x:4.5,z:2,req:['cheesef'],info:`진열대가 있어야 손님이 ${W1('cheese','을','를')} 살 수 있어요.`},
-  {id:'bank',name:'은행',icon:'🏦',cost:2000,x:-16,z:20,req:['house2'],info:'돈을 맡기면(저금) 하루마다 이자 10%가 붙어요. 💼 경영에서 돈을 빌릴(대출) 수도 있어요.'},
+  {id:'bank',name:'은행',icon:'🏦',cost:2000,x:-16,z:20,req:['house2'],info:'돈을 맡기면(저금) 하루마다 이자 3%가 붙어요(100원마다 3원). 💼 경영에서 돈을 빌릴(대출) 수도 있는데, 빌린 돈 이자(5%)가 더 비싸요.'},
   {id:'bag2',name:'더 큰 가방',icon:'🎒',cost:1500,x:-1,z:-3.8,req:['bag1','cheesef'],info:'14개 → 20개를 들 수 있어요.'},
   {id:'farmhand',name:'농장 일꾼',icon:'👩‍🌾',cost:1500,x:-5.2,z:-13,req:['cheesef'],wage:300,info:`${W1('corn','을','를')} 모아서 ${STG.feed}·${STG.m1}·진열대로 날라 줘요. 일당은 하루 ${kf(300)}원.`},
   {id:'park',name:'공원',icon:'🌳',cost:2500,x:3,z:26.5,req:['house3'],happy:8,info:'마을 사람들이 즐거워져요(행복도 +8). 손님이 팁을 주고 오래 기다려 줘요.'},
@@ -267,7 +267,9 @@ const PADS=[
   {id:'tower',name:'고층 빌딩',icon:'🏙️',cost:15000,x:35.5,z:19.5,req:['homes'],pop:25,info:'주민 25명! 이제 대도시예요.'},
   {id:'gate',name:STG.gate.name,icon:STG.gate.icon,cost:30000,x:26.8,z:30.5,req:['theme','tower','library'],info:STG.n<4?`${STG.city} 완성! ${STG.gate.go} 다음 시대(${STAGES[STG.n].era})로 떠나요.`:'모든 시대를 지나 곰곰 나라를 완성해요!'}
 ];
-PADS.forEach(p=>{p.cost*=K;if(p.wage)p.wage*=K;if(p.upkeep)p.upkeep*=K});
+const PACE={popm:1.3,pops:1.3,house1:1.3,bag1:1.3,ranch:1.3,milks:1.3,cashier:1.7,house2:1.7,field2:1.7,shoes:1.7,cows2:1.7,bus:1.7,house3:1.7,cheesef:1.7,cheeses:1.7,bank:1.7,bag2:1.7,farmhand:1.7,park:2,apt1:2,porter:2,shelf2:2,turbo:2,school:2,apt2:2,cityhall:2.5,library:2.5,hospital:2.5,fire:2.5,homes:2.5,theme:2.5,tower:2.5,gate:3};
+PADS.forEach(p=>{p.cost=Math.round(p.cost*(PACE[p.id]||2)*K/100)*100;if(p.wage)p.wage*=K;if(p.upkeep)p.upkeep*=K});
+{const p=PADS[0],mg=ITM.popcorn.base-ITM.corn.base;p.info=`${N('corn')}(${B('corn')}원)를 넣으면 ${N('popcorn')}(${B('popcorn')}원)이 나와요. 하나 팔 때마다 ${fmt(mg)}원을 더 벌어요. 기계값 ${fmt(p.cost)}원은 ${N('popcorn')} ${Math.ceil(p.cost/mg)}개를 팔면 되찾아요.`}
 const PADMAP={};PADS.forEach(p=>PADMAP[p.id]=p);
 const LV=[{min:0,name:`${STG.pre} 농장`,icon:'🌾'},{min:3,name:`${STG.pre} 마을`,icon:'🏡'},{min:12,name:`${STG.pre} 읍`,icon:'🏘️'},{min:30,name:STG.city,icon:'🏙️'},{min:60,name:`${STG.city} · 대도시`,icon:'🌆'}];
 const DAYLEN=180;
@@ -858,7 +860,7 @@ let spawnT=1.5,payT=0;
 function priceBoost(){const ts=SELL.filter(shelfOn);return ts.reduce((a,t)=>a+(pmOf(t)<1?1+(1-pmOf(t))*.9:1),0)/Math.max(1,ts.length)}
 function updCust(dt){
   const pop=popN();const maxC=Math.min(20,4+Math.floor(pop/3));const H=HAP().h;
-  const rate=(EV().spawn||1)*(1+Math.min(pop,60)*.05)*(.6+H/100*.8)*priceBoost()*(has('theme')?1.25:1);
+  const rate=(EV().spawn||1)*(1+Math.min(pop,60)*.04)*(.6+H/100*.8)*priceBoost()*(has('theme')?1.25:1);
   spawnT-=dt;if(spawnT<=0){spawnT=rand(4.2,6.4)/rate;if(CUST.length<maxC)new Cust(pick(spawnPts()))}
   for(let i=CUST.length-1;i>=0;i--)CUST[i]&&CUST[i].update(dt);
   const head=QUEUE[0],me=inZone(cashierZ,PL.p),staff=has('cashier');
@@ -983,7 +985,7 @@ function updPlayer(dt){let mx=joy.dx+((KEYS.arrowright||KEYS.d)?1:0)-((KEYS.arro
     else if(z.kind==='pick'){if(z.store.n>0&&PL.carry.n<PL.cap){PL.carry.push(z.store.take(),.28,.9);sfx.pop(PL.carry.n)}}
     else if(z.kind==='order')orderTick();
     else if(z.kind==='cash'){if(CASH.value>0){S.money+=CASH.value;floatText(V(PL.p.x,2.6,PL.p.z),`+${fmt(CASH.value)}원`);CASH.value=0;CASH.tokens.forEach((m,i)=>{const w=PL.c.g.getWorldPosition(V());w.y=1.2;flyTo(m,scene,w,.3,1.4,freeItem,i*.025,.3)});CASH.tokens=[];sfx.coin();setTimeout(sfx.coin,120);setTimeout(sfx.coin,240)}}
-    else if(z.kind==='dep'){if(S.money>0){const a=Math.min(S.money,Math.max(10,Math.ceil(S.money*.08/10)*10));S.money-=a;S.bank+=a;const m=getItem('cash');scene.add(m);PL.c.g.getWorldPosition(m.position);m.position.y=1.2;vanish(m,V(-16,1,18.2),.4,1);sfx.coin(.5);hint('bank1','저금했어요! 하루가 끝나면 저금한 돈의 10%가 이자로 붙어요.')}}
+    else if(z.kind==='dep'){if(S.money>0){const a=Math.min(S.money,Math.max(10,Math.ceil(S.money*.08/10)*10));S.money-=a;S.bank+=a;const m=getItem('cash');scene.add(m);PL.c.g.getWorldPosition(m.position);m.position.y=1.2;vanish(m,V(-16,1,18.2),.4,1);sfx.coin(.5);hint('bank1','저금했어요! 하루가 끝나면 저금한 돈의 3%가 이자로 붙어요.')}}
     else if(z.kind==='wd'){if(S.bank>0){const a=Math.min(S.bank,Math.max(10,Math.ceil(S.bank*.08/10)*10));S.bank-=a;S.money+=a;const m=getItem('cash');scene.add(m);m.position.set(-16,1,18.2);const w=PL.c.g.getWorldPosition(V());w.y=1.2;vanish(m,w,.4,1);sfx.coin(.5)}}}}
 
 /* ================= 하루 ================= */
@@ -1020,9 +1022,9 @@ const TUT=[
   {t:`${W1('corn','을','를')} 진열대에 올려요. 진열대 앞 ${IC('corn')} 자리에 서 있으면 돼요.`,at:()=>V(-7.5,0,.3),done:()=>SH.corn.store.n>=3||S.un.firstSale},
   {t:'손님이 물건을 골라요. 계산대 🧾 자리에 서서 돈을 받아요!',at:()=>V(10.5,0,3.15),done:()=>S.un.firstSale},
   {t:'초록 💵 자리에 가서 돈을 주워요!',at:()=>V(CASH.x,0,CASH.z),done:()=>S.money>0||S.total>=300*K},
-  {t:`돈을 모아서 ${STG.m1}(${fmt(300*K)}원)를 사요. ${N('corn')} ${B('corn')}원이 ${N('popcorn')}이 되면 ${B('popcorn')}원이에요!`,at:()=>V(-4.5,0,-8),done:()=>has('popm')},
+  {t:`돈을 모아서 ${STG.m1}(${fmt(PADMAP.popm.cost)}원)를 사요. ${N('corn')} ${B('corn')}원이 ${N('popcorn')}이 되면 ${B('popcorn')}원이에요!`,at:()=>V(-4.5,0,-8),done:()=>has('popm')},
   {t:`${W1('corn','을','를')} 기계에 넣어요. 기계 옆 ${IC('corn')} 자리에 서 있으면 돼요.`,at:()=>V(-7.05,0,-8),done:()=>S.un.popMade},
-  {t:`${N('popcorn')} 진열대(${fmt(200*K)}원)를 사요. 진열대가 있어야 손님이 살 수 있어요.`,at:()=>V(-3.5,0,2),done:()=>has('pops')},
+  {t:`${N('popcorn')} 진열대(${fmt(PADMAP.pops.cost)}원)를 사요. 진열대가 있어야 손님이 살 수 있어요.`,at:()=>V(-3.5,0,2),done:()=>has('pops')},
   {t:`${IC('popcorn')} 자리에서 ${W1('popcorn','을','를')} 집어 진열대에 올려요. 이제 돈을 모아 마을을 키워요!`,at:()=>V(-1.95,0,-8),done:()=>SH.popcorn.store.n>=2}
 ];
 let guideAcc=0,guideT=null,guideText='';
@@ -1057,7 +1059,7 @@ function makeQuiz(){const Q=[];
   if(D.lostN>0){const t=Object.keys(D.lost).sort((a,b)=>D.lost[b]-D.lost[a])[0];const a=`${W1(t,'을','를')} 미리 많이 만들어 진열대를 채운다`;Q.push({q:`${IC(t)} ${W1(t,'이','가')} 다 떨어져서 손님 ${D.lostN}명이 그냥 갔어요. 내일은 어떻게 하면 좋을까요?`,a,o:shuf([a,'가게 문을 일찍 닫는다',`${N(t)} 값을 아주 비싸게 올린다`]),ex:'손님이 찾을 때 물건이 없으면 팔 기회를 놓쳐요. 미리 준비하는 게 중요해요.'})}
   if(D.priceyN>0){const a='손님이 줄어든다';Q.push({q:`오늘 값이 비싸서 안 산 손님이 ${D.priceyN}명 있었어요. 물건값을 아주 많이 올리면 손님은 어떻게 될까요?`,a,o:shuf([a,'손님이 늘어난다','아무 변화 없다']),ex:'값이 오르면 사려는 사람이 줄어요(수요의 법칙). 너무 싸면 손님은 많아도 남는 돈이 적어요. 알맞은 값을 찾는 게 중요해요!'})}
   if(has('cashier')&&D.cashierRev>=300*K){const r=Math.floor(D.cashierRev/(100*K))*100*K,w=PADMAP.cashier.wage,a=r-w;Q.push({q:`계산원이 오늘 ${fmt(r)}원어치를 계산해 줬어요. 일당 ${fmt(w)}원을 주면 남는 돈은 얼마일까요?`,a,o:opts(a,100*K),num:1,ex:`${fmt(r)} − ${fmt(w)} = ${fmt(a)}원. 일꾼에게 주는 돈보다 더 많이 벌어 주면 사람을 쓰는 게 이득이에요.`})}
-  if(S.bank>=100){const b=Math.floor(S.bank/100)*100,a=b/10;Q.push({q:`은행에 ${fmt(b)}원을 맡겼어요. 하루 이자가 10%(100원마다 10원)라면 하루 이자는 얼마일까요?`,a,o:opts(a,a>=100?50:10),num:1,ex:`100원마다 10원이니까 ${fmt(b)}원이면 ${fmt(a)}원이에요. 이자가 붙은 돈에 또 이자가 붙어요!`})}
+  if(S.bank>=100){const b=Math.min(1000,Math.floor(S.bank/100)*100),a=b*3/100;Q.push({q:`은행에 ${fmt(b)}원을 맡겼어요. 하루 이자가 3%(100원마다 3원)라면 하루 이자는 얼마일까요?`,a,o:opts(a,3),num:1,ex:`100원마다 3원이니까 ${fmt(b)}원이면 ${fmt(a)}원이에요. 이자가 붙은 돈에 또 이자가 붙어요!`})}
   if(has('bank')){const L=1000*K,a=L+L*.05;Q.push({q:`은행에서 ${fmt(L)}원을 빌렸어요. 하루 이자가 5%(100원마다 5원)면 내일 갚아야 할 돈은 얼마일까요?`,a,o:opts(a,50*K),num:1,ex:`${fmt(L)}원의 5%는 ${fmt(L*.05)}원. 그래서 ${fmt(a)}원을 갚아야 해요. 빌린 돈은 늦게 갚을수록 더 많이 갚아요.`})}
   if(has('cityhall')){const p=popN(),r=TAXR[S.tax]*K,a=p*r;if(p<=40)Q.push({q:`주민 ${p}명이 한 명에 ${fmt(r)}원씩 세금을 내요. 하루 세금은 모두 얼마일까요?`,a,o:opts(a,r*2),num:1,ex:`${p} × ${fmt(r)} = ${fmt(a)}원. 세금으로 병원·소방서 같은 모두를 위한 시설을 운영해요.`})}
   if(ORD.lastDone){const o=ORD.lastDone,a=o.reward;Q.push({q:`트럭 주문으로 ${IC(o.type)} ${W1(o.type,'을','를')} ${o.n}개 보내고 ${fmt(a)}원을 받았어요. 가게에서 ${fmt(ITM[o.type].base)}원씩 팔았다면 얼마였을까요?`,a:o.n*ITM[o.type].base,o:opts(o.n*ITM[o.type].base,ITM[o.type].base),num:1,ex:`${o.n} × ${fmt(ITM[o.type].base)} = ${fmt(o.n*ITM[o.type].base)}원. 큰 주문은 한 번에 많이 사 주는 대신 약속한 시간을 지켜야 해요.`})}
@@ -1066,7 +1068,7 @@ function makeQuiz(){const Q=[];
   S.qi=(S.qi||0)+1;return Q[(S.qi*7+Math.floor(Math.random()*Q.length))%Q.length]}
 function nextEvent(){const ok=EVENTS.filter(e=>e.id!==S.ev&&e.id!=='normal'&&(!e.need||has(e.need)));if(Math.random()<.28||!ok.length)return'normal';return pick(ok).id}
 function endDay(){paused=true;
-  const quiz=makeQuiz();ORD.lastDone=null;const interest=Math.floor(S.bank*.1);S.bank+=interest;D.interest=interest;
+  const quiz=makeQuiz();ORD.lastDone=null;const interest=Math.floor(S.bank*.03);S.bank+=interest;D.interest=interest;
   let wages=0;const wl=[];for(const id of['cashier','farmhand','porter'])if(has(id)){wages+=PADMAP[id].wage;wl.push(PADMAP[id])}D.wages=wages;
   const tax=has('cityhall')?popN()*TAXR[S.tax]*K:0,up=upkeep(),ul=PADS.filter(p=>has(p.id)&&p.upkeep);const loanInt=S.loan>0?Math.ceil(S.loan*.05/10)*10:0;S.loan+=loanInt;
   S.money+=tax-up-wages;
@@ -1084,7 +1086,7 @@ function endDay(){paused=true;
   const bonus=(100*Math.min(5,1+Math.floor(S.day/2)))*K*(has('school')?2:1)*(has('library')?1.5:1);
   const H=HAP();
   sheet.innerHTML=`<h2>🌙 ${S.day}일째 장부</h2><p>오늘 ${D.served}명의 손님에게 물건을 팔았어요. 행복도 ${face(H.h)} ${H.h}</p>
-  <h3>들어온 돈</h3><table class="led">${rows}${D.orderRev?`<tr><td>🚚 트럭 주문 ${D.orders}건</td><td class="n plus">+${fmt(D.orderRev)}원</td></tr>`:''}${D.tips?`<tr><td>🌳 팁</td><td class="n plus">+${fmt(D.tips)}원</td></tr>`:''}${tax?`<tr><td>🏛️ 세금 (주민 ${popN()}명 × ${fmt(TAXR[S.tax]*K)}원)</td><td class="n plus">+${fmt(tax)}원</td></tr>`:''}${interest?`<tr><td>🏦 은행 이자 (저금의 10%)</td><td class="n plus">+${fmt(interest)}원</td></tr>`:''}</table>
+  <h3>들어온 돈</h3><table class="led">${rows}${D.orderRev?`<tr><td>🚚 트럭 주문 ${D.orders}건</td><td class="n plus">+${fmt(D.orderRev)}원</td></tr>`:''}${D.tips?`<tr><td>🌳 팁</td><td class="n plus">+${fmt(D.tips)}원</td></tr>`:''}${tax?`<tr><td>🏛️ 세금 (주민 ${popN()}명 × ${fmt(TAXR[S.tax]*K)}원)</td><td class="n plus">+${fmt(tax)}원</td></tr>`:''}${interest?`<tr><td>🏦 은행 이자 (저금의 3%)</td><td class="n plus">+${fmt(interest)}원</td></tr>`:''}</table>
   ${wages||up||loanInt?`<h3>나간 돈</h3><table class="led">${wl.map(p=>`<tr><td>${p.icon} ${p.name.replace(' 고용','')} 일당</td><td class="n minus">−${fmt(p.wage)}원</td></tr>`).join('')}${ul.map(p=>`<tr><td>${p.icon} ${p.name} 유지비</td><td class="n minus">−${fmt(p.upkeep)}원</td></tr>`).join('')}${loanInt?`<tr><td>💳 대출 이자 (빚에 더해져요)</td><td class="n minus">−${fmt(loanInt)}원</td></tr>`:''}</table>`:''}
   <table class="led"><tr class="sum"><td>오늘 남은 돈 (순이익)</td><td class="n ${net>=0?'plus':'minus'}">${net>=0?'+':'−'}${fmt(Math.abs(net))}원</td></tr></table>
   ${D.invest?`<p>🏗️ 오늘 건물·기계를 사는 데 ${fmt(D.invest)}원을 썼어요. 이건 <b>투자</b>예요 — 내일도 계속 돈을 벌어 주니까 그냥 쓴 돈과 따로 적어요.</p>`:''}
