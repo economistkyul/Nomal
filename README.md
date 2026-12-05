@@ -5,3 +5,4 @@
 - `election-map/` 세계 선거 지도 (2026-11-04 기준 수집본)
 - `sejong-traffic/` 지금 세종 교통 — 세종 도로 혼잡을 색으로 보는 지도 (1단계 시제품) · https://nomal-sejong-traffic.vercel.app
 - `outbreak-radar/` 감염병 확산 레이더 — 질병청 감시자료로 질병·연령·시도별 확산 초기 신호를 보는 화면, GitHub Actions로 매일 자동 갱신 · https://economistkyul.github.io/Nomal/outbreak-radar/
+- `block-island/` 블록 섬 모험 — 아이와 함께 하는 공간 감각 게임(블록 세기·그림자 찾기·모양 돌리기·똑같이 쌓기), 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/block-island/
