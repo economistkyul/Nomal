@@ -240,7 +240,7 @@ const ALBA={skin:'#ffe0c2',shirt:'#3b6fe0',pants:'#2c3e66',hair:'#5a3a22',apron:
 
 const panel=$('#panel'),cv=$('#cv'),g=cv.getContext('2d'),toastEl=$('#toast'),modal=$('#modal');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let S=load(),R=null,CK=null,W=0,H=0,U=20,OX=0,OY=0,tt=0,uid=0,fx=[],toastT=0;
+let PH=[],S=load(),R=null,CK=null,W=0,H=0,U=20,OX=0,OY=0,tt=0,uid=0,fx=[],toastT=0;
 
 function fresh(){return{v:1,day:1,cash:50000,rep:3,inv:{},price:{},up:{},alba:false,dep:0,loan:0,hist:[],total:0,lvl:0,wx:'sun',ev:null,phase:'plan',order:{},log:null,last:null,sound:true,tab:'order',helper:false,seen:{},news:['곰곰 편의점에 오신 걸 환영해요, 사장님! 오늘 팔 물건을 주문하고 가격을 정한 다음 문을 열어요.']}}
 function load(){try{const t=JSON.parse(localStorage.getItem(KEY));if(t&&t.day)return Object.assign(fresh(),t)}catch(e){}return fresh()}
@@ -279,7 +279,7 @@ function custTotal(){
 }
 function openShop(){
  const c=orderCost();if(c>S.cash)return;
- save();
+ save();PH=[];
  S.cash-=c;for(const k in S.order)addStock(k,S.order[k]);S.order={};
  const n=custTotal(),sp=Array.from({length:n},()=>2+Math.random()*(DAY*.88)).sort((a,b)=>a-b);
  R={t:0,sp,si:0,n,people:[],q:[],speed:1,paused:false,albaT:0,
@@ -349,7 +349,7 @@ function angry(c){
  R.L.angry++;S.rep-=.12;c.bub={s:'너무 오래 기다렸어요!',t:2};leaveC(c);reslot();sfx.no();rTop();rPanel();
 }
 function startCK(c){
- CK={c,step:c.drink?'drink':'scan',cup:null,ing:[],units:[...c.basket],sc:[],given:{},tries:0,touched:false,recipe:!S.seen[c.drink]};
+ CK={c,step:c.drink?'drink':'scan',cup:null,ing:[],units:[...c.basket],sc:[],given:{},tries:0,touched:false,recipe:!S.seen[c.drink],hist:[]};
  c.bub={s:c.drink?D(c.drink).name+' 주세요!':'계산해 주세요!',t:2.4};rPanel();
 }
 function payFor(T){
@@ -382,12 +382,14 @@ function albaServe(c){
 /* ===== 계산대 조작 ===== */
 function ckAct(a,v){
  if(!CK)return;const c=CK.c;CK.touched=true;
+ if(a==='undo'){const h=CK.hist.pop();if(h){Object.assign(CK,JSON.parse(h));if(CK.step!=='pay'){delete CK.total;delete CK.pay;delete CK.card}sfx.tap();toast('방금 누른 것을 되돌렸어요')}rPanel();return}
+ if(['cup','ing','trash','scan','give','ungive'].includes(a)&&!(a==='ing'&&!CK.cup)&&!(a==='scan'&&CK.sc.includes(+v)))CK.hist.push(JSON.stringify({step:CK.step,cup:CK.cup,ing:CK.ing,sc:CK.sc,given:CK.given,total:CK.total,pay:CK.pay,card:CK.card}));
  if(a==='cup'){CK.cup=v;sfx.tap()}
  else if(a==='ing'){if(!CK.cup){sfx.no();toast('먼저 컵을 골라요!');return}const k=CK.ing.indexOf(v);k>=0?CK.ing.splice(k,1):CK.ing.push(v);sfx.tap()}
  else if(a==='trash'){CK.cup=null;CK.ing=[];sfx.tap()}
  else if(a==='recipe'){CK.recipe=!CK.recipe}
  else if(a==='brew'){
-  const d=D(c.drink),ok=CK.cup===d.cup&&CK.ing.length===d.ing.length&&d.ing.every(x=>CK.ing.includes(x));
+  CK.hist=[];const d=D(c.drink),ok=CK.cup===d.cup&&CK.ing.length===d.ing.length&&d.ing.every(x=>CK.ing.includes(x));
   if(ok){R.L.cogs+=d.cost;R.L.drinks++;S.seen[d.id]=1;CK.units.push('d:'+d.id);CK.step='scan';sfx.coin();c.bub={s:'와, 맛있겠다!',t:1.4}}
   else{R.L.dFail++;R.L.dWaste+=d.cost;CK.cup=null;CK.ing=[];sfx.no();c.bub={s:'주문한 거랑 달라요!',t:1.6};toast(`재료비 ${won(d.cost)}을 버렸어요. 다시 만들어요!`)}
  }
@@ -430,7 +432,7 @@ function rPlan(){
  if(S.tab==='bank')h+=rBank();
  if(S.tab==='rec')h+=rRec();
  h+=`<div class="foot"><div class="fl">주문 합계 <b class="j">${won(oc)}</b><br>주문하고 남는 현금 <b class="j ${left<0?'down':''}">${won(left)}</b><br><span class="sm">오늘 손님 약 ${custTotal()}명 · 가게 비용 ${won(RENT+elec()+(S.alba?WAGE:0))}</span></div>
- <button class="go" data-a="open" ${left<0||tot===0?'disabled':''}>가게 문 열기!</button></div>`;
+ <button class="sub" data-a="pundo" ${PH.length?'':'disabled'}>↶ 되돌리기</button><button class="go" data-a="open" ${left<0||tot===0?'disabled':''}>가게 문 열기!</button></div>`;
  return h;
 }
 function oCard(it){
@@ -466,8 +468,8 @@ function rRec(){
 
 /* 장사 중 */
 function rBiz(){
- return `<div class="bz"><span class="clk" id="clk"></span><div class="prog"><i id="prog"></i></div><button class="sub" data-a="spd">${R.speed===1?'2배속':'보통 속도'}</button><button class="sub" data-a="pause">${R.paused?'계속하기':'잠깐 멈춤'}</button></div>
- <div class="ss"><span>줄 선 손님 <b id="qN">0</b>명</span><span>오늘 매출 <b id="revT">0원</b></span><span>계산한 손님 <b>${R.L.served}</b>명</span></div>
+ return `<div class="bz"><span class="clk" id="clk">${clockTxt()}</span><div class="prog"><i id="prog" style="width:${Math.min(100,R.t/DAY*100)}%"></i></div><button class="sub" data-a="spd">${R.speed===1?'2배속':'보통 속도'}</button><button class="sub" data-a="pause">${R.paused?'계속하기':'잠깐 멈춤'}</button></div>
+ <div class="ss"><span>줄 선 손님 <b id="qN">${R.q.length}</b>명</span><span>오늘 매출 <b id="revT">${won(R.L.rev)}</b></span><span>계산한 손님 <b>${R.L.served}</b>명</span></div>
  ${rCK()}`;
 }
 function rCK(){
@@ -481,17 +483,18 @@ function rCK(){
   ${CK.recipe?`<div class="sm" style="margin-bottom:6px">레시피: <b>${d.cup==='H'?'뜨거운 컵':'차가운 컵'}</b> + ${d.ing.map(ingN).join(' + ')} <button class="sub" style="min-height:34px" data-a="recipe">숨기기</button></div>`:'<button class="sub" data-a="recipe" style="margin-bottom:6px">레시피 보기</button>'}
   <div class="ings">${cupB('H')}${cupB('I')}${ING.map(x=>`<button class="ig ${CK.ing.includes(x[0])?'on':''}" data-a="ing" data-v="${x[0]}" ${CK.cup?'':'aria-disabled="true"'}>${ic(x[2])}${x[1]}</button>`).join('')}</div>
   <div class="mug">만드는 중: ${CK.cup?ic(CK.cup==='H'?'cupH':'cupI'):'<span class="sm">컵을 골라요</span>'} ${CK.ing.map(ingN).join(' + ')}</div>
-  <div class="st"><button class="sub" data-a="trash">처음부터</button><button class="go" data-a="brew" ${CK.cup&&CK.ing.length?'':'disabled'}>음료 완성!</button></div>`;
+  <div class="st"><button class="sub" data-a="undo" ${CK.hist.length?'':'disabled'}>↶ 하나 되돌리기</button><button class="sub" data-a="trash">처음부터</button><button class="go" data-a="brew" ${CK.cup&&CK.ing.length?'':'disabled'}>음료 완성!</button></div>`;
  }
  else if(CK.step==='scan'){
   const run=CK.sc.reduce((s,k)=>s+uPrice(CK.units[k]),0);
   h=`<h3>바코드 찍기 <span class="tag">물건을 하나씩 눌러요</span></h3>
   <div class="scan">${CK.units.map((u,k)=>`<button class="sc ${CK.sc.includes(k)?'done':''}" data-a="scan" data-v="${k}" ${CK.sc.includes(k)?'disabled':''}>${uIc(u)}<span>${uName(u)}</span><em>${won(uPrice(u))}</em></button>`).join('')}</div>
-  <div class="rc">${CK.sc.map(k=>`<div><span>${uName(CK.units[k])}</span><span>${won(uPrice(CK.units[k]))}</span></div>`).join('')||'<div class="sm">아직 찍은 물건이 없어요</div>'}<div class="t"><span>합계</span><span>${won(run)}</span></div></div>`;
+  <div class="rc">${CK.sc.map(k=>`<div><span>${uName(CK.units[k])}</span><span>${won(uPrice(CK.units[k]))}</span></div>`).join('')||'<div class="sm">아직 찍은 물건이 없어요</div>'}<div class="t"><span>합계</span><span>${won(run)}</span></div></div>
+  <div class="st" style="margin-top:8px"><button class="sub" data-a="undo" ${CK.hist.length?'':'disabled'}>↶ 하나 되돌리기</button></div>`;
  }
  else if(CK.card){
   h=`<h3>카드 결제</h3><div class="pay"><div>계산할 돈<b>${won(CK.total)}</b></div><div>결제 방법<b>카드</b></div></div>
-  <div class="st"><button class="go" data-a="card">카드 결제 승인</button></div>`;
+  <div class="st"><button class="sub" data-a="undo" ${CK.hist.length?'':'disabled'}>↶ 바코드 다시 찍기</button><button class="go" data-a="card">카드 결제 승인</button></div>`;
  }
  else{
   const need=CK.pay-CK.total,gv=Object.keys(CK.given).reduce((s,k)=>s+k*CK.given[k],0),show=S.helper||CK.tries>=2;
@@ -499,7 +502,7 @@ function rCK(){
   <div class="pay"><div>계산할 돈<b>${won(CK.total)}</b></div><div>손님이 낸 돈<b>${won(CK.pay)}</b></div>
   <div class="eq">거스름돈 = ${CK.pay.toLocaleString()} − ${CK.total.toLocaleString()} = <b>${show?won(need):'?'}</b>${CK.tries&&!show?' <span class="down">(다시 계산해 봐요)</span>':''}</div></div>
   ${need===0?'<p>딱 맞게 냈어요! 거스름돈이 없어요.</p>':`<div class="tray">${[10000,5000,1000,500,100].map(v=>`<button class="m m${v}" data-a="give" data-v="${v}">${v.toLocaleString()}<em>${CK.given[v]||''}</em></button>`).join('')}</div>`}
-  <div class="gv"><span>건넬 돈 <b>${won(gv)}</b></span>${need?'<button class="sub" data-a="ungive">다시 세기</button>':''}</div>
+  <div class="gv"><span>건넬 돈 <b>${won(gv)}</b></span><span class="st"><button class="sub" data-a="undo" ${CK.hist.length?'':'disabled'}>↶ 하나 빼기</button>${need?'<button class="sub" data-a="ungive">다시 세기</button>':''}</span></div>
   <div class="st"><button class="go" data-a="change">${need?'거스름돈 주기':'영수증 주기'}</button></div>`;
  }
  const pl=Math.max(0,1-c.pat/c.patMax);
@@ -544,8 +547,10 @@ function rReport(){
 
 /* ===== 조작 연결 ===== */
 function act(a,v){
- if(['cup','ing','trash','recipe','brew','scan','card','give','ungive','change','helper'].includes(a))return ckAct(a,v);
+ if(['cup','ing','trash','recipe','brew','scan','card','give','ungive','change','helper','undo'].includes(a))return ckAct(a,v);
  if(a==='tab'){S.tab=v;sfx.tap();save();rPanel();return}
+ if(a==='pundo'){const h=PH.pop();if(h){const tab=S.tab;S=JSON.parse(h);S.tab=tab;sfx.tap();toast('방금 한 것을 되돌렸어요')}save();rTop();rPanel();return}
+ const snap=['o+','o5','o-','p+','p-','buy','alba','dep+','dep-','loan+','loan-'].includes(a)?JSON.stringify(S):null;
  if(a==='o+'||a==='o5'){const it=I(v);let k=a==='o5'?5:1;while(k-->0&&stockN(v)+(S.order[v]||0)<cap()&&S.cash-orderCost()>=it.cost)S.order[v]=(S.order[v]||0)+1;sfx.tap()}
  else if(a==='o-'){if(S.order[v]>0){S.order[v]--;sfx.tap()}}
  else if(a==='p+'){S.price[v]=Math.min(I(v).base*2,price(v)+100);sfx.tap()}
@@ -559,7 +564,8 @@ function act(a,v){
  else if(a==='open')return openShop();
  else if(a==='spd'){R.speed=R.speed===1?2:1}
  else if(a==='pause'){R.paused=!R.paused}
- else if(a==='next'){S.phase='plan';S.tab='order';S.order={};save();sfx.door();rTop();rPanel(true);return}
+ else if(a==='next'){PH=[];S.phase='plan';S.tab='order';S.order={};save();sfx.door();rTop();rPanel(true);return}
+ if(snap&&JSON.stringify(S)!==snap){PH.push(snap);if(PH.length>40)PH.shift()}
  if(S.phase==='plan')save();
  rTop();rPanel();
 }
@@ -567,7 +573,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b
 $('#sndB').addEventListener('click',()=>{S.sound=!S.sound;save();rTop();sfx.tap()});
 function showModal(h){$('#mbox').innerHTML=h;modal.classList.add('on');if(R)R.wasPaused=R.paused,R.paused=true}
 modal.addEventListener('click',e=>{const m=e.target.dataset.m;if(!m)return;modal.classList.remove('on');if(R)R.paused=!!R.wasPaused;
- if(m==='reset'){S=fresh();R=null;CK=null;fx=[];save();rTop();rPanel(true)}});
+ if(m==='reset'){PH=[];S=fresh();R=null;CK=null;fx=[];save();rTop();rPanel(true)}});
 $('#resetB').addEventListener('click',()=>showModal('<h3>처음부터 다시 할까요?</h3><p>돈, 가게 꾸미기, 기록이 모두 처음으로 돌아가요.</p><div class="bt"><button class="sub" data-m="no">아니요</button><button class="go" data-m="reset">처음부터</button></div>'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&R&&!R.paused){R.paused=true;if(S.phase==='biz')rPanel()}});
 
@@ -677,6 +683,7 @@ function arrive(c){
  else if(c.st==='leave')c.gone=true;
 }
 let uiT=0;
+function clockTxt(){if(R.t>=DAY)return'마감 중…';const m=9*60+R.t/DAY*720,h=m/60|0,mm=(m%60/10|0)*10;return `${h<12?'오전':'오후'} ${h>12?h-12:h}:${String(mm).padStart(2,'0')}`}
 function update(dt){
  if(S.phase!=='biz'||!R||R.paused)return;
  const gd=dt*R.speed;R.t+=gd;
@@ -689,8 +696,7 @@ function update(dt){
  if(S.alba&&atCounter(f)&&!(CK&&CK.touched)){R.albaT+=gd;if(R.albaT>4){R.albaT=0;CK=null;albaServe(f)}}else R.albaT=0;
  if(R.t>=DAY&&!R.people.length){endDay();return}
  uiT+=dt;if(uiT>.2){uiT=0;
-  const m=9*60+Math.min(R.t,DAY)/DAY*720,h=m/60|0,mm=(m%60/10|0)*10,el=$('#clk');
-  if(el)el.textContent=R.t>=DAY?'마감 중…':`${h<12?'오전':'오후'} ${h>12?h-12:h}:${String(mm).padStart(2,'0')}`;
+  const el=$('#clk');if(el)el.textContent=clockTxt();
   const pg=$('#prog');if(pg)pg.style.width=Math.min(100,R.t/DAY*100)+'%';
   const qn=$('#qN');if(qn)qn.textContent=R.q.length;const rv=$('#revT');if(rv)rv.textContent=won(R.L.rev);
   const pt=$('#patT');if(pt&&CK)pt.textContent=Math.round(Math.max(0,1-CK.c.pat/CK.c.patMax)*100);
