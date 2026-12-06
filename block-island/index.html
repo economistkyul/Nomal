@@ -62,7 +62,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 .gt{position:relative;min-height:122px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:"Black Han Sans";font-size:23px;text-shadow:0 2px 0 rgba(0,0,0,.35);padding:8px}
 .gt svg{width:58px;height:50px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
 .gt em{font-style:normal;font-family:Jua;font-size:15px;text-shadow:none;background:rgba(0,0,0,.28);border-radius:8px;padding:0 8px}
-.c5{background:#8e5cff!important}.c6{background:#0ea5a0!important}
+.c5{background:#8e5cff!important}.c6{background:#0ea5a0!important}.c7{background:#e0457b!important}.c8{background:#5b4bd6!important}
 .c1{background:#ff5b4f!important}.c2{background:#3d8ef0!important}.c3{background:#f2a900!important}.c4{background:#25ad57!important}
 .shelf{margin-top:18px}
 .shelf h2{font-size:22px;margin:0 0 6px}
@@ -84,6 +84,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 <button class="gt bk c4" data-g="build"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M15 12l7 4-7 4-7-4z" fill="#ff8a7d" stroke="#1b1f2e" stroke-width=".8"/><path d="M8 16v6l7 4v-6z" fill="#e84a3d" stroke="#1b1f2e" stroke-width=".8"/><path d="M22 16v6l-7 4v-6z" fill="#c13328" stroke="#1b1f2e" stroke-width=".8"/><path d="M15 3l7 4-7 4-7-4z" fill="#ffe066" stroke="#1b1f2e" stroke-width=".8"/><path d="M8 7v6l7 4v-6z" fill="#f7c331" stroke="#1b1f2e" stroke-width=".8"/><path d="M22 7v6l-7 4v-6z" fill="#d9a210" stroke="#1b1f2e" stroke-width=".8"/></svg>똑같이 쌓기<em data-s="build"></em></button>
 <button class="gt bk c5" data-g="match"><svg viewBox="0 0 30 26" aria-hidden="true"><g transform="rotate(-30 15 13)"><rect x="3" y="11" width="22" height="4" rx="1.5" fill="#f3cf8a" stroke="#1b1f2e" stroke-width=".8"/><ellipse cx="24" cy="13" rx="3.4" ry="2.8" fill="#e8402f" stroke="#1b1f2e" stroke-width=".8"/></g><g transform="rotate(30 15 13)"><rect x="3" y="11" width="22" height="4" rx="1.5" fill="#f3cf8a" stroke="#1b1f2e" stroke-width=".8"/><ellipse cx="24" cy="13" rx="3.4" ry="2.8" fill="#e8402f" stroke="#1b1f2e" stroke-width=".8"/></g></svg>성냥 퍼즐<em data-s="match"></em></button>
 <button class="gt bk c6" data-g="puzzle"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M3 4h8v8H3zM11 4h8v8h-8zM3 12h8v8H3z" fill="#ffd23f" stroke="#1b1f2e" stroke-width=".9"/><path d="M19 4h8v8h-8zM11 12h8v8h-8zM19 12h8v8h-8zM19 20h8v4h-8z" fill="#ff5b4f" stroke="#1b1f2e" stroke-width=".9" transform="translate(1.5 -1.5)"/></svg>조각 맞추기<em data-s="puzzle"></em></button>
+<button class="gt bk c7" data-g="net"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M11 1h7v6h-7zM4 7h7v6H4zM11 7h7v6h-7zM18 7h7v6h-7zM11 13h7v6h-7zM11 19h7v6h-7z" fill="#ffe066" stroke="#1b1f2e" stroke-width=".9"/><path d="M14.5 10l0 0" stroke="#1b1f2e"/></svg>전개도 접기<em data-s="net"></em></button>
+<button class="gt bk c8" data-g="maze"><svg viewBox="0 0 30 26" aria-hidden="true"><rect x="3" y="2" width="24" height="22" rx="2" fill="#a9e48f" stroke="#1b1f2e" stroke-width="1.6"/><path d="M3 9h13M12 9v8M8 17h12M21 2v10" stroke="#5a4632" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="7" cy="5.5" r="2" fill="#3d8ef0"/><path d="M23 18v5M23 18h4l-1 1.5 1 1.5h-4" fill="#ff4d4d" stroke="#1b1f2e" stroke-width=".8"/></svg>미로 길 찾기<em data-s="maze"></em></button>
 </div>
 <div class="shelf" id="shelf" hidden><h2>트로피 진열장</h2><div class="tros" id="tros"></div></div>
 
@@ -109,6 +111,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 <ul>
 <li>한 번에 맞히면 별을 받고, 그 게임의 단계가 조금씩 올라가요(20단계까지). 틀린 뒤 맞히면 단계가 살짝 내려가 아이 수준에 맞춰져요.</li>
 <li>막 누르기 방지: 문제가 나오면 '잘 보는 시간'(2~4초) 동안 답을 누를 수 없어요. 기회는 두 번이고, 틀리면 3초 '생각 시간' 뒤 보기 순서가 바뀌어요. 두 번 틀리면 정답과 풀이를 보여 주고 단계가 내려가요. 세 문제 연속 한 번에 못 맞히면 10초 쉬어 가요. 반대로 다섯 문제 연속 한 번에 맞히면 보너스 별을 받아요.</li>
+<li>전개도 접기는 '맞은편 칸 찾기' → '주사위가 되는 전개도 고르기' → '접으면 어떤 주사위?'(12단계부터 거울 주사위) → '주사위를 펼친 그림 찾기' 순서로 어려워져요.</li>
+<li>미로 길 찾기는 손가락으로 길 그리기(1~5단계) → 화살표로 길을 미리 짜기(6~10단계) → 로봇이 보는 방향 기준으로 명령하기(11단계부터)로 바뀌고, 보석을 먼저 주워야 하는 미로도 나와요. 명령 방식은 기회가 2번이에요.</li>
 <li>조각 맞추기는 조각을 끌어 판을 꽉 채우는 퍼즐이에요. 3단계부터 조각이 돌아간 채로, 11단계부터는 뒤집힌 채로도 나오고, 13단계부터 울퉁불퉁한 판이 나와요. 힌트를 쓰면 별은 받지 않아요.</li>
 <li>성냥 퍼즐은 '그림처럼 만들기' → '정사각형 만들기' → '성냥 숫자 식 고치기' 순서로 어려워져요. 힌트를 쓰면 별은 받지 않아요.</li>
 <li>5레벨마다 이벤트 게임(길 찾기·거울 블록·반짝 기억)이 열리고, 깨면 트로피를 받아요.</li>
@@ -160,6 +164,17 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 .opts.mopt{grid-template-columns:minmax(0,1fr)}
 .opts.mopt2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .play.full{grid-template-columns:minmax(0,1fr)}
+.netb svg{max-height:34vh}.netb .lb+svg{margin-top:4px}
+.nhl{fill:none;stroke:#fff;stroke-width:5;animation:tw .6s infinite alternate}
+.nmk{font-family:"Black Han Sans";font-size:12px;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mzb svg{max-height:56vh}.mztr{touch-action:none;cursor:pointer}
+.mzh{fill:#ffd23f;stroke:#1b1f2e;stroke-width:2;animation:tw .6s infinite alternate}
+.opts.mzo{grid-template-columns:minmax(0,1fr)}
+.opts .cmds{margin:0 0 10px;max-height:30vh;overflow:auto}
+.cmds span.tn{background:#8e5cff}.cmds span.ph{background:none;width:auto;color:var(--soft);font-family:Jua;font-size:15px}
+.pad3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pad3 button{min-height:70px;font-family:"Black Han Sans";font-size:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.pad3 small{font-family:Jua;font-size:14px}
 .play.full .opts{max-width:520px;margin:0 auto}
 @media (orientation:landscape){.pzb svg{max-height:64vh}}
 .pzc{fill:var(--mat);stroke:var(--matl);stroke-width:1.5}
@@ -611,10 +626,155 @@ function pzSVG(Q,o={}){
   return s+'</svg>';
 }
 
+/* ================= 전개도 접기 ================= */
+const NETS=(()=>{const a=[];for(const [t,b] of [[0,0],[0,1],[0,2],[0,3],[1,1],[1,2]])a.push([[0,1],[1,1],[2,1],[3,1],[t,0],[b,2]]);
+  for(const b of [1,2,3])a.push([[0,0],[1,0],[1,1],[2,1],[3,1],[b,2]]);
+  a.push([[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],[[0,0],[1,0],[2,0],[2,1],[3,1],[4,1]]);return a})();
+// 화면에 그린 전개도를 바깥쪽으로 접은 주사위: 첫 칸=위, 오른쪽 칸=동쪽, 위쪽 칸=북쪽
+const NORM=[[0,0,1],[0,0,-1],[0,1,0],[0,-1,0],[1,0,0],[-1,0,0]];
+const ROLL={'1,0':s=>({D:s.E,E:s.U,U:s.W,W:s.D,N:s.N,S:s.S}),'-1,0':s=>({D:s.W,W:s.U,U:s.E,E:s.D,N:s.N,S:s.S}),'0,-1':s=>({D:s.N,N:s.U,U:s.S,S:s.D,E:s.E,W:s.W}),'0,1':s=>({D:s.S,S:s.U,U:s.N,N:s.D,E:s.E,W:s.W})};
+function fold(c){
+  const n=c.length,st=Array(n).fill(null);st[0]={D:0,U:1,N:2,S:3,E:4,W:5};const q=[0];
+  while(q.length){const i=q.shift();for(let j=0;j<n;j++){const dx=c[j][0]-c[i][0],dy=c[j][1]-c[i][1];if(Math.abs(dx)+Math.abs(dy)!==1)continue;const ns=ROLL[dx+','+dy](st[i]);if(!st[j]){st[j]=ns;q.push(j)}else if(st[j].D!==ns.D)return null}}
+  if(st.some(s=>!s))return null;const f=st.map(s=>s.D);return new Set(f).size===6?f:null;
+}
+const cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const fid=v=>NORM.findIndex(n=>n[0]===v[0]&&n[1]===v[1]&&n[2]===v[2]);
+const vOK=(t,l,r)=>new Set([t,l,r]).size===3&&(t^1)!==l&&(t^1)!==r&&(l^1)!==r&&fid(cr(NORM[l],NORM[r]))===t;
+function rView(){const t=R(0,5),l=pick([0,1,2,3,4,5].filter(f=>f!==t&&f!==(t^1)));return [t,l,fid(cr(NORM[t],NORM[l]))]}
+const FC=['#ff5b4f','#3d8ef0','#ffd23f','#25ad57','#a66bff','#ff8a1f'];
+const FS=['<circle cx=".5" cy=".5" r=".17"/>','<circle cx=".5" cy=".5" r=".2" fill="none" stroke="#fff" stroke-width=".12"/>','<path d="M.41 .2h.18v.21h.21v.18h-.21v.21h-.18v-.21h-.21v-.18h.21z"/>','<path d="M.41 .2h.18v.21h.21v.18h-.21v.21h-.18v-.21h-.21v-.18h.21z" transform="rotate(45 .5 .5)"/>','<path d="M.5 .17L.83 .5L.5 .83L.17 .5z"/>','<circle cx=".3" cy=".3" r=".1"/><circle cx=".7" cy=".3" r=".1"/><circle cx=".3" cy=".7" r=".1"/><circle cx=".7" cy=".7" r=".1"/>'];
+const symG=k=>`<g fill="#fff">${FS[k]}</g>`;
+const faceSq=(k,x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})"><rect width="1" height="1" rx=".1" fill="${FC[k]}" stroke="#1b1f2e" stroke-width=".05"/>${symG(k)}</g>`;
+const cellNb=(c,i)=>c.map((p,j)=>j).filter(j=>Math.abs(c[j][0]-c[i][0])+Math.abs(c[j][1]-c[i][1])===1);
+function netSVG(c,sty,o={}){
+  const C=40,[w,h]=pzDim(c);let s=`<svg viewBox="-6 -6 ${w*C+12} ${h*C+12}" role="img" aria-label="전개도">`;
+  c.forEach(([x,y],i)=>{
+    s+=sty?faceSq(sty[i],x*C,y*C,C):`<rect x="${x*C}" y="${y*C}" width="${C}" height="${C}" rx="4" fill="#f3cf8a" stroke="#1b1f2e" stroke-width="2"/>`;
+    if(o.hl===i)s+=`<rect class="nhl" x="${x*C+3}" y="${y*C+3}" width="${C-6}" height="${C-6}" rx="5"/>`;
+    if(o.xs&&o.xs.includes(i))s+=`<path d="M${x*C+9} ${y*C+9}l22 22m0-22l-22 22" stroke="#1b1f2e" stroke-width="5" stroke-linecap="round"/><path d="M${x*C+9} ${y*C+9}l22 22m0-22l-22 22" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
+    if(o.marks)s+=`<circle cx="${x*C+C-9}" cy="${y*C+9}" r="8" fill="#1b1f2e"/><text class="nmk" x="${x*C+C-9}" y="${y*C+9.5}">${o.marks[i]}</text>`;
+  });
+  return s+'</svg>';
+}
+function isoCube(v,sty){
+  const c=34.64,dk=[0,-.14,-.3];
+  const f=(k,i,m)=>`<g transform="matrix(${m.join(' ')})"><rect width="1" height="1" fill="${sty?hex(FC[sty[k]],dk[i]):hex('#f3cf8a',dk[i])}"/>${sty?symG(sty[k]):''}</g>`;
+  return `<svg viewBox="-42 -46 84 92" role="img" aria-label="주사위">${f(v[0],0,[c,-20,c,20,-c,-20])}${f(v[1],1,[c,20,0,40,-c,-20])}${f(v[2],2,[c,-20,0,40,0,0])}<path d="M0 -40L${c} -20L${c} 20L0 40L${-c} 20L${-c} -20Z M${-c} -20L0 0L${c} -20M0 0V40" fill="none" stroke="#1b1f2e" stroke-width="2" stroke-linejoin="round"/></svg>`;
+}
+function netShape(only141){let c=only141?pick(NETS.slice(0,6)):pick(NETS);c=norm(c);if(R(0,1))c=norm(mir(c));return rotK(c,R(0,3))}
+const has22=c=>c.some(([x,y])=>has2(c,[x+1,y])&&has2(c,[x,y+1])&&has2(c,[x+1,y+1]));
+function nonNet(no22){for(let t=0;t<800;t++){const c=[[0,0]];while(c.length<6){const [x,y]=pick(c),[dx,dy]=pick(DIR),p=[x+dx,y+dy];if(!has2(c,p))c.push(p)}if(NETS.some(nt=>sameShape(nt,c)))continue;if(no22&&has22(c))continue;return norm(c)}return [[0,0],[1,0],[2,0],[3,0],[4,0],[5,0]]}
+const pairMarks=f=>f.map(x=>Math.floor(x/2)+1);
+function netQ(st){
+  const type=st<=6?'opp':st<=9?'valid':st<=14?'cube':pick(['cube','rev','rev','opp']);
+  const sty=shuffle([0,1,2,3,4,5]);
+  if(type==='valid'){const ok=netShape(false),ds=[];while(ds.length<3){const d=nonNet(st>=8);if(!ds.some(e=>sameShape(e,d)))ds.push(rotK(d,R(0,3)))}return {type,opts:shuffle([{c:ok,ok:1},...ds.map(c=>({c}))])}}
+  const c=netShape(st<=3),f=fold(c),cs=f.map(x=>sty[x]);
+  if(type==='opp'){const hl=R(0,5),op=f.indexOf(f[hl]^1),oth=shuffle([0,1,2,3,4,5].filter(i=>i!==hl&&i!==op)).slice(0,3);
+    return {type,c,f,cs,hl,opts:shuffle([{k:cs[op],ok:1},...oth.map(i=>({k:cs[i]}))])}}
+  const view=rView();
+  if(type==='cube'){
+    const kk=v=>v.join(),seen=new Set([kk(view)]),out=[];
+    if(st>=12){const m=[view[0],view[2],view[1]];out.push({v:m,mir:1});seen.add(kk(m))}
+    for(let g=0;g<800&&out.length<3;g++){const v=shuffle([0,1,2,3,4,5]).slice(0,3);if(vOK(...v)||seen.has(kk(v)))continue;if(g<500&&v.filter(x=>view.includes(x)).length<2)continue;seen.add(kk(v));out.push({v})}
+    return {type,c,f,cs,sty,opts:shuffle([{v:view,ok:1},...out])};
+  }
+  const opts=[{c,cs,ok:1}];
+  for(let g=0;g<800&&opts.length<4;g++){
+    const c2=netShape(false),f2=fold(c2),s2=shuffle([0,1,2,3,4,5]),inv=[];s2.forEach((sv,fc)=>inv[sv]=fc);
+    if(vOK(...view.map(fc=>inv[sty[fc]])))continue;
+    opts.push({c:c2,cs:f2.map(x=>s2[x]),mir:vOK(...[view[0],view[2],view[1]].map(fc=>inv[sty[fc]]))?1:0});
+  }
+  return {type,c,f,cs,sty,view,opts:shuffle(opts)};
+}
+
+/* ================= 미로 길 찾기 ================= */
+const MZT={1:[4,'trace',0],2:[5,'trace',0],3:[5,'trace',0],4:[6,'trace',0],5:[7,'trace',0],6:[4,'abs',0],7:[5,'abs',0],8:[5,'abs',0],9:[6,'abs',0],10:[6,'abs',1],11:[4,'rel',0],12:[4,'rel',0],13:[5,'rel',0],14:[5,'rel',0],15:[5,'rel',1],16:[6,'rel',0],17:[6,'rel',1],18:[6,'rel',1],19:[7,'rel',1],20:[7,'rel',1]};
+const MD=[[0,-1],[1,0],[0,1],[-1,0]],MZC=44;
+function genMaze(n){
+  const open=new Set(),seen=new Set([0]),st=[0];
+  while(st.length){const c=st[st.length-1],x=c%n,y=Math.floor(c/n);
+    const nb=shuffle(MD.map(([dx,dy])=>[x+dx,y+dy]).filter(([X,Y])=>X>=0&&Y>=0&&X<n&&Y<n&&!seen.has(Y*n+X)));
+    if(!nb.length){st.pop();continue}const d=nb[0][1]*n+nb[0][0];open.add(Math.min(c,d)+'|'+Math.max(c,d));seen.add(d);st.push(d)}
+  return open;
+}
+const mzOpen=(q,a,b)=>q.open.has(Math.min(a,b)+'|'+Math.max(a,b));
+function mzDist(q,s){const d=new Map([[s,0]]),pv=new Map(),qq=[s];while(qq.length){const c=qq.shift(),x=c%q.n,y=Math.floor(c/q.n);for(const [dx,dy] of MD){const X=x+dx,Y=y+dy,k=Y*q.n+X;if(X<0||Y<0||X>=q.n||Y>=q.n||d.has(k)||!mzOpen(q,c,k))continue;d.set(k,d.get(c)+1);pv.set(k,c);qq.push(k)}}return {d,pv}}
+function mzPath(q,a,b){const {pv}=mzDist(q,a),p=[b];while(p[0]!==a)p.unshift(pv.get(p[0]));return p}
+function mazeQ(st){
+  const [n,mode,gem]=MZT[st],Lmax=mode==='trace'?999:n*2+3;
+  for(let t=0;t<300;t++){
+    const q={kind:'mz',n,mode,open:genMaze(n)};
+    q.s=pick([0,n-1,n*(n-1),n*n-1]);const {d}=mzDist(q,q.s);
+    const cand=[...d].filter(([k,v])=>v<=Lmax&&v>=Math.min(Lmax,n+1));if(!cand.length)continue;
+    const mx=Math.max(...cand.map(e=>e[1]));q.g=pick(cand.filter(e=>e[1]>=mx-1))[0];
+    let sol=mzPath(q,q.s,q.g);q.gem=null;
+    if(gem){const on=new Set(sol),gc=[...d].filter(([k,v])=>!on.has(k)&&v>=2).map(e=>e[0]);if(!gc.length)continue;
+      q.gem=pick(gc);const s2=mzPath(q,q.s,q.gem).concat(mzPath(q,q.gem,q.g).slice(1));if(s2.length-1>Lmax+6)continue;sol=s2}
+    Object.assign(q,{sol,path:[q.s],cmds:[],pos:q.s,d0:R(0,3),got:false,run:false,fails:0});q.dir=q.d0;
+    return q;
+  }
+}
+const robot=(cx,cy,d)=>`<g transform="translate(${cx} ${cy}) rotate(${d*90})"><path d="M-8 -13L0 -24L8 -13Z" fill="#ffd23f" stroke="#1b1f2e" stroke-width="2"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#64748b" stroke="#1b1f2e" stroke-width="2"/><rect x="-9" y="-9" width="6" height="7" rx="1" fill="#7fe6ff"/><rect x="3" y="-9" width="6" height="7" rx="1" fill="#7fe6ff"/></g>`;
+function mzSVG(q,o={}){
+  const C=MZC,n=q.n,ce=k=>[k%n,Math.floor(k/n)],mid=k=>{const [x,y]=ce(k);return `${x*C+C/2},${y*C+C/2}`};
+  let s=`<svg viewBox="-8 -8 ${n*C+16} ${n*C+16}"${q.mode==='trace'?' class="mztr"':''} role="img" aria-label="미로">`;
+  s+=`<rect width="${n*C}" height="${n*C}" fill="var(--mat)"/>`;
+  {const [x,y]=ce(q.s);s+=`<rect x="${x*C+4}" y="${y*C+4}" width="${C-8}" height="${C-8}" rx="8" fill="#8cc6ff" opacity=".6"/>`}
+  if(o.sol)s+=`<polyline points="${o.sol.map(mid).join(' ')}" fill="none" stroke="#22b35e" stroke-width="7" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+  if(q.mode==='trace'&&q.path.length>1)s+=`<polyline points="${q.path.map(mid).join(' ')}" fill="none" stroke="#3d8ef0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`;
+  if(o.hint)o.hint.forEach(k=>{const [x,y]=ce(k);s+=`<circle class="mzh" cx="${x*C+C/2}" cy="${y*C+C/2}" r="8"/>`});
+  {const [gx,gy]=ce(q.g);s+=`<rect x="${gx*C+12}" y="${gy*C+6}" width="3" height="32" fill="#1b1f2e"/><path d="M${gx*C+15} ${gy*C+6}h18l-5 7 5 7h-18z" fill="#ff4d4d" stroke="#1b1f2e" stroke-width="1.5"/>`}
+  if(q.gem!=null&&!q.got){const [x,y]=ce(q.gem),cx=x*C+C/2,cy=y*C+C/2;s+=`<path d="M${cx} ${cy-13}L${cx+11} ${cy}L${cx} ${cy+13}L${cx-11} ${cy}Z" fill="#7fe6ff" stroke="#1b1f2e" stroke-width="2"/><path d="M${cx-11} ${cy}H${cx+11}" stroke="#1b1f2e" stroke-width="1"/>`}
+  let w='';for(let y=0;y<n;y++)for(let x=0;x<n;x++){const k=y*n+x;if(x<n-1&&!mzOpen(q,k,k+1))w+=`M${(x+1)*C} ${y*C}v${C}`;if(y<n-1&&!mzOpen(q,k,k+n))w+=`M${x*C} ${(y+1)*C}h${C}`}
+  s+=`<path d="${w}" stroke="#5a4632" stroke-width="7" stroke-linecap="round"/><rect width="${n*C}" height="${n*C}" fill="none" stroke="#5a4632" stroke-width="8"/>`;
+  const [px,py]=ce(q.mode==='trace'?q.path[q.path.length-1]:q.pos);
+  s+=q.mode==='rel'?robot(px*C+C/2,py*C+C/2,q.dir):avatar(S.lv,{head:1}).replace('<svg ',`<svg x="${px*C+4}" y="${py*C+4}" width="${C-8}" height="${C-8}" `);
+  return s+'</svg>';
+}
+const MSYM={u:'↑',d:'↓',l:'←',r:'→',f:'↑',tl:'↺',tr:'↻'};
+function mzCmds(cur){const el=$('mzc');if(!el)return;el.innerHTML=Q.cmds.length?Q.cmds.map((c,i)=>`<span class="${i===cur?'cur':''}${c==='tl'||c==='tr'?' tn':''}">${MSYM[c]}</span>`).join(''):`<span class="ph">${Q.mode==='rel'?'로봇이 할 일을 순서대로 넣어요':'화살표로 길을 만들어요'}</span>`}
+function mzOpts(){
+  const o=$('opts');o.className='opts mzo';
+  if(Q.mode==='trace'){o.innerHTML=`<button class="opt sm bk" data-k="reset">처음부터 다시 그리기</button>`;return}
+  const pad=Q.mode==='abs'?`<div class="pad"><span></span><button class="bk" data-k="u" aria-label="위">↑</button><span></span><button class="bk" data-k="l" aria-label="왼쪽">←</button><button class="bk" data-k="d" aria-label="아래">↓</button><button class="bk" data-k="r" aria-label="오른쪽">→</button></div>`
+    :`<div class="pad3"><button class="bk" data-k="tl">↺<small>왼쪽 돌기</small></button><button class="bk" data-k="f">↑<small>앞으로</small></button><button class="bk" data-k="tr">↻<small>오른쪽 돌기</small></button></div>`;
+  o.innerHTML=`<div class="cmds" id="mzc"></div>${pad}<div class="ectl"><button class="bk" data-k="x">하나 지우기</button><button class="bk go" data-k="go">출발!</button></div>`;mzCmds(-1);
+}
+function mzRun(){
+  if(!Q.cmds.length){mMsg('명령을 먼저 넣어요');return}
+  const q=Q;q.run=true;q.pos=q.s;q.dir=q.d0;q.got=false;drawStage();let i=0;
+  const fail=m=>{q.run=false;q.fails++;tone([220,165],.14,.3,.14);
+    if(q.fails>=2){q.showSol=true;drawStage();giveUp();return}
+    mMsg(`<b>${m}</b> 명령을 고쳐서 한 번 더!`);lockOpts(3000,'생각 시간');
+    setTimeout(()=>{if(Q!==q||solved)return;q.pos=q.s;q.dir=q.d0;q.got=false;drawStage();mzCmds(-1)},900)};
+  const step=()=>{
+    if(Q!==q||solved)return;
+    if(i>=q.cmds.length){fail(q.gem!=null&&!q.got?'보석을 아직 못 주웠어요.':'깃발까지 못 갔어요.');return}
+    const c=q.cmds[i];mzCmds(i);
+    if(c==='tl'||c==='tr'){q.dir=(q.dir+(c==='tl'?3:1))%4;tone([700],.1,.06,.08);drawStage();i++;setTimeout(step,330);return}
+    const d=q.mode==='rel'?q.dir:{u:0,r:1,d:2,l:3}[c],x=q.pos%q.n,y=Math.floor(q.pos/q.n),X=x+MD[d][0],Y=y+MD[d][1],nk=Y*q.n+X;
+    if(X<0||Y<0||X>=q.n||Y>=q.n||!mzOpen(q,q.pos,nk)){fail('쿵! 벽에 부딪혔어요.');return}
+    q.pos=nk;if(nk===q.gem)q.got=true;tone([520+i*20],.1,.08,.1);drawStage();i++;
+    if(nk===q.g&&(q.gem==null||q.got)){q.run=false;tries=q.peek||q.fails?2:1;win();return}
+    setTimeout(step,360);
+  };
+  $('fb').className='fb';$('fb').innerHTML='';setTimeout(step,250);
+}
+function mzTrace(c){
+  if(c<0||solved)return;const P=Q.path,last=P[P.length-1];if(c===last)return;
+  const i=P.indexOf(c);if(i>=0){Q.path=P.slice(0,i+1);drawStage();return}
+  const dx=Math.abs(c%Q.n-last%Q.n),dy=Math.abs(Math.floor(c/Q.n)-Math.floor(last/Q.n));if(dx+dy!==1)return;
+  if(!mzOpen(Q,last,c)){if(Q.bump!==c){Q.bump=c;tone([220],.1,.1,.1);mMsg('벽이 막고 있어요')}return}
+  Q.bump=null;P.push(c);tone([600+P.length*6],.1,.05,.06);drawStage();
+  if(c===Q.g){tries=Q.peek?2:1;win()}
+}
+
 /* ================= 저장 상태 ================= */
-const GAMES=['count','shadow','rotate','build','match','puzzle'];
-const GNAME={count:'블록 세기',shadow:'그림자 찾기',rotate:'모양 돌리기',build:'똑같이 쌓기',match:'성냥 퍼즐',puzzle:'조각 맞추기'};
-const fresh=()=>({lv:1,xp:0,stars:0,sk:{count:1,shadow:1,rotate:1,build:1,match:1,puzzle:1},tro:[],pend:0,sound:true});
+const GAMES=['count','shadow','rotate','build','match','puzzle','net','maze'];
+const GNAME={count:'블록 세기',shadow:'그림자 찾기',rotate:'모양 돌리기',build:'똑같이 쌓기',match:'성냥 퍼즐',puzzle:'조각 맞추기',net:'전개도 접기',maze:'미로 길 찾기'};
+const fresh=()=>({lv:1,xp:0,stars:0,sk:{count:1,shadow:1,rotate:1,build:1,match:1,puzzle:1,net:1,maze:1},tro:[],pend:0,sound:true});
 let S=fresh(),trial=false;
 const KEY='blockisland2';
 function load(){
@@ -675,7 +835,7 @@ $('m2').onclick=()=>{$('modal').hidden=true;drawHud();if(mFns[1])mFns[1]()};
 
 /* ================= 문제 게임 ================= */
 let G='count',solved=false,tries=0,hint=false,rotDeg=0;
-const HINT={count:'층마다 색칠',shadow:'꼭대기에 점',rotate:'돌려 보기',build:'숫자로 보기',match:'힌트',puzzle:'힌트'};
+const HINT={count:'층마다 색칠',shadow:'꼭대기에 점',rotate:'돌려 보기',build:'숫자로 보기',match:'힌트',puzzle:'힌트',net:'힌트',maze:'힌트'};
 function drawStage(){
   const st=$('stage');st.className='stage';
   if(G==='count')st.innerHTML=`<div class="box">${scene(Q.h,{mh:Q.mh,layers:hint})}</div>`;
@@ -684,6 +844,15 @@ function drawStage(){
     else st.innerHTML=`<div class="box">${scene(Q.h,{mh:Q.mh,col:BLUE,light:Q.view,hl:hint?Q.view:''})}</div>`;
   }
   else if(G==='rotate')st.innerHTML=`<div class="box"><div class="lb">보기</div><div class="tgt" id="tgt" style="transform:rotate(${rotDeg}deg)">${poly(Q.t,LAYER[2])}</div></div>`;
+  else if(G==='net'){
+    let h='',lb='';
+    if(Q.type==='opp'){lb='전개도';h=netSVG(Q.c,Q.cs,{hl:Q.hl,xs:hint&&!Q.pairs?cellNb(Q.c,Q.hl):null,marks:Q.pairs?pairMarks(Q.f):null})}
+    else if(Q.type==='valid'){lb='주사위 상자';h=isoCube([0,4,2],null)}
+    else if(Q.type==='cube'){lb='전개도';h=netSVG(Q.c,Q.cs,{marks:hint||Q.pairs?pairMarks(Q.f):null})}
+    else{lb='주사위';h=isoCube(Q.view,Q.sty)+(Q.pairs?`<div class="lb">정답 전개도</div>${netSVG(Q.c,Q.cs,{marks:pairMarks(Q.f)})}`:'')}
+    st.innerHTML=`<div class="box netb"><div class="lb">${lb}</div>${h}</div>`;
+  }
+  else if(G==='maze')st.innerHTML=`<div class="box mzb">${mzSVG(Q,{sol:Q.showSol?Q.sol:null,hint:Q.hintCells})}</div>`;
   else if(G==='puzzle')st.innerHTML=`<div class="box pzb">${pzSVG(Q,{hint})}</div>`;
   else if(G==='match'){
     const tg=Q.mode==='copy'?`<div class="box"><div class="lb">이 모양처럼</div><div class="mtg">${matchSVG(Q,{only:Q.sol})}</div></div>`:'';
@@ -701,6 +870,8 @@ function drawOpts(){
   if(G==='count'){o.className='opts';o.innerHTML=Q.opts.map((v,i)=>`<button class="opt bk${v.bad?' no':''}" data-i="${i}" aria-label="${v.v}개"${v.bad?' disabled':''}>${v.v}</button>`).join('')}
   else if(G==='shadow'){o.className=pc;o.innerHTML=Q.opts.map((v,i)=>`<button class="opt bk${v.bad?' no':''}" data-i="${i}" aria-label="${i+1}번"${v.bad?' disabled':''}>${Q.view==='top'?scene(v.f,{flat:1,mh:0,label:'그림자'}):sil(v.f,Q.mh)}</button>`).join('')}
   else if(G==='rotate'){o.className=pc;o.innerHTML=Q.opts.map((v,i)=>`<button class="opt bk${v.bad?' no':''}" data-i="${i}" aria-label="${i+1}번 모양"${v.bad?' disabled':''}>${poly(v.c,LAYER[2])}</button>`).join('')}
+  else if(G==='net'){o.className='opts pic4';o.innerHTML=Q.opts.map((v,i)=>{const inner=Q.type==='opp'?`<svg viewBox="-4 -4 48 48">${faceSq(v.k,0,0,40)}</svg>`:Q.type==='valid'?netSVG(v.c,null):Q.type==='cube'?isoCube(v.v,Q.sty):netSVG(v.c,v.cs);return `<button class="opt bk${v.bad?' no':''}" data-i="${i}" aria-label="${i+1}번"${v.bad?' disabled':''}>${inner}</button>`}).join('')}
+  else if(G==='maze')mzOpts();
   else if(G==='puzzle'){o.className=Q.flip?'opts mopt2':'opts mopt';o.innerHTML=(Q.flip?`<button class="opt sm bk" data-m="flip">뒤집기</button>`:'')+`<button class="opt sm bk" data-m="reset">다시</button>`}
   else if(G==='match'){const mv=moved(Q);o.className='opts mopt';o.innerHTML=`<div class="mstat">옮긴 성냥 <b>${mv}</b> / ${Q.M}개</div><button class="opt sm bk" data-m="reset">처음으로</button>`}
   else{o.className='opts bld';o.innerHTML=`<button class="opt sm bk" data-m="add" aria-pressed="${Q.mode==='add'}">+ 쌓기</button><button class="opt sm bk" data-m="del" aria-pressed="${Q.mode==='del'}">− 빼기</button><button class="opt sm bk" data-m="clr">다시</button>`}
@@ -719,6 +890,15 @@ function newQ(){
       q='손전등 쪽에서 보면?';sub='벽에 생기는 그림자 모양을 찾아요';hn='빛 닿는 면';}
   }
   else if(G==='rotate'){Q=rotQ(st);q='돌리면 똑같은 모양은?';sub=st>=10?'뒤집은 모양은 안 돼요!':'빙글 돌리는 걸 상상해 봐요';}
+  else if(G==='net'){Q=netQ(st);
+    if(Q.type==='opp'){q='반짝이는 칸의 맞은편은?';sub='접어서 주사위를 만들면 마주 보는 칸을 찾아요'}
+    else if(Q.type==='valid'){q='접으면 주사위가 되는 건?';sub='종이를 접어 상자를 만든다고 상상해 봐요'}
+    else if(Q.type==='cube'){q='접으면 어떤 주사위가 될까?';sub=st>=12?'거울에 비친 것처럼 순서가 바뀐 주사위도 있어요!':'마주 보는 칸은 한꺼번에 보이지 않아요'}
+    else{q='이 주사위를 펼친 그림은?';sub='보이는 세 칸이 전개도에서 어떻게 이웃하는지 봐요'}}
+  else if(G==='maze'){Q=mazeQ(st);const gm=Q.gem!=null?' · 보석을 먼저 주워요':'';
+    if(Q.mode==='trace'){q='손가락으로 길을 그려요!';sub='파란 칸에서 깃발까지 벽을 피해 이어 그려요'}
+    else if(Q.mode==='abs'){q='길을 미리 짜고 출발!';sub='화살표로 길을 다 만든 다음 출발 · 기회는 2번'+gm}
+    else{q='로봇에게 명령해요!';sub='노란 뿔 쪽이 로봇의 앞 · 기회는 2번'+gm}}
   else if(G==='puzzle'){Q=pzQ(st);q='조각을 모두 맞춰요!';
     sub=Q.flip?'끌어서 넣기 · 누르면 돌리기 · 뒤집기 버튼도 있어요':Q.rot?'조각을 끌어서 넣어요 · 누르면 빙글 돌아가요':'조각을 끌어서 빈칸에 쏙 넣어요';}
   else if(G==='match'){Q=matchQ(st);Q.sel=null;
@@ -734,7 +914,7 @@ function newQ(){
   $('next').textContent='다른 문제';$('next').classList.remove('go');
   $('fb').className='fb';$('fb').innerHTML='';
   drawStage();drawOpts();drawHud();
-  if(G==='count'||G==='shadow'||G==='rotate')lockOpts(st<=5?2000:st<=12?3000:4000,'잘 보는 시간');else unlock();
+  if(G==='count'||G==='shadow'||G==='rotate'||G==='net')lockOpts(st<=5?2000:st<=12?3000:4000,'잘 보는 시간');else unlock();
 }
 let lockT=0,lockTok=0,combo=0,fails=0;
 function lockOpts(ms,label){
@@ -793,7 +973,9 @@ function explain(){
   else if(G==='rotate'){
     rotDeg+=((Q.k*90-rotDeg)%360+360)%360;const t=$('tgt');if(t)t.style.transform=`rotate(${rotDeg}deg)`;
     ex=`<p>보기를 ${['','오른쪽으로 한 번','두 번(반 바퀴)','왼쪽으로 한 번'][Q.k]} 돌리면 똑같아요</p>`;
-  }else if(G==='puzzle'){Q.sel=null;hint=false;drawStage();ex=`<p>조각 ${Q.pcs.length}개로 판을 꽉 채웠어요!</p>`}
+  }else if(G==='net'){Q.pairs=true;hint=false;drawStage();ex=Q.type==='valid'?'<p>한 꼭짓점에 네 칸이 모이거나 한 줄에 다섯 칸이 넘으면 접을 수 없어요</p>':'<p>같은 숫자 칸끼리 접으면 서로 마주 봐요. 마주 보는 칸은 한꺼번에 보이지 않아요</p>'+(Q.opts.some(o=>o.mir)?'<p class="note">거울에 비친 주사위는 세 칸의 순서(시계 방향)가 거꾸로예요</p>':'')}
+  else if(G==='maze'){Q.hintCells=null;if(!solved||tries>1){Q.showSol=true}drawStage();ex=Q.showSol?'<p>초록 점선이 깃발까지 가는 길이에요</p>':`<p>${Q.mode==='rel'?'로봇이':'블록이'} 깃발에 도착했어요!</p>`}
+  else if(G==='puzzle'){Q.sel=null;hint=false;drawStage();ex=`<p>조각 ${Q.pcs.length}개로 판을 꽉 채웠어요!</p>`}
   else if(G==='match'){Q.sel=null;hint=false;drawStage();ex=Q.mode==='copy'?'<p>그림과 똑같아요!</p>':Q.mode==='sq'?`<p>정사각형 ${Q.K}개 완성!</p>`:`<p><b>${eqText(Q.on)}</b> 맞는 식이에요!</p>`}
   else{if(Q.map){hint=true;drawStage()}ex='<p>진짜 블록으로도 쌓아 볼까요?</p>'}
   return ex;
@@ -802,11 +984,18 @@ function lose(o){
   let m='';
   if(G==='count')m=o.v<Q.ans?(Q.mh===1?'빠뜨린 블록이 있어요. 다시 세어 봐요':'아래에 숨은 블록을 찾아봐요'):'하나를 두 번 센 건 아닐까?';
   else if(G==='shadow')m=Q.view==='top'?'칸 수와 자리를 비교해 봐요':'손전등 쪽에서 본 높이를 하나씩 세어 봐요';
+  else if(G==='net')m=Q.type==='opp'?'그 칸은 접으면 바로 옆에 붙어요. 사이에 한 칸 건너뛴 칸을 찾아봐요':Q.type==='valid'?'그 모양은 접으면 겹치거나 빈 곳이 생겨요':o.mir?'아깝다! 거울에 비친 것처럼 순서가 바뀌었어요':'마주 보는 두 칸이 한꺼번에 보이지 않는지 확인해 봐요';
   else m=o.mir?'그건 뒤집은 모양이에요!':'모양이 조금 달라요';
   $('fb').className='fb bad';$('fb').innerHTML=`<div class="big">다시 해 볼까?</div><p>${m}</p>`;
 }
 $('opts').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(G==='maze'){if(solved||Q.run)return;if(locked()){nudge();return}const k=b.dataset.k;
+    if(k==='reset'){Q.path=[Q.s];drawStage()}
+    else if(MSYM[k]){if(Q.cmds.length<40){Q.cmds.push(k);tone([600],.1,.06,.08)}mzCmds(-1)}
+    else if(k==='x'){Q.cmds.pop();mzCmds(-1)}
+    else if(k==='go')mzRun();
+    return}
   if(G==='puzzle'){if(solved)return;const m=b.dataset.m;
     if(m==='reset'){Q.pcs.forEach(p=>p.pl=null);Q.sel=null}
     else if(m==='flip'){const p=Q.pcs[Q.sel];if(!p){mMsg('뒤집을 조각을 먼저 눌러요');return}p.pl=null;p.cells=norm(mir(p.cells));tone([600],.1,.08,.1)}
@@ -854,6 +1043,15 @@ function matchTap(e){
   }
 }
 $('hint').onclick=()=>{
+  if(G==='net'){if(solved)return;
+    if(Q.type==='opp'){hint=true;drawStage();mMsg('✕ 칸은 접으면 바로 옆에 붙어서 맞은편이 될 수 없어요')}
+    else if(Q.type==='cube'){hint=true;drawStage();mMsg('같은 숫자 칸은 서로 마주 봐요. 둘이 한꺼번에 보이면 틀린 주사위!')}
+    else if(Q.type==='valid')mMsg('네 칸이 네모로 뭉쳐 있거나, 한 줄에 다섯 칸이 넘는 모양은 접을 수 없어요');
+    else mMsg('주사위에서 붙어 있는 두 칸은 전개도를 접었을 때도 붙어야 해요');
+    return}
+  if(G==='maze'){if(solved)return;Q.peek=1;
+    const from=Q.mode==='trace'?Q.path[Q.path.length-1]:Q.s,tg=Q.gem!=null&&Q.mode!=='trace'?Q.gem:Q.g;
+    Q.hintCells=(Q.mode==='trace'?mzPath(Q,from,tg):Q.sol).slice(1,4);drawStage();mMsg('반짝이는 점을 따라가 봐요');return}
   if(G==='puzzle'){if(solved)return;Q.peek=1;hint=true;drawStage();mMsg('점선 자리에 들어갈 조각을 찾아 돌려 봐요');return}
   if(G==='match'){if(solved)return;Q.peek=1;hint=true;drawStage();mMsg('반짝이는 성냥을 반짝이는 자리로 옮겨 봐요');return}
   if(G==='rotate'){rotDeg+=90;const t=$('tgt');if(t)t.style.transform=`rotate(${rotDeg}deg)`;return}
@@ -861,6 +1059,11 @@ $('hint').onclick=()=>{
   if(G==='build'&&Q.map&&!solved)Q.peek=1;
   hint=!hint;drawStage();
 };
+let mzd=false;
+function mzCellAt(e){const svg=$('stage').querySelector('svg');if(!svg)return -1;const p=svgPt(svg,e),x=Math.floor(p.x/MZC),y=Math.floor(p.y/MZC);return x<0||y<0||x>=Q.n||y>=Q.n?-1:y*Q.n+x}
+$('stage').addEventListener('pointerdown',e=>{if(G!=='maze'||solved||Q.mode!=='trace')return;if(locked()){nudge();return}e.preventDefault();mzd=true;try{$('stage').setPointerCapture(e.pointerId)}catch(_){}mzTrace(mzCellAt(e))});
+$('stage').addEventListener('pointermove',e=>{if(mzd&&G==='maze')mzTrace(mzCellAt(e))});
+$('stage').addEventListener('pointerup',()=>{mzd=false});$('stage').addEventListener('pointercancel',()=>{mzd=false});
 let pzd=null;
 function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
 $('stage').addEventListener('pointerdown',e=>{
@@ -1039,7 +1242,7 @@ $('reset').onclick=()=>{
   try{localStorage.removeItem(KEY)}catch(e){}save();$('reset').textContent='처음부터 다시';drawHome();
 };
 load();drawHome();
-if(/selftest/.test(location.search))window.__q=()=>Q;
+if(/selftest/.test(location.search)){window.__q=()=>Q;window.__t={fold,NETS,vOK,NORM}}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
