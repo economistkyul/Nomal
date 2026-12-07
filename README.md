@@ -6,5 +6,5 @@
 - `sejong-traffic/` 지금 세종 교통 — 세종 도로 혼잡을 색으로 보는 지도 (1단계 시제품) · https://nomal-sejong-traffic.vercel.app
 - `outbreak-radar/` 감염병 확산 레이더 — 질병청 감시자료로 질병·연령·시도별 확산 초기 신호를 보는 화면, GitHub Actions로 매일 자동 갱신 · https://economistkyul.github.io/Nomal/outbreak-radar/
 - `block-island/` 블록 섬 모험 — 아이와 함께 하는 공간 감각 게임(공간·수학·논리·기억 4개 섬, 28가지 두뇌 게임, 오늘의 도전), 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/block-island/
-- `gomgom-tycoon/` 곰곰 상점가 — 편의점·카페를 사서 운영하며 원가·이익·거스름돈·재고·이자·투자를 배우는 경제 게임(단골 도감·미션·옷장·가게 꾸미기), 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/gomgom-tycoon/
+- `gomgom-tycoon/` 곰곰 상점가 — 편의점·카페를 사서 운영하며 원가·이익·거스름돈·재고·이자·투자를 배우는 경제 게임(단골 도감·옷장·가게 꾸미기), 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/gomgom-tycoon/
 - `brain-dojo/` 곰곰 두뇌 도장 — 바둑·체스·오목·벽바둑·흑과백·결합 등 12가지 두뇌 보드게임을 컴퓨터와 두며 10급에서 초단까지 키우는 게임, 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/brain-dojo/
