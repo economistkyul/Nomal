@@ -164,6 +164,10 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 .think{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:17px;color:var(--soft)}
 .think i{flex:1;height:14px;border-radius:7px;background:var(--gold);border:2px solid var(--line);transform-origin:left;animation:shrink linear forwards}
 .think i.sand{background:linear-gradient(90deg,#f2a900,#ffd23f)}
+.think i.js{animation:none;transform-origin:left}
+.think .secs{font-family:"Black Han Sans";font-size:20px;color:var(--ink);min-width:3.2em;white-space:nowrap}
+.think .secs.hurry{color:var(--acc)}
+.think .glass{width:26px;height:34px;display:block}
 .think .late{color:var(--acc)}
 .up.gem{background:#14b8a6}
 .play.full .think{max-width:520px;margin:0 auto 10px}
@@ -1109,9 +1113,10 @@ function newQ(){
 }
 let lockT=0,lockTok=0,combo=0,fails=0;
 function lockOpts(ms,label){
-  const tk=++lockTok;lockT=Date.now()+ms;$('opts').classList.add('locked');
-  const t=$('think');t.hidden=false;t.innerHTML=`<span>${label}</span><i style="animation-duration:${ms}ms"></i>`;
-  setTimeout(()=>{if(tk===lockTok)unlock()},ms);
+  const tk=++lockTok,end=Date.now()+ms;lockT=end;$('opts').classList.add('locked');
+  const t=$('think');t.hidden=false;t.innerHTML=`<span>${label}</span><span class="secs" id="lkS"></span><i class="js" id="lkB"></i>`;
+  const tick=()=>{if(tk!==lockTok)return clearInterval(iv);const rem=Math.max(0,end-Date.now()),a=$('lkS'),b=$('lkB');if(a)a.textContent=Math.ceil(rem/1000)+'초';if(b)b.style.transform=`scaleX(${rem/ms})`;if(rem<=0){clearInterval(iv);unlock()}};
+  const iv=setInterval(tick,100);tick();
 }
 function unlock(){lockTok++;lockT=0;$('opts').classList.remove('locked');$('think').hidden=true}
 const locked=()=>Date.now()<lockT;
@@ -1282,11 +1287,21 @@ $('stage').addEventListener('pointermove',e=>{
   const pv=tgd.svg.querySelector('#tgpv');if(pv)pv.innerHTML=near?`<path class="${ok?'pvok':'pvno'}" d="${polyD(tgShape(p.i,p.r,p.m),bx,by)}"/>`:'';
 });
 function tgFull(Q){let n=0;Q.pcs.forEach(p=>{if(p.pl)n+=tgA(p).length});return n===Q.sil.size}
-let tgTk=0;
+const glass=f=>{const top=Math.max(0,Math.min(1,f)),h=12*top,hb=12*(1-top);return `<svg class="glass" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 2h18M3 30h18" stroke="#7a5230" stroke-width="3" stroke-linecap="round"/><path d="M5 3h14c0 7-6 9-6 13 0 4 6 6 6 13H5c0-7 6-9 6-13 0-4-6-6-6-13z" fill="#e6f5ff" stroke="#1b1f2e" stroke-width="1.5"/>${h>0?`<path d="M${12-h*.55} ${15-h}h${h*1.1}L12 15z" fill="#f2a900"/>`:''}${hb>0?`<path d="M${12-hb*.6} 29h${hb*1.2}L12 ${29-hb}z" fill="#f2a900"/>`:''}${f>0&&f<1?'<path d="M12 15v14" stroke="#f2a900" stroke-width="1.2"/>':''}</svg>`};
+let tgTk=0,tgIv=0;
 function tgTimer(){
-  const t=$('think'),tk=++tgTk;if(!Q.limit){t.hidden=true;return}
-  Q.t0=Date.now();t.hidden=false;t.innerHTML=`<span>모래시계 ${Q.limit}초</span><i class="sand" style="animation-duration:${Q.limit}s"></i>`;
-  const q=Q;setTimeout(()=>{if(tk!==tgTk||Q!==q||solved||G!=='tangram')return;q.late=1;t.innerHTML='<span class="late">모래가 다 떨어졌어요! 끝까지 맞춰 봐요 (이번엔 별 없음)</span>';tone([330,262],.15,.3,.12)},Q.limit*1000);
+  const t=$('think'),tk=++tgTk;clearInterval(tgIv);if(!Q.limit){t.hidden=true;return}
+  Q.t0=Date.now();t.hidden=false;const q=Q;
+  t.innerHTML=`<span id="tgG">${glass(1)}</span><span id="tgS" class="secs"></span><i class="sand js" id="tgB"></i>`;
+  const tick=()=>{
+    if(tk!==tgTk||Q!==q||solved||G!=='tangram'){clearInterval(tgIv);return}
+    const rem=Math.max(0,q.limit-(Date.now()-q.t0)/1000),f=rem/q.limit;
+    const S1=$('tgS'),B=$('tgB'),Gl=$('tgG');if(!S1||!B)return;
+    S1.textContent=`남은 시간 ${Math.ceil(rem)}초`;S1.classList.toggle('hurry',rem<=10&&rem>0);
+    B.style.transform=`scaleX(${f})`;Gl.innerHTML=glass(f);
+    if(rem<=0){clearInterval(tgIv);q.late=1;t.innerHTML=`<span>${glass(0)}</span><span class="late">모래가 다 떨어졌어요! 끝까지 맞춰 봐요 (이번엔 별 없음)</span>`;tone([330,262],.15,.3,.12)}
+  };
+  tick();tgIv=setInterval(tick,250);
 }
 function tgEnd(e,cancel){
   if(!tgd)return;const d=tgd;tgd=null;const p=Q.pcs[d.i];Q.sel=d.i;
@@ -1359,7 +1374,7 @@ function rest(){
   const b=$('m1');b.disabled=true;
   const iv=setInterval(()=>{n--;if(n>0)b.textContent=`${n}`;else{clearInterval(iv);b.disabled=false;b.textContent='다시 도전!'}},1000);
 }
-$('back').onclick=()=>{unlock();show('home')};
+$('back').onclick=()=>{unlock();tgTk++;clearInterval(tgIv);show('home')};
 
 /* ================= 이벤트 게임 ================= */
 let E=null;
