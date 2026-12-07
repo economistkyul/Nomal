@@ -1,7 +1,7 @@
 {
-  "name": "곰곰 편의점 타이쿤",
-  "short_name": "곰곰 편의점",
-  "description": "편의점을 운영하며 원가·이익·거스름돈·이자를 배우는 경제 게임",
+  "name": "곰곰 상점가",
+  "short_name": "곰곰 상점가",
+  "description": "편의점·카페를 운영하며 원가·이익·거스름돈·재고·이자를 배우는 경제 게임",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
@@ -10,8 +10,23 @@
   "theme_color": "#ff5a5f",
   "lang": "ko",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
