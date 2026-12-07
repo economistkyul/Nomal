@@ -1,5 +1,5 @@
 // 블록 섬 모험 — 오프라인 실행용 서비스 워커
-const CACHE = 'block-island-v7';
+const CACHE = 'block-island-v8';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {

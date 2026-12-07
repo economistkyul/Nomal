@@ -115,7 +115,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 <li>막 누르기 방지: 문제가 나오면 '잘 보는 시간'(2~4초) 동안 답을 누를 수 없어요. 기회는 두 번이고, 틀리면 3초 '생각 시간' 뒤 보기 순서가 바뀌어요. 두 번 틀리면 정답과 풀이를 보여 주고 단계가 내려가요. 세 문제 연속 한 번에 못 맞히면 10초 쉬어 가요. 반대로 다섯 문제 연속 한 번에 맞히면 보너스 별을 받아요.</li>
 <li>전개도 접기는 '맞은편 칸 찾기' → '주사위가 되는 전개도 고르기' → '접으면 어떤 주사위?'(12단계부터 거울 주사위) → '주사위를 펼친 그림 찾기' 순서로 어려워져요.</li>
 <li>미로 길 찾기는 손가락으로 길 그리기(1~5단계) → 화살표로 길을 미리 짜기(6~10단계) → 로봇이 보는 방향 기준으로 명령하기(11단계부터)로 바뀌고, 보석을 먼저 주워야 하는 미로도 나와요. 명령 방식은 기회가 2번이에요.</li>
-<li>탱그램은 세모·네모·평행사변형 조각으로 그림자를 채워요. 1~5단계는 조각 선이 점선으로 보이고, 6단계부터는 그림자만 보여요. 마지막 단계에서는 7조각을 모두 써요.</li>
+<li>탱그램은 보드게임 우봉고처럼 모래시계 안에 그림자를 채우는 퍼즐이에요. 1~2단계만 점선 안내가 있고, 3단계부터 모래시계가 돌아요. 시간 안에 끝내면 별과 보석을 받고, 늦으면 끝까지 풀어도 별은 없어요. 4단계부터는 쓰지 않는 함정 조각이 섞이고, 8단계부터는 단서가 적은 꽉 찬 모양이 나와요.</li>
 <li>블록 밀기는 상자를 노란 자리로 미는 퍼즐이에요. 당길 수 없어서 구석에 밀면 못 빼니, 몇 수 앞을 생각해야 해요. 상자 수와 필요한 밀기 횟수가 단계마다 늘어요.</li>
 <li>조각 맞추기는 조각을 끌어 판을 꽉 채우는 퍼즐이에요. 3단계부터 조각이 돌아간 채로, 11단계부터는 뒤집힌 채로도 나오고, 13단계부터 울퉁불퉁한 판이 나와요. 힌트를 쓰면 별은 받지 않아요.</li>
 <li>성냥 퍼즐은 '그림처럼 만들기' → '정사각형 만들기' → '성냥 숫자 식 고치기' 순서로 어려워져요. 힌트를 쓰면 별은 받지 않아요.</li>
@@ -163,6 +163,10 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 .opts.pic4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .think{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:17px;color:var(--soft)}
 .think i{flex:1;height:14px;border-radius:7px;background:var(--gold);border:2px solid var(--line);transform-origin:left;animation:shrink linear forwards}
+.think i.sand{background:linear-gradient(90deg,#f2a900,#ffd23f)}
+.think .late{color:var(--acc)}
+.up.gem{background:#14b8a6}
+.play.full .think{max-width:520px;margin:0 auto 10px}
 .opts.locked .opt:not(.no){opacity:.5;filter:grayscale(.5)}
 .star small{font-family:Jua;font-size:14px;color:var(--acc);margin-left:4px}
 .opts.mopt{grid-template-columns:minmax(0,1fr)}
@@ -786,7 +790,9 @@ function mzTrace(c){
 // 조각 꼭짓점이 모두 정수 격자 위에 오도록(90도씩 돌리기) 만든 탱그램 — 칸마다 4개의 작은 세모(원자)로 나눠 겹침·채움을 정확히 셈
 const TU=30;
 const TGP=[{v:[[0,0],[4,0],[2,2]],c:'#ff5b4f',n:'큰 세모'},{v:[[0,0],[4,0],[2,2]],c:'#3d8ef0',n:'큰 세모'},{v:[[0,0],[2,0],[0,2]],c:'#ffd23f',n:'중간 세모'},{v:[[0,0],[2,0],[1,1]],c:'#25ad57',n:'작은 세모'},{v:[[0,0],[2,0],[1,1]],c:'#a66bff',n:'작은 세모'},{v:[[1,0],[2,1],[1,2],[0,1]],c:'#ff8a1f',n:'네모'},{v:[[0,0],[2,0],[3,1],[1,1]],c:'#14b8a6',n:'평행사변형',f:1}];
-const TGT={1:[2,1],2:[2,1],3:[3,1],4:[3,1],5:[4,1],6:[2,0],7:[3,0],8:[3,0],9:[4,0],10:[4,0],11:[5,1],12:[5,0],13:[5,0],14:[6,0],15:[6,0],16:[6,0],17:[7,0],18:[7,0],19:[7,0],20:[7,0]};
+// [쓰는 조각 수, 함정 조각 수(안 쓰는 조각), 점선 안내] — 3단계부터 모래시계
+const TGT={1:[2,0,1],2:[3,0,1],3:[3,0,0],4:[3,1,0],5:[4,0,0],6:[4,1,0],7:[4,1,0],8:[5,0,0],9:[5,1,0],10:[5,1,0],11:[5,2,0],12:[6,0,0],13:[6,1,0],14:[6,1,0],15:[7,0,0],16:[7,1,0],17:[7,1,0],18:[7,2,0],19:[7,2,0],20:[7,2,0]};
+const TPAL=['#ff5b4f','#3d8ef0','#ffd23f','#25ad57','#a66bff','#ff8a1f','#14b8a6','#f2779b','#a1887f'];
 function tgShape(i,r,m){let p=TGP[i].v.map(a=>[...a]);if(m)p=p.map(([x,y])=>[-x,y]);for(let k=0;k<r;k++)p=p.map(([x,y])=>[-y,x]);const mx=Math.min(...p.map(a=>a[0])),my=Math.min(...p.map(a=>a[1]));return p.map(([x,y])=>[x-mx,y-my])}
 function inPoly(px,py,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [xi,yi]=p[i],[xj,yj]=p[j];if((yi>py)!==(yj>py)&&px<(xj-xi)*(py-yi)/(yj-yi)+xi)c=!c}return c}
 const ACEN=[[.5,1/6],[5/6,.5],[.5,5/6],[1/6,.5]];
@@ -796,7 +802,7 @@ const aNb=(x,y,k)=>[[x,y,(k+1)%4],[x,y,(k+3)%4],k===0?[x,y-1,2]:k===1?[x+1,y,3]:
 const TGC=new Map();
 function tgA(p){const kk=p.i+'_'+p.r+'_'+p.m;if(!TGC.has(kk))TGC.set(kk,tgAtoms(tgShape(p.i,p.r,p.m)));return TGC.get(kk)}
 const TG_SQUARE=[[0,[[0,0],[4,0],[2,2]]],[1,[[0,0],[2,2],[0,4]]],[2,[[4,2],[4,4],[2,4]]],[3,[[4,0],[4,2],[3,1]]],[4,[[2,2],[3,3],[1,3]]],[5,[[2,2],[3,1],[4,2],[3,3]]],[6,[[0,4],[1,3],[3,3],[2,4]]]];
-function tgGen(ids){
+function tgGen(ids,compact){
   for(let t=0;t<200;t++){
     const occ=new Set(),pl=[];let ok=true,bx=[0,0,0,0];
     for(const i of shuffle([...ids])){
@@ -809,7 +815,9 @@ function tgGen(ids){
         if(ct)cs.push({i,r,m,dx,dy,sh,abs,ct});
       }
       if(!cs.length){ok=false;break}
-      const tot=cs.reduce((s,c)=>s+c.ct*c.ct,0);let u=Math.random()*tot,ch=cs[0];for(const c of cs){u-=c.ct*c.ct;if(u<=0){ch=c;break}}
+      let ch=cs[0];
+      if(compact){cs.sort((a,b)=>b.ct-a.ct);ch=pick(cs.slice(0,Math.max(1,Math.ceil(cs.length/5))))}
+      else{const tot=cs.reduce((s,c)=>s+c.ct*c.ct,0);let u=Math.random()*tot;for(const c of cs){u-=c.ct*c.ct;if(u<=0){ch=c;break}}}
       pl.push(ch);ch.abs.forEach(a=>occ.add(ak(...a)));
       const xs=ch.sh.map(a=>a[0]+ch.dx),ys=ch.sh.map(a=>a[1]+ch.dy);
       bx=pl.length===1?[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]:[Math.min(bx[0],...xs),Math.min(bx[1],...ys),Math.max(bx[2],...xs),Math.max(bx[3],...ys)];
@@ -821,15 +829,19 @@ function tgGen(ids){
   return null;
 }
 function tgQ(st){
-  const [n,lines]=TGT[st];
+  const [n,dec,lines]=TGT[st];
   let g;
-  if(st>=19&&Math.random()<.5)g={W:4,H:4,pl:TG_SQUARE.map(([i,sol])=>({i,sol})),classic:1};
-  else{const ids=n===7?[0,1,2,3,4,5,6]:st<=2?shuffle([2,3,4,5]).slice(0,n):shuffle([0,1,2,3,4,5,6]).slice(0,n);g=tgGen(ids)||tgGen([3,4])}
+  if(st>=17&&Math.random()<.3)g={W:4,H:4,pl:TG_SQUARE.map(([i,sol])=>({i,sol})),classic:1};
+  else{const ids=n===7?[0,1,2,3,4,5,6]:st<=2?shuffle([2,3,4,5]).slice(0,n):shuffle([0,1,2,3,4,5,6]).slice(0,n);g=tgGen(ids,st>=8)||tgGen([3,4])}
   const sil=new Set();
   // 정답 조각의 원자 = 정답 꼭짓점으로 직접 계산
   g.pl.forEach(c=>{const mx=Math.min(...c.sol.map(a=>a[0])),my=Math.min(...c.sol.map(a=>a[1]));tgAtoms(c.sol.map(([x,y])=>[x-mx,y-my])).forEach(([x,y,k])=>sil.add(ak(x+mx,y+my,k)))});
-  const pcs=shuffle(g.pl.map(c=>({i:c.i,sol:c.sol,r:R(0,3),m:TGP[c.i].f?R(0,1):0,pl:null})));
-  const Q={kind:'tg',W:g.W,H:g.H,sil,pcs,lines:!!lines,classic:!!g.classic,sel:null,side:innerWidth>innerHeight*1.1};
+  const all=g.pl.map(c=>({i:c.i,sol:c.sol}));
+  for(let k=0;k<dec;k++)all.push({i:pick([2,3,4,5,6,3,5]),sol:null});
+  const pal=shuffle([...TPAL]);
+  const pcs=shuffle(all.map((c,k)=>({...c,col:pal[k%pal.length],r:R(0,3),m:TGP[c.i].f?R(0,1):0,pl:null})));
+  const used=g.pl.length,fac=st<3?0:1.3-(st-3)*.4/17,limit=fac?Math.round((used*25+dec*15+20)*fac/5)*5:0;
+  const Q={kind:'tg',W:g.W,H:g.H,sil,pcs,dec,limit,lines:!!lines,classic:!!g.classic,sel:null,side:innerWidth>innerHeight*1.1};
   tgLayout(Q);return Q;
 }
 function tgLayout(Q){
@@ -848,10 +860,10 @@ function tgSVG(Q,o={}){
   let s=`<svg viewBox="-12 -12 ${Q.VW*TU+24} ${Q.VH*TU+24}" role="img" aria-label="탱그램 판">`;
   let d='';for(const k of Q.sil){const [x,y,q]=k.split(',').map(Number);d+=polyD(ATRI[q],x,y)}
   s+=`<path class="tsil" d="${d}"/>`;
-  if(Q.lines)s+=Q.pcs.map(p=>`<path class="tln" d="${polyD(p.sol)}"/>`).join('');
-  if(o.hint){const p=Q.pcs.find(p=>!p.pl)||Q.pcs[0];s+=`<path class="tgh" d="${polyD(p.sol)}" stroke="${TGP[p.i].c}"/>`}
+  if(Q.lines)s+=Q.pcs.filter(p=>p.sol).map(p=>`<path class="tln" d="${polyD(p.sol)}"/>`).join('');
+  if(o.hint){const p=Q.pcs.find(p=>p.sol&&!p.pl)||Q.pcs.find(p=>p.sol);s+=`<path class="tgh" d="${polyD(p.sol)}" stroke="${p.col}"/>`}
   s+='<g id="tgpv"></g>';
-  Q.pcs.forEach((p,i)=>{const [px,py]=tgPos(p);s+=`<g class="pc tgp${Q.sel===i?' psel':''}" data-p="${i}" transform="translate(${px} ${py})"><path d="${polyD(tgShape(p.i,p.r,p.m))}" fill="${TGP[p.i].c}"/></g>`});
+  Q.pcs.forEach((p,i)=>{const [px,py]=tgPos(p);s+=`<g class="pc tgp${Q.sel===i?' psel':''}" data-p="${i}" transform="translate(${px} ${py})"><path d="${polyD(tgShape(p.i,p.r,p.m))}" fill="${p.col}"/></g>`});
   return s+'</svg>';
 }
 
@@ -945,14 +957,14 @@ function skMove(d){
 /* ================= 저장 상태 ================= */
 const GAMES=['count','shadow','rotate','build','match','puzzle','net','maze','tangram','push'];
 const GNAME={count:'블록 세기',shadow:'그림자 찾기',rotate:'모양 돌리기',build:'똑같이 쌓기',match:'성냥 퍼즐',puzzle:'조각 맞추기',net:'전개도 접기',maze:'미로 길 찾기',tangram:'탱그램',push:'블록 밀기'};
-const fresh=()=>({lv:1,xp:0,stars:0,sk:{count:1,shadow:1,rotate:1,build:1,match:1,puzzle:1,net:1,maze:1,tangram:1,push:1},tro:[],pend:0,sound:true});
+const fresh=()=>({lv:1,xp:0,stars:0,sk:{count:1,shadow:1,rotate:1,build:1,match:1,puzzle:1,net:1,maze:1,tangram:1,push:1},tro:[],pend:0,gems:0,sound:true});
 let S=fresh(),trial=false;
 const KEY='blockisland2';
 function load(){
   S=fresh();
   try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;
     S.lv=Math.max(1,Math.floor(+d.lv)||1);S.xp=Math.max(0,Math.floor(+d.xp)||0);S.stars=Math.max(0,Math.floor(+d.stars)||0);S.sound=d.sound!==false;
-    S.pend=Math.max(0,Math.floor(+d.pend)||0);
+    S.pend=Math.max(0,Math.floor(+d.pend)||0);S.gems=Math.max(0,Math.floor(+d.gems)||0);
     if(d.sk)GAMES.forEach(g=>{const v=+d.sk[g];if(v>=1&&v<21)S.sk[g]=v});
     if(Array.isArray(d.tro))S.tro=d.tro.filter(t=>t&&CUPC[t.t]).map(t=>({t:t.t,lv:Math.floor(+t.lv)||5})).slice(0,200);
     if(S.xp>=need(S.lv))S.xp=0;
@@ -980,7 +992,7 @@ function drawHome(){
   $('bigAv').innerHTML=avatar(S.lv,{island:1});
   $('hLv').textContent='Lv.'+S.lv;$('hTitle').textContent=title(S.lv);
   $('hXp').innerHTML=bar();
-  $('hNext').textContent=`다음 성장까지 ★ ${need(S.lv)-S.xp}개 · 모은 별 ${S.stars}개`;
+  $('hNext').textContent=`다음 성장까지 ★ ${need(S.lv)-S.xp}개 · 모은 별 ${S.stars}개${S.gems?` · 보석 ${S.gems}개`:''}`;
   const ng=nextGift(S.lv),ne=Math.ceil((S.lv+1)/5)*5;
   $('hGift').textContent=(ng?`Lv.${ng[0]} 선물: ${ng[1]}`:'모든 아이템을 모았어요!')+` · Lv.${ne} 이벤트 게임`;
   document.querySelectorAll('[data-s]').forEach(e=>e.textContent=stage(e.dataset.s)+'단계');
@@ -1071,7 +1083,7 @@ function newQ(){
     else if(Q.type==='cube'){q='접으면 어떤 주사위가 될까?';sub=st>=12?'거울에 비친 것처럼 순서가 바뀐 주사위도 있어요!':'마주 보는 칸은 한꺼번에 보이지 않아요'}
     else{q='이 주사위를 펼친 그림은?';sub='보이는 세 칸이 전개도에서 어떻게 이웃하는지 봐요'}}
   else if(G==='tangram'){Q=tgQ(st);q=Q.classic?'7조각으로 큰 네모를 만들어요!':'조각으로 그림자를 채워요!';
-    sub=(Q.lines?'점선을 보고 조각을 끌어 넣어요':'조각을 끌어 넣어요')+' · 누르면 돌아가요'+(Q.pcs.some(p=>TGP[p.i].f)?' · 평행사변형은 뒤집기도 돼요':'');}
+    sub=(Q.lines?'점선을 보고 조각을 끌어 넣어요':'조각을 끌어 넣어요')+' · 누르면 돌아가요'+(Q.dec?` · ${Q.pcs.length}조각 중 ${Q.pcs.length-Q.dec}조각만 써요`:'')+(Q.limit?' · 모래시계 안에 끝내면 보석!':'');}
   else if(G==='push'){Q=skQ(st);q='상자를 노란 자리로 밀어요!';sub=`상자 ${Q.b0.length}개 · 밀 수만 있고 당길 수는 없어요`;}
   else if(G==='maze'){Q=mazeQ(st);const gm=Q.gem!=null?' · 보석을 먼저 주워요':'';
     if(Q.mode==='trace'){q='손가락으로 길을 그려요!';sub='파란 칸에서 깃발까지 벽을 피해 이어 그려요'}
@@ -1093,6 +1105,7 @@ function newQ(){
   $('fb').className='fb';$('fb').innerHTML='';
   drawStage();drawOpts();drawHud();
   if(G==='count'||G==='shadow'||G==='rotate'||G==='net')lockOpts(st<=5?2000:st<=12?3000:4000,'잘 보는 시간');else unlock();
+  if(G==='tangram')tgTimer();
 }
 let lockT=0,lockTok=0,combo=0,fails=0;
 function lockOpts(ms,label){
@@ -1125,7 +1138,7 @@ function win(){
   else{combo=0;fails++;save();drawHud()}
   const ex=explain();
   $('fb').className='fb good';
-  $('fb').innerHTML=`<div class="big">${first?pick(['정답!','최고야!','우와, 맞았어!','블록 박사!']):'찾았어요'}</div>${up?`<span class="up">단계 업! ${stage(G)}단계</span>`:''}${bonus}${first?'':'<p class="note">다시 생각해서 찾았어요! 별은 한 번에 맞히면 받아요</p>'}${ex}`;
+  $('fb').innerHTML=`<div class="big">${first?pick(['정답!','최고야!','우와, 맞았어!','블록 박사!']):'찾았어요'}</div>${up?`<span class="up">단계 업! ${stage(G)}단계</span>`:''}${bonus}${first?'':G==='tangram'&&Q.late?'<p class="note">모래시계보다 늦었지만 끝까지 해냈어요! 다음엔 시간 안에 도전!</p>':'<p class="note">다시 생각해서 찾았어요! 별은 한 번에 맞히면 받아요</p>'}${ex}`;
   $('next').textContent='다음 ▶';$('next').classList.add('go');
   document.querySelectorAll('#opts .opt[data-i]').forEach(b=>b.disabled=true);
 }
@@ -1152,7 +1165,10 @@ function explain(){
     rotDeg+=((Q.k*90-rotDeg)%360+360)%360;const t=$('tgt');if(t)t.style.transform=`rotate(${rotDeg}deg)`;
     ex=`<p>보기를 ${['','오른쪽으로 한 번','두 번(반 바퀴)','왼쪽으로 한 번'][Q.k]} 돌리면 똑같아요</p>`;
   }else if(G==='net'){Q.pairs=true;hint=false;drawStage();ex=Q.type==='valid'?'<p>한 꼭짓점에 네 칸이 모이거나 한 줄에 다섯 칸이 넘으면 접을 수 없어요</p>':'<p>같은 숫자 칸끼리 접으면 서로 마주 봐요. 마주 보는 칸은 한꺼번에 보이지 않아요</p>'+(Q.opts.some(o=>o.mir)?'<p class="note">거울에 비친 주사위는 세 칸의 순서(시계 방향)가 거꾸로예요</p>':'')}
-  else if(G==='tangram'){Q.sel=null;hint=false;drawStage();ex=`<p>조각 ${Q.pcs.length}개로 그림자를 꽉 채웠어요!</p>`}
+  else if(G==='tangram'){Q.sel=null;hint=false;drawStage();const used=Q.pcs.filter(p=>p.pl).length;
+    ex=`<p>조각 ${used}개로 그림자를 꽉 채웠어요!${Q.dec?` 함정 조각 ${Q.dec}개는 빼고!`:''}</p>`;
+    if(Q.limit&&!Q.late&&!Q.peek&&!Q.gemDone){const el=(Date.now()-Q.t0)/1000,gm=el<=Q.limit/2?2:1;Q.gemDone=1;S.gems=(S.gems||0)+gm;save();
+      ex+=`<span class="up gem">모래시계 안에 완성! 보석 +${gm}${gm===2?' (번개처럼 빨라요!)':''}</span>`}}
   else if(G==='push'){Q.hintM=null;drawStage();ex=`<p>${Q.pushes}번 밀어서 해결!${Q.pushes<=Q.opt?' 가장 짧은 방법이에요!':` 가장 짧게는 ${Q.opt}번이면 돼요`}</p>`}
   else if(G==='maze'){Q.hintCells=null;if(!solved||tries>1){Q.showSol=true}drawStage();ex=Q.showSol?'<p>초록 점선이 깃발까지 가는 길이에요</p>':`<p>${Q.mode==='rel'?'로봇이':'블록이'} 깃발에 도착했어요!</p>`}
   else if(G==='puzzle'){Q.sel=null;hint=false;drawStage();ex=`<p>조각 ${Q.pcs.length}개로 판을 꽉 채웠어요!</p>`}
@@ -1265,6 +1281,13 @@ $('stage').addEventListener('pointermove',e=>{
   const p=Q.pcs[tgd.i],bx=Math.round(x/TU),by=Math.round(y/TU),pl=p.pl;p.pl=null;const near=bx>-3&&by>-3&&bx<Q.W+1&&by<Q.H+1,ok=near&&tgFits(Q,p,bx,by);p.pl=pl;
   const pv=tgd.svg.querySelector('#tgpv');if(pv)pv.innerHTML=near?`<path class="${ok?'pvok':'pvno'}" d="${polyD(tgShape(p.i,p.r,p.m),bx,by)}"/>`:'';
 });
+function tgFull(Q){let n=0;Q.pcs.forEach(p=>{if(p.pl)n+=tgA(p).length});return n===Q.sil.size}
+let tgTk=0;
+function tgTimer(){
+  const t=$('think'),tk=++tgTk;if(!Q.limit){t.hidden=true;return}
+  Q.t0=Date.now();t.hidden=false;t.innerHTML=`<span>모래시계 ${Q.limit}초</span><i class="sand" style="animation-duration:${Q.limit}s"></i>`;
+  const q=Q;setTimeout(()=>{if(tk!==tgTk||Q!==q||solved||G!=='tangram')return;q.late=1;t.innerHTML='<span class="late">모래가 다 떨어졌어요! 끝까지 맞춰 봐요 (이번엔 별 없음)</span>';tone([330,262],.15,.3,.12)},Q.limit*1000);
+}
 function tgEnd(e,cancel){
   if(!tgd)return;const d=tgd;tgd=null;const p=Q.pcs[d.i];Q.sel=d.i;
   if(cancel){drawStage();return}
@@ -1273,7 +1296,7 @@ function tgEnd(e,cancel){
   if(tgFits(Q,p,bx,by)){p.pl={x:bx,y:by};tone([520,660],.07,.1,.12);$('fb').className='fb';$('fb').innerHTML=''}
   else if(bx>-3&&by>-3&&bx<Q.W+1&&by<Q.H+1){tone([220],.1,.15,.1);mMsg('여기엔 안 맞아요. 돌려 보거나 다른 자리를 찾아봐요')}
   drawStage();
-  if(Q.pcs.every(q=>q.pl)){tries=Q.peek?2:1;win()}
+  if(tgFull(Q)){Q.late=Q.late||(Q.limit&&Date.now()-Q.t0>Q.limit*1000);tries=Q.peek||Q.late?2:1;win()}
 }
 $('stage').addEventListener('pointerup',e=>tgEnd(e,false));
 $('stage').addEventListener('pointercancel',e=>tgEnd(e,true));
