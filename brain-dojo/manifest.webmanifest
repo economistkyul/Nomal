@@ -1,0 +1,17 @@
+{
+  "name": "곰곰 두뇌 도장",
+  "short_name": "두뇌 도장",
+  "description": "바둑·체스·오목·벽바둑·결합 등 12가지 두뇌 보드게임을 곰곰 사범과 두며 10급에서 초단까지 키우는 게임",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#fff6ea",
+  "theme_color": "#ff5a36",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

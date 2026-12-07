@@ -7,3 +7,4 @@
 - `outbreak-radar/` 감염병 확산 레이더 — 질병청 감시자료로 질병·연령·시도별 확산 초기 신호를 보는 화면, GitHub Actions로 매일 자동 갱신 · https://economistkyul.github.io/Nomal/outbreak-radar/
 - `block-island/` 블록 섬 모험 — 아이와 함께 하는 공간 감각 게임(블록 세기·그림자 찾기·모양 돌리기·똑같이 쌓기·성냥 퍼즐), 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/block-island/
 - `gomgom-tycoon/` 곰곰 편의점 타이쿤 — 편의점을 운영하며 원가·이익·거스름돈·유통기한·이자를 배우는 경제 게임, 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/gomgom-tycoon/
+- `brain-dojo/` 곰곰 두뇌 도장 — 바둑·체스·오목·벽바둑·흑과백·결합 등 12가지 두뇌 보드게임을 컴퓨터와 두며 10급에서 초단까지 키우는 게임, 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/brain-dojo/
