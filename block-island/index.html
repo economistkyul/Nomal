@@ -231,6 +231,11 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 .sypal .nb{font-family:"Black Han Sans";font-size:26px;color:#1b1f2e;background:#fff}.sypal .nb.done{opacity:.35}.sypal.sm button{min-width:46px;min-height:48px}.sypal.sm .nb{font-size:22px}
 .sdn{font-family:"Black Han Sans";fill:#1b1f2e;text-anchor:middle}.sdn.in{fill:#2a6fcc}
 .sdb.big svg{max-height:74vh}
+.sbn{display:inline-flex;align-items:center;gap:6px}.sbn svg{width:26px;height:28px}
+.pflow{animation:pfl .7s linear infinite}@keyframes pfl{to{stroke-dashoffset:-28}}
+.hfull{animation:hjoy .6s ease-out}@keyframes hjoy{40%{transform:translateY(-4px)}}
+.rvwave{animation:rvw 3s ease-in-out infinite alternate}@keyframes rvw{to{transform:translateX(10px)}}
+.rvk{cursor:pointer}
 .ngc{font-family:"Black Han Sans";text-anchor:middle;fill:var(--ink)}.ngc.d{fill:#9aa3b5}
 .mseg{display:flex;gap:8px}.mseg button{flex:1;min-height:52px;font-size:18px}.mseg button[aria-pressed=true]{background:#3d8ef0;color:#fff}
 .rvt{font-family:"Black Han Sans";font-size:15px;text-anchor:middle;fill:#1b1f2e}
@@ -284,7 +289,16 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 @keyframes upf{to{transform:translateY(-70px);opacity:0}}
 .cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
 .cf i{position:absolute;top:-24px;width:16px;height:16px;border:2px solid #1b1f2e;animation:fall 1.4s ease-in forwards}
-@keyframes fall{to{transform:translateY(108vh) rotate(540deg)}}
+@keyframes fall{to{transform:translate(var(--dx,0),108vh) rotate(var(--rot,540deg))}}
+.cf i.c{border-radius:50%}.cf i.r{width:10px;height:22px;border-radius:5px}
+.stage.enter .box{animation:qin .45s cubic-bezier(.2,1.35,.4,1)}
+@keyframes qin{from{transform:scale(.9) translateY(16px);opacity:0}}
+.stage.nope .box{animation:nope .4s}
+@keyframes nope{20%{transform:translateX(-9px) rotate(-.8deg)}45%{transform:translateX(8px) rotate(.8deg)}70%{transform:translateX(-4px)}}
+.stage.won .box{animation:wonb .75s ease-out}
+@keyframes wonb{30%{transform:scale(1.035)}60%{transform:scale(.992)}}
+.spark{position:fixed;pointer-events:none;z-index:31;font-size:28px;line-height:1;color:#ffd23f;-webkit-text-stroke:1.5px #1b1f2e;animation:spk .95s ease-out forwards}
+@keyframes spk{from{transform:translate(-50%,-50%) scale(.3);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(160deg);opacity:0}}
 </style>
 <section id="catv" hidden>
 <div class="hud"><button class="bk sq" id="cback" aria-label="홈으로">&larr;</button><div class="me"><b id="cName"></b></div><span class="star bk" id="cstar"><em>★</em> 0</span></div>
@@ -1029,17 +1043,18 @@ const SHC=['#ff5b4f','#3d8ef0','#ffd23f','#25ad57','#a66bff','#ff8a1f','#14b8a6'
 const SNAME=['동그라미','세모','네모','별','마름모','하트'];
 function shp(k,c,x,y,r,rot=0){
   const st=`fill="${c}" stroke="#1b1f2e" stroke-width="${Math.max(1.4,r*.12).toFixed(1)}" stroke-linejoin="round"`;let d='';
-  if(k===0)return `<circle cx="${x}" cy="${y}" r="${(r*.88).toFixed(1)}" ${st}/>`;
+  const GL=[[-.3,-.36,.3],[-.14,-.12,.2],[-.36,-.4,.26],[-.1,-.28,.14],[-.2,-.3,.2],[-.4,-.3,.22]][k]||[-.3,-.3,.2],gl=r>=7?`<ellipse cx="${(x+GL[0]*r).toFixed(1)}" cy="${(y+GL[1]*r).toFixed(1)}" rx="${(GL[2]*r).toFixed(1)}" ry="${(GL[2]*r*.55).toFixed(1)}" fill="#fff" opacity=".5" transform="rotate(-35 ${(x+GL[0]*r).toFixed(1)} ${(y+GL[1]*r).toFixed(1)})" pointer-events="none"/>`:'';
+  if(k===0)return `<circle cx="${x}" cy="${y}" r="${(r*.88).toFixed(1)}" ${st}/>`+gl;
   if(k===1)d=`M${x} ${y-r}L${x+r*.95} ${y+r*.75}L${x-r*.95} ${y+r*.75}Z`;
   else if(k===2)d=`M${x-r*.78} ${y-r*.78}h${r*1.56}v${r*1.56}h${-r*1.56}Z`;
   else if(k===3){const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p.push(`${(x+rr*Math.cos(a)).toFixed(1)} ${(y+rr*Math.sin(a)).toFixed(1)}`)}d='M'+p.join('L')+'Z'}
   else if(k===4)d=`M${x} ${y-r}L${x+r*.8} ${y}L${x} ${y+r}L${x-r*.8} ${y}Z`;
   else d=`M${x} ${y+r*.85}C${x-r*1.45} ${y-r*.05} ${x-r*.6} ${y-r*1.15} ${x} ${y-r*.35}C${x+r*.6} ${y-r*1.15} ${x+r*1.45} ${y-r*.05} ${x} ${y+r*.85}Z`;
-  return `<path d="${d}" ${st}${rot?` transform="rotate(${rot} ${x} ${y})"`:''}/>`;
+  return `<path d="${d}" ${st}${rot?` transform="rotate(${rot} ${x} ${y})"`:''}/>`+gl;
 }
 const icon=(k,c,s=40)=>`<svg viewBox="0 0 ${s} ${s}" aria-hidden="true">${shp(k,c,s/2,s/2,s*.38)}</svg>`;
 function gxWin(){if(solved)return;tries=Q.peek||Q.fails?2:1;win()}
-function gxFail(msg,max){Q.fails=(Q.fails||0)+1;tone([220,165],.14,.3,.14);if(Q.fails>=max){giveUp();return true}mMsg(`<b>${msg}</b> 기회가 ${max-Q.fails}번 남았어요`);lockOpts(3000,'생각 시간');return false}
+function gxFail(msg,max){Q.fails=(Q.fails||0)+1;tone([220,165],.14,.3,.14);fx('nope',420);if(Q.fails>=max){giveUp();return true}mMsg(`<b>${msg}</b> 기회가 ${max-Q.fails}번 남았어요`);lockOpts(3000,'생각 시간');return false}
 const uniqP=a=>{const m=new Map();a.forEach(p=>m.set(p.join(),p));return [...m.values()]};
 const keyP=a=>a.map(p=>p.join()).sort().join(';');
 function numChoices(ans,sp=3){const s=new Set([ans]);let g=0;while(s.size<4&&g++<200){const v=ans+R(-sp,sp);if(v>=0)s.add(v)}let x=ans+sp+1;while(s.size<4)s.add(x++);return [...s].sort((a,b)=>a-b).map(v=>({v,ok:v===ans}))}
@@ -1219,18 +1234,33 @@ GX.coord={name:'보물섬 좌표',cat:'space',
   explain(Q){Q.reveal=1;drawStage();return `<p>정답은 <b>${cname(...Q.ans)}</b> 칸이에요</p>`},
   hint(Q){Q.peek=1;if(Q.type==='B'){Q.hintPath=1;mMsg('첫 번째 움직임을 파란 점선으로 그려 봤어요')}else{Q.hc=Q.type==='A'?Q.ans:Q.ans;mMsg('위쪽 글자와 왼쪽 숫자가 빨갛게 표시됐어요')}drawStage()}};
 /* ---------- 수학: 저울 퍼즐 ---------- */
+const motionOK=()=>!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function mcube(cx,cy,r){const h=r/2,st='stroke="#1b1f2e" stroke-width="1.3" stroke-linejoin="round"';
+  return `<path d="M${cx} ${cy-r}l${r} ${h}l${-r} ${h}l${-r} ${-h}z" fill="#bfe1ff" ${st}/><path d="M${cx-r} ${cy-h}l${r} ${h}v${r}l${-r} ${-h}z" fill="#4a97f2" ${st}/><path d="M${cx} ${cy}l${r} ${-h}v${r}l${-r} ${h}z" fill="#2a6fcc" ${st}/>`}
 function balSVG(bals,it){
-  const W=300,H=118;let s='';
-  bals.forEach((b,i)=>{const oy=i*H,t=b.tilt||0,ly=60-t*-12,ry=60+t*-12;
-    s+=`<g transform="translate(0 ${oy})"><path d="M150 40L138 100h24z" fill="#8b6b4a" stroke="#1b1f2e" stroke-width="2"/><rect x="118" y="98" width="64" height="8" rx="3" fill="#8b6b4a" stroke="#1b1f2e" stroke-width="2"/>`;
-    const yL=38+t*12,yR=38-t*12;
-    s+=`<line x1="40" y1="${yL}" x2="260" y2="${yR}" stroke="#1b1f2e" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="38" r="5" fill="#ffd23f" stroke="#1b1f2e" stroke-width="2"/>`;
-    [[b.L,40,yL],[b.R,260,yR]].forEach(([tk,x,y])=>{
-      s+=`<path d="M${x} ${y}L${x-36} ${y+32}M${x} ${y}L${x+36} ${y+32}" stroke="#6b7280" stroke-width="1.5"/><path d="M${x-44} ${y+32}h88q-6 12-44 12q-38 0-44-12z" fill="#cbd5e1" stroke="#1b1f2e" stroke-width="2"/>`;
-      const per=tk.length>12?6:4,sz=tk.length>12?15:19;tk.forEach((v,j)=>{const row=Math.floor(j/per),col=j%per,cnt=Math.min(per,tk.length-row*per),cx=x-(cnt-1)*sz/2+col*sz,cy=y+22-row*sz;
-        s+=v==='b'?`<rect x="${cx-8}" y="${cy-8}" width="16" height="16" rx="2" fill="#9aa3b5" stroke="#1b1f2e" stroke-width="1.5"/>`:v==='?'?`<text x="${cx}" y="${cy+8}" class="qm">?</text>`:shp(it[v].k,it[v].c,cx,cy,9)})});
-    s+='</g>';});
-  return `<svg viewBox="0 -6 300 ${bals.length*H}" role="img" aria-label="저울">${s}</svg>`;
+  const W=320,H=140;let s=`<defs><linearGradient id="bwd" x1="0" x2="1"><stop offset="0" stop-color="#a86f3d"/><stop offset=".45" stop-color="#dba46a"/><stop offset="1" stop-color="#8f5a2c"/></linearGradient>
+  <linearGradient id="bbm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98f"/><stop offset=".55" stop-color="#f3bf2c"/><stop offset="1" stop-color="#c98a0c"/></linearGradient>
+  <linearGradient id="bpn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fb0c6"/></linearGradient>
+  <radialGradient id="bqc" cx=".35" cy=".3"><stop offset="0" stop-color="#fff7cf"/><stop offset="1" stop-color="#f5b400"/></radialGradient></defs>`;
+  const PX=160,PY=46,ARM=112,anim=motionOK();
+  bals.forEach((b,i)=>{const oy=i*H,t=b.tilt||0,ang=-t*8,dy=ARM*Math.sin(t*8*Math.PI/180),beg=(.15+i*.18).toFixed(2)+'s';
+    const spl=`dur=".9s" begin="${beg}" fill="freeze" calcMode="spline" keyTimes="0;.6;1" keySplines=".3 0 .4 1;.4 0 .6 1"`;
+    s+=`<g transform="translate(0 ${oy})"><ellipse cx="${PX}" cy="${H-8}" rx="58" ry="6" fill="#1b1f2e" opacity=".12"/>
+      <path d="M${PX-44} ${H-10}q0-12 14-12h60q14 0 14 12z" fill="url(#bwd)" stroke="#1b1f2e" stroke-width="2"/>
+      <path d="M${PX-6} ${PY+4}L${PX-11} ${H-22}h22L${PX+6} ${PY+4}z" fill="url(#bwd)" stroke="#1b1f2e" stroke-width="2"/>`;
+    const beam=`<rect x="${PX-ARM-6}" y="${PY-5}" width="${2*ARM+12}" height="10" rx="5" fill="url(#bbm)" stroke="#1b1f2e" stroke-width="2"/><circle cx="${PX-ARM}" cy="${PY}" r="4" fill="#fff8d6" stroke="#1b1f2e" stroke-width="1.5"/><circle cx="${PX+ARM}" cy="${PY}" r="4" fill="#fff8d6" stroke="#1b1f2e" stroke-width="1.5"/>`;
+    s+=anim&&t?`<g>${beam}<animateTransform attributeName="transform" type="rotate" values="0 ${PX} ${PY};${ang*1.3} ${PX} ${PY};${ang} ${PX} ${PY}" ${spl}/></g>`:`<g transform="rotate(${ang} ${PX} ${PY})">${beam}</g>`;
+    [[b.L,PX-ARM,dy],[b.R,PX+ARM,-dy]].forEach(([tk,x,d])=>{
+      let g=`<path d="M${x} ${PY}L${x-40} ${PY+44}M${x} ${PY}L${x+40} ${PY+44}" stroke="#5b6475" stroke-width="1.6"/>`;
+      const per=tk.length>12?6:tk.length>8?5:4,sz=tk.length>12?16:tk.length>8?18:tk.length>3?21:26;
+      tk.forEach((v,j)=>{const row=Math.floor(j/per),col=j%per,cnt=Math.min(per,tk.length-row*per),cx=x-(cnt-1)*sz/2+col*sz,cy=PY+44-sz/2-row*(sz-2);
+        g+=v==='b'?mcube(cx,cy+1,sz*.46):v==='?'?`<circle cx="${cx}" cy="${cy}" r="${sz*.5}" fill="url(#bqc)" stroke="#1b1f2e" stroke-width="1.8"/><text x="${cx}" y="${cy+sz*.22}" class="qm" style="font-size:${sz*.68}px;fill:#8a4b00">?</text>`:shp(it[v].k,it[v].c,cx,cy,sz*.5)});
+      g+=`<path d="M${x-50} ${PY+44}h100q-8 18-50 18q-42 0-50-18z" fill="url(#bpn)" stroke="#1b1f2e" stroke-width="2"/><path d="M${x-40} ${PY+49}h80" stroke="#fff" stroke-width="2" opacity=".7"/>`;
+      s+=anim&&t?`<g>${g}<animateTransform attributeName="transform" type="translate" values="0 0;0 ${(d*1.3).toFixed(1)};0 ${d.toFixed(1)}" ${spl}/></g>`:`<g transform="translate(0 ${d.toFixed(1)})">${g}</g>`});
+    s+=`<circle cx="${PX}" cy="${PY}" r="8" fill="url(#bbm)" stroke="#1b1f2e" stroke-width="2"/><circle cx="${PX}" cy="${PY}" r="2.5" fill="#1b1f2e"/>`;
+    if(!t)s+=`<g><circle cx="${PX}" cy="${PY+38}" r="11" fill="#fff" stroke="#22b35e" stroke-width="2.5"/><text x="${PX}" y="${PY+44}" class="qm" style="font-size:17px;fill:#22b35e">=</text></g>`;
+    s+='</g>'});
+  return `<svg viewBox="0 0 ${W} ${bals.length*H}" role="img" aria-label="저울">${s}</svg>`;
 }
 GX.scale={name:'저울 퍼즐',cat:'math',choice:1,
   gen(st){
@@ -1256,7 +1286,7 @@ GX.scale={name:'저울 퍼즐',cat:'math',choice:1,
     return Q;
   },
   stage:Q=>`<div class="box balb">${balSVG(Q.bals,Q.it)}</div>`,
-  opt:(o,Q)=>o.it?icon(Q.it[o.v].k,Q.it[o.v].c):`${o.v}`,
+  opt:(o,Q)=>o.it?icon(Q.it[o.v].k,Q.it[o.v].c):`<span class="sbn">${o.v}<svg viewBox="-12 -13 24 26" aria-hidden="true">${mcube(0,0,11)}</svg></span>`,
   ocls:Q=>Q.type==='T3'?'opts pic4':'opts',
   lose:(o,Q)=>Q.type==='T3'?'아래로 내려간 쪽이 무거워요. 저울을 하나씩 이어 봐요':'블록을 하나씩 세면서 바꿔 넣어 봐요',
   explain:Q=>`<p>${Q.ex}</p>`,
@@ -1510,26 +1540,45 @@ GX.hanoi={name:'하노이 탑',cat:'logic',
     if(mix){const [lo,hi]=n===6?[18,45]:[30,70];for(let t=0;t<500;t++){const p=[0,...Array.from({length:n},()=>R(0,2))],m=hnMin(p,n,tg);if(m>=lo&&m<=hi){pos=p;min=m;break}}}
     return {n,tg,min,lim:min+sl,mix:!!mix&&min!==2**n-1,pos,p0:[...pos],moves:0,sel:null,q:`원판을 모두 ${tg===2?'오른쪽':'가운데'} 기둥으로!`,sub:`${mix?'원판이 섞여 있어요 · ':''}한 번에 하나씩 · 작은 원판 위에 큰 원판은 안 돼요 · ${min+sl}번 안에 하면 별`}},
   top:(Q,p)=>{for(let d=1;d<=Q.n;d++)if(Q.pos[d]===p)return d;return 0},
-  stage(Q){const W=330,H=Math.max(170,Q.n*18+60),px=[60,165,270];let s=`<rect x="0" y="${H-14}" width="${W}" height="14" rx="5" fill="#8b6b4a"/>`;
-    px.forEach((x,i)=>{s+=`<rect x="${i*110}" y="0" width="110" height="${H}" fill="${Q.sel===i?'rgba(255,210,63,.25)':i===Q.tg?'rgba(34,179,94,.08)':'transparent'}" data-c="${i}"/><rect x="${x-4}" y="30" width="8" height="${H-44}" rx="3" fill="#a1887f" pointer-events="none"/>`;
-      const ds=[];for(let d=Q.n;d>=1;d--)if(Q.pos[d]===i)ds.push(d);
-      ds.forEach((d,j)=>{const w=24+d*Math.min(15,78/Q.n),y=H-14-(j+1)*18-(Q.sel===i&&j===ds.length-1?16:0);s+=`<rect x="${x-w/2}" y="${y}" width="${w}" height="16" rx="7" fill="${SHC[d-1]}" stroke="#1b1f2e" stroke-width="2" pointer-events="none"/>`})});
-    if(Q.hm){const [a,b]=Q.hm;s+=`<path d="M${px[a]} 18Q${(px[a]+px[b])/2} -8 ${px[b]} 18" fill="none" stroke="#22b35e" stroke-width="4" marker-end="url(#hah)"/>`}
-    s+=`<text x="${px[Q.tg]}" y="${H+16}" class="clb">도착</text>`;
-    return `<div class="box hnb"><svg viewBox="0 -12 ${W} ${H+34}" role="img" aria-label="하노이 탑"><defs><marker id="hah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#22b35e"/></marker></defs>${s}</svg></div>`},
+  geo(Q){const dh=Math.min(20,Math.floor(150/Q.n)),H=Math.max(176,Q.n*dh+78);return {W:330,H,dh,px:[58,165,272],baseY:H-22,LY:6}},
+  xy(Q,d){const g=GX.hanoi.geo(Q),p=Q.pos[d];let j=0;for(let e=Q.n;e>d;e--)if(Q.pos[e]===p)j++;
+    const top=GX.hanoi.top(Q,p)===d;return [g.px[p],Q.sel===p&&top?g.LY:g.baseY-(j+1)*g.dh]},
+  stage(Q){const {W,H,dh,px,baseY,LY}=GX.hanoi.geo(Q),poleTop=LY+dh+10,sd=Q.sel!=null?GX.hanoi.top(Q,Q.sel):0;
+    let s=`<defs><linearGradient id="hwd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2ad72"/><stop offset="1" stop-color="#9b6332"/></linearGradient>
+      <linearGradient id="hpl" x1="0" x2="1"><stop offset="0" stop-color="#8a5a2f"/><stop offset=".4" stop-color="#e6c08f"/><stop offset="1" stop-color="#8a5a2f"/></linearGradient>
+      <linearGradient id="hbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f9ff"/><stop offset="1" stop-color="#dcecff"/></linearGradient>
+      <marker id="hah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#22b35e"/></marker></defs>
+      <rect x="0" y="-12" width="${W}" height="${H+12}" rx="14" fill="url(#hbg)"/>`;
+    px.forEach((x,i)=>{const ok=Q.sel!=null&&i!==Q.sel&&(!GX.hanoi.top(Q,i)||GX.hanoi.top(Q,i)>sd);
+      s+=`<rect x="${i*110+4}" y="-8" width="102" height="${H+4}" rx="12" fill="${Q.sel===i?'rgba(255,210,63,.35)':ok?'rgba(34,179,94,.16)':'transparent'}" stroke="${ok?'#22b35e':'none'}" stroke-width="2" stroke-dasharray="6 5" data-c="${i}"/>`;
+      s+=`<rect x="${x-5}" y="${poleTop}" width="10" height="${baseY-poleTop+2}" rx="5" fill="url(#hpl)" stroke="#1b1f2e" stroke-width="1.6" pointer-events="none"/><circle cx="${x}" cy="${poleTop}" r="7" fill="#e6c08f" stroke="#1b1f2e" stroke-width="1.6" pointer-events="none"/>`;
+      if(i===Q.tg)s+=`<g pointer-events="none"><path d="M${x+5} ${poleTop-2}v-20" stroke="#1b1f2e" stroke-width="2"/><path d="M${x+6} ${poleTop-22}h20l-6 7 6 7h-20z" fill="#25ad57" stroke="#1b1f2e" stroke-width="1.6"/></g>`});
+    s+=`<ellipse cx="${W/2}" cy="${baseY+16}" rx="${W/2-16}" ry="5" fill="#1b1f2e" opacity=".12"/><rect x="8" y="${baseY}" width="${W-16}" height="16" rx="8" fill="url(#hwd)" stroke="#1b1f2e" stroke-width="2"/><path d="M18 ${baseY+4}H${W-18}" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/>`;
+    for(let d=Q.n;d>=1;d--){const [x,y]=GX.hanoi.xy(Q,d),w=26+d*Math.min(15,78/Q.n),c=SHC[(d-1)%SHC.length],h=dh-2;
+      s+=`<g class="hd" data-d="${d}" transform="translate(${x} ${y})" pointer-events="none"><rect x="${-w/2}" y="0" width="${w}" height="${h}" rx="${h/2}" fill="${c}" stroke="#1b1f2e" stroke-width="2"/><rect x="${-w/2+6}" y="${h*.18}" width="${w-12}" height="${h*.22}" rx="${h*.11}" fill="#fff" opacity=".45"/><rect x="${-w/2}" y="${h*.6}" width="${w}" height="${h*.4}" rx="${h*.2}" fill="#1b1f2e" opacity=".12"/></g>`}
+    if(Q.hm){const [a,b]=Q.hm;s+=`<path d="M${px[a]} ${poleTop-14}Q${(px[a]+px[b])/2} ${poleTop-50} ${px[b]} ${poleTop-14}" fill="none" stroke="#22b35e" stroke-width="4" stroke-dasharray="7 5" marker-end="url(#hah)"/>`}
+    s+=`<text x="${px[Q.tg]}" y="${H+12}" class="clb">도착</text>`;
+    return `<div class="box hnb"><svg viewBox="0 -30 ${W} ${H+48}" role="img" aria-label="하노이 탑">${s}</svg></div>`},
+  post(Q){const prev=Q._xy||{},nx={},{LY}=GX.hanoi.geo(Q),anim=motionOK();
+    document.querySelectorAll('#stage .hd').forEach(g=>{const d=+g.dataset.d,p=GX.hanoi.xy(Q,d),o=prev[d];nx[d]=p;
+      if(!anim||!o||!g.animate||(o[0]===p[0]&&o[1]===p[1]))return;
+      const fr=o[0]!==p[0]?[o,[o[0],LY],[p[0],LY],p]:[o,p];
+      g.animate(fr.map(q=>({transform:`translate(${q[0]}px,${q[1]}px)`})),{duration:o[0]!==p[0]?400:170,easing:'ease-in-out'})});
+    Q._xy=nx},
   opts:Q=>`<div class="mstat">옮긴 횟수 <b>${Q.moves}</b> <span class="note">(가장 짧게 ${Q.min}번 · ${Q.lim}번 안에 별)</span></div><div class="ectl"><button class="bk" data-k="reset">처음부터</button></div>`,
   onStage(e){const c=dataC(e);if(c==null)return;const p=+c;
-    if(Q.sel==null){if(!GX.hanoi.top(Q,p)){mMsg('빈 기둥이에요');return}Q.sel=p;tone([700],.1,.04,.06);drawStage();return}
+    if(Q.sel==null){if(!GX.hanoi.top(Q,p)){mMsg('빈 기둥이에요');return}Q.sel=p;tone([660,880],.05,.08,.07);drawStage();return}
     if(Q.sel===p){Q.sel=null;drawStage();return}
     const d=GX.hanoi.top(Q,Q.sel),u=GX.hanoi.top(Q,p);
-    if(u&&u<d){tone([220],.1,.15,.1);mMsg('큰 원판은 작은 원판 위에 놓을 수 없어요');Q.sel=null;drawStage();return}
-    Q.pos[d]=p;Q.sel=null;Q.moves++;Q.hm=null;tone([520],.1,.06,.08);drawStage();drawOpts();$('fb').innerHTML='';
+    if(u&&u<d){tone([220],.1,.15,.1);mMsg('큰 원판은 작은 원판 위에 놓을 수 없어요');Q.sel=null;drawStage();fx('nope',420);return}
+    Q.pos[d]=p;Q.sel=null;Q.moves++;Q.hm=null;setTimeout(()=>tone([392,330],.06,.12,.1),330);drawStage();drawOpts();$('fb').innerHTML='';
     if(Q.pos.slice(1).every(v=>v===Q.tg)){Q.fails=Q.moves>Q.lim?1:0;gxWin()}},
-  onOpt(b){if(b.dataset.k==='reset'){Q.pos=[...Q.p0];Q.moves=0;Q.sel=null;Q.hm=null;drawStage();drawOpts()}},
+  onOpt(b){if(b.dataset.k==='reset'){Q.pos=[...Q.p0];Q.moves=0;Q.sel=null;Q.hm=null;Q._xy=null;drawStage();drawOpts()}},
   explain:Q=>`<p>${Q.moves}번 만에 성공! 가장 짧게는 ${Q.min}번이에요${Q.moves>Q.lim?' (다음엔 더 짧게 도전!)':''}</p>`,
   hint(Q){Q.peek=1;Q.hm=hnNext(Q.pos,Q.n,Q.tg);drawStage();mMsg('초록 화살표처럼 옮겨 봐요. 가장 큰 원판을 옮기려면 그 위를 먼저 비워야 해요')}};
 
 /* ---------- 논리: 강 건너기 ---------- */
+const RVJ={늑대:'🐺',양:'🐑',배추:'🥬',여우:'🦊',닭:'🐔',쌀:'🍚',고양이:'🐱',생선:'🐟',쥐:'🐭',치즈:'🧀',강아지:'🐶',뼈다귀:'🦴',공:'⚽'};
 const RVI={늑대:'#6b7280',양:'#f5f5f4',배추:'#22c55e',여우:'#f97316',닭:'#fde047',쌀:'#fef3c7',고양이:'#a78bfa',생선:'#60a5fa',쥐:'#9ca3af',치즈:'#facc15',강아지:'#b45309',뼈다귀:'#e5e7eb',공:'#f43f5e'};
 const RVE=[['늑대','양'],['양','배추'],['여우','닭'],['닭','쌀'],['고양이','생선'],['고양이','쥐'],['쥐','치즈'],['강아지','뼈다귀'],['강아지','고양이']];
 function rvBad(Q,mask,side){const on=Q.items.map((_,i)=>((mask>>i)&1)===side);for(const [a,b] of Q.eat)if(on[a]&&on[b])return [a,b];return null}
@@ -1554,17 +1603,24 @@ GX.river={name:'강 건너기',cat:'logic',
       return {...base,sol,min:sol.length,mask:0,f:0,boat:[],moves:0,fails:0,q:'모두 강을 건너요!',sub:`배에는 나와 ${base.cap===1?'하나':'둘까지'}만 탈 수 있어요 · ${base.eat.map(([a,b])=>`${base.items[a]}는 ${base.items[b]}를 먹어요`).join(' · ')} (내가 없을 때)`};
     }
   },
-  stage(Q){const W=340,H=Math.max(210,Q.items.length*36+20);let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="#7fd0ff"/><path d="M0 0h96v${H}H0z" fill="#a9e48f"/><path d="M${W-96} 0h96v${H}h-96z" fill="#a9e48f"/>`;
-    for(let i=0;i<4;i++)s+=`<path d="M110 ${30+i*45}q15 -8 30 0t30 0t30 0t30 0" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>`;
-    const bx=Q.f?W-96-72:96+4;s+=`<path d="M${bx} 150h64l-10 22h-44z" fill="#8b6b4a" stroke="#1b1f2e" stroke-width="2"/>`;
-    s+=`<g transform="translate(${bx+10} 118)"><circle cx="8" cy="0" r="9" fill="#ffc896" stroke="#1b1f2e" stroke-width="1.5"/><rect x="0" y="9" width="16" height="22" rx="4" fill="#3d8ef0" stroke="#1b1f2e" stroke-width="1.5"/></g>`;
-    const tok=(i,x,y)=>`<g data-c="${i}"><rect x="${x}" y="${y}" width="76" height="28" rx="14" fill="${RVI[Q.items[i]]}" stroke="${Q.hb&&Q.hb.includes(i)?'#22b35e':'#1b1f2e'}" stroke-width="${Q.hb&&Q.hb.includes(i)?4:2}"/><text x="${x+38}" y="${y+19}" class="rvt" pointer-events="none">${Q.items[i]}</text></g>`;
+  bx:(Q,f)=>f?340-96-82:96+8,
+  stage(Q){const W=340,H=Math.max(230,Q.items.length*40+24),by=H-56;
+    let s=`<defs><linearGradient id="rvw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6ff"/><stop offset="1" stop-color="#3fa6e8"/></linearGradient><linearGradient id="rvg" x1="0" x2="1"><stop offset="0" stop-color="#9ee07f"/><stop offset="1" stop-color="#7cc95f"/></linearGradient><linearGradient id="rvb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a4e"/><stop offset="1" stop-color="#8b5a2b"/></linearGradient></defs>
+      <rect x="0" y="0" width="${W}" height="${H}" rx="14" fill="url(#rvw)"/><path d="M0 14Q0 0 14 0H96V${H}H14Q0 ${H} 0 ${H-14}z" fill="url(#rvg)"/><path d="M${W-96} 0H${W-14}Q${W} 0 ${W} 14V${H-14}Q${W} ${H} ${W-14} ${H}H${W-96}z" fill="url(#rvg)"/>
+      <path d="M96 0q6 ${H/4} 0 ${H/2}t0 ${H/2}" fill="none" stroke="#e9d9a8" stroke-width="5"/><path d="M${W-96} 0q-6 ${H/4} 0 ${H/2}t0 ${H/2}" fill="none" stroke="#e9d9a8" stroke-width="5"/>`;
+    for(let i=0;i<5;i++)s+=`<path class="rvwave" d="M112 ${24+i*(H-40)/5}q12 -7 24 0t24 0t24 0t24 0t24 0" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>`;
+    [[18,H-14],[70,H-30],[W-30,H-18],[W-80,H-34],[40,H-40]].forEach(([x,y])=>{s+=`<circle cx="${x}" cy="${y}" r="3" fill="#fff"/><circle cx="${x}" cy="${y}" r="1.4" fill="#ffd23f"/>`});
+    const hb=i=>Q.hb&&Q.hb.includes(i);
+    const tok=(i,x,y)=>`<g data-c="${i}" class="rvk"><rect x="${x}" y="${y}" width="78" height="32" rx="16" fill="#fff" stroke="${hb(i)?'#22b35e':RVI[Q.items[i]]==='#f5f5f4'||RVI[Q.items[i]]==='#fef3c7'||RVI[Q.items[i]]==='#e5e7eb'?'#9aa3b5':RVI[Q.items[i]]}" stroke-width="${hb(i)?4.5:3}"/><text x="${x+17}" y="${y+22}" style="font-size:18px" text-anchor="middle" pointer-events="none">${RVJ[Q.items[i]]||''}</text><text x="${x+51}" y="${y+21}" class="rvt" style="font-size:${Q.items[i].length>2?12:14}px;fill:#1b1f2e" pointer-events="none">${Q.items[i]}</text></g>`;
     const L=[],Rr=[];Q.items.forEach((_,i)=>{if(Q.boat.includes(i))return;(((Q.mask>>i)&1)?Rr:L).push(i)});
-    L.forEach((i,j)=>{s+=tok(i,10,12+j*36)});Rr.forEach((i,j)=>{s+=tok(i,W-86,12+j*36)});
-    Q.boat.forEach((i,j)=>{s+=tok(i,bx+32-38+(j?0:0),112-j*32-32)});
+    L.forEach((i,j)=>{s+=tok(i,9,12+j*40)});Rr.forEach((i,j)=>{s+=tok(i,W-87,12+j*40)});
+    const bx=GX.river.bx(Q,Q.f);let bt=`<path d="M${bx-4} ${by}h90l-14 26h-62z" fill="url(#rvb)" stroke="#1b1f2e" stroke-width="2" stroke-linejoin="round"/><path d="M${bx+4} ${by+8}h74" stroke="#fff" opacity=".3" stroke-width="2"/>`;
+    bt+=`<g transform="translate(${bx+8} ${by-34})"><circle cx="9" cy="2" r="10" fill="#ffc896" stroke="#1b1f2e" stroke-width="1.6"/><path d="M-1 -2q10 -12 20 0z" fill="#e8553f" stroke="#1b1f2e" stroke-width="1.4"/><circle cx="12" cy="2" r="1.6" fill="#1b1f2e"/><rect x="0" y="12" width="18" height="22" rx="5" fill="#3d8ef0" stroke="#1b1f2e" stroke-width="1.6"/></g>`;
+    Q.boat.forEach((i,j)=>{bt+=tok(i,bx+30-26*j,by-34-j*34)});
+    s+=`<g id="rvboat">${bt}</g>`;
     return `<div class="box rvb"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="강 건너기">${s}</svg></div>`},
   opts:Q=>`<div class="mstat">건넌 횟수 <b>${Q.moves}</b> <span class="note">(가장 짧게 ${Q.min}번${Q.lim?` · ${Q.lim}번 안에 별`:''})</span></div><div class="ectl"><button class="bk" data-k="reset">처음부터</button><button class="bk go" data-k="go">건너기!</button></div>`,
-  onStage(e){const c=dataC(e);if(c==null)return;const i=+c;
+  onStage(e){if(Q.busy)return;const c=dataC(e);if(c==null)return;const i=+c;
     if(Q.boat.includes(i)){Q.boat=Q.boat.filter(x=>x!==i);drawStage();return}
     if(((Q.mask>>i)&1)!==Q.f){mMsg('배가 반대쪽에 있어요');return}
     if(Q.boat.length>=Q.cap){mMsg(`배에는 ${Q.cap}개까지만 탈 수 있어요`);return}
@@ -1572,9 +1628,12 @@ GX.river={name:'강 건너기',cat:'logic',
   onOpt(b){const k=b.dataset.k;
     if(k==='reset'){Object.assign(Q,{mask:0,f:0,boat:[],moves:0,hb:null});drawStage();drawOpts();return}
     if(k==='go'){let nm=Q.mask;Q.boat.forEach(i=>nm^=1<<i);const bad=rvBad(Q,nm,Q.f);
-      if(bad){Q.fails++;tone([220,165],.14,.3,.14);mMsg(`<b>앗! ${Q.items[bad[0]]}가 ${Q.items[bad[1]]}를 먹으려고 해요!</b> 다른 방법을 생각해 봐요`);return}
-      Q.mask=nm;Q.f=1-Q.f;Q.boat=[];Q.moves++;Q.hb=null;tone([520,660],.07,.1,.1);$('fb').innerHTML='';drawStage();drawOpts();
-      if(Q.mask===(1<<Q.items.length)-1&&Q.f===1){if(Q.lim&&Q.moves>Q.lim)Q.fails=(Q.fails||0)+1;gxWin()}}},
+      if(bad){Q.fails++;tone([220,165],.14,.3,.14);fx('nope',420);mMsg(`<b>앗! ${RVJ[Q.items[bad[0]]]||''} ${Q.items[bad[0]]}가 ${RVJ[Q.items[bad[1]]]||''} ${Q.items[bad[1]]}를 먹으려고 해요!</b> 다른 방법을 생각해 봐요`);return}
+      if(Q.busy)return;
+      const done=()=>{Q.busy=0;Q.mask=nm;Q.f=1-Q.f;Q.boat=[];Q.moves++;Q.hb=null;$('fb').innerHTML='';drawStage();drawOpts();
+        if(Q.mask===(1<<Q.items.length)-1&&Q.f===1){if(Q.lim&&Q.moves>Q.lim)Q.fails=(Q.fails||0)+1;gxWin()}};
+      tone([520,660],.07,.1,.1);const g=document.getElementById('rvboat'),dx=GX.river.bx(Q,1-Q.f)-GX.river.bx(Q,Q.f);
+      if(g&&g.animate&&motionOK()){Q.busy=1;g.animate([{transform:'translate(0px,0px)'},{transform:`translate(${dx*.5}px,-4px)`},{transform:`translate(${dx}px,0px)`}],{duration:650,easing:'ease-in-out',fill:'forwards'});setTimeout(done,660)}else done()}},
   explain:Q=>`<p>${Q.moves}번 건너서 성공! 가장 짧게는 ${Q.min}번이에요</p>`,
   hint(Q){const p=rvBFS(Q,Q.mask,Q.f);if(!p)return;Q.peek=1;Q.boat=[];Q.hb=p[0];drawStage();mMsg(p[0].length?`초록 테두리를 배에 태우고 건너 봐요`:'이번엔 혼자 건너 봐요')}};
 
@@ -1614,17 +1673,28 @@ GX.pipe={name:'물길 잇기',cat:'logic',
   },
   flow(Q){const n=Q.n,s=Q.rs*n,f=new Set();if(Q.cur[s]&8){f.add(s);const st=[s];while(st.length){const c=st.pop();for(let d=0;d<4;d++){if(!(Q.cur[c]&BIT[d]))continue;const x=c%n+MD[d][0],y=Math.floor(c/n)+MD[d][1];if(x<0||y<0||x>=n||y>=n)continue;const k=y*n+x;if(!f.has(k)&&Q.cur[k]&BIT[(d+2)%4]){f.add(k);st.push(k)}}}}
     return {f,ok:Q.sinks.every(s=>f.has(s.c)&&Q.cur[s.c]&BIT[s.d])}},
-  stage(Q){const n=Q.n,C=Math.min(54,320/n),{f}=GX.pipe.flow(Q);let s='';
-    for(let i=0;i<n*n;i++){const x=i%n*C,y=Math.floor(i/n)*C,m=Q.cur[i],w=f.has(i);
-      s+=`<g data-c="${i}"><rect x="${x}" y="${y}" width="${C}" height="${C}" fill="${Q.hc===i?'#fff1a6':'#e8edf5'}" stroke="#cbd5e1"/>`;
-      for(let d=0;d<4;d++)if(m&BIT[d]){const ex=x+C/2+MD[d][0]*C/2,ey=y+C/2+MD[d][1]*C/2;s+=`<path d="M${x+C/2} ${y+C/2}L${ex} ${ey}" stroke="#1b1f2e" stroke-width="${C*.34}" stroke-linecap="butt"/><path d="M${x+C/2} ${y+C/2}L${ex} ${ey}" stroke="${w?'#3d8ef0':'#9aa3b5'}" stroke-width="${C*.22}"/>`}
-      s+=`<circle cx="${x+C/2}" cy="${y+C/2}" r="${C*.17}" fill="${w?'#3d8ef0':'#9aa3b5'}" stroke="#1b1f2e" stroke-width="1.5"/></g>`}
-    s+=`<rect x="${-C*.6}" y="${Q.rs*C+C*.25}" width="${C*.6}" height="${C*.5}" rx="4" fill="#3d8ef0" stroke="#1b1f2e" stroke-width="2"/>`;
-    Q.sinks.forEach(sk=>{const x=sk.c%n*C+C/2+MD[sk.d][0]*C*.95,y=Math.floor(sk.c/n)*C+C/2+MD[sk.d][1]*C*.95,full=f.has(sk.c)&&Q.cur[sk.c]&BIT[sk.d];
-      s+=`<path d="M${x-12} ${y}l12 -11l12 11v12h-24z" fill="${full?'#ffd23f':'#fff'}" stroke="#1b1f2e" stroke-width="2"/>`});
-    return `<div class="box ppb"><svg viewBox="${-C*.8} ${-C*.8} ${n*C+C*1.6} ${n*C+C*1.6}" role="img" aria-label="물길 판">${s}</svg></div>`},
+  stage(Q){const n=Q.n,C=Math.min(54,320/n),{f}=GX.pipe.flow(Q),src=Q.rs*n,inD={};
+    // 물이 들어오는 방향(흐름 애니메이션 방향을 맞추려고)
+    if(f.has(src)){inD[src]=3;const qq=[src];while(qq.length){const c=qq.shift();for(let d=0;d<4;d++){if(!(Q.cur[c]&BIT[d]))continue;const x=c%n+MD[d][0],y=Math.floor(c/n)+MD[d][1];if(x<0||y<0||x>=n||y>=n)continue;const k=y*n+x;if(f.has(k)&&inD[k]==null){inD[k]=(d+2)%4;qq.push(k)}}}}
+    const OW=C*.42,BW=C*.3,WW=C*.17;
+    let s=`<rect x="${-C*.15}" y="${-C*.15}" width="${n*C+C*.3}" height="${n*C+C*.3}" rx="${C*.3}" fill="#c9a979" stroke="#1b1f2e" stroke-width="2.5"/>`;
+    for(let i=0;i<n*n;i++){const x=i%n*C,y=Math.floor(i/n)*C,m=Q.cur[i],w=f.has(i),cx=x+C/2,cy=y+C/2,chk=(i%n+Math.floor(i/n))%2;
+      s+=`<g data-c="${i}"><rect x="${x+1.5}" y="${y+1.5}" width="${C-3}" height="${C-3}" rx="${C*.14}" fill="${Q.hc===i?'#fff1a6':chk?'#efe2c7':'#e8d8b8'}" stroke="#d2bc93" stroke-width="1"/>`;
+      let p='';const arm=(d,inn)=>{const ex=cx+MD[d][0]*C/2,ey=cy+MD[d][1]*C/2;return inn?`M${ex} ${ey}L${cx} ${cy}`:`M${cx} ${cy}L${ex} ${ey}`};
+      for(let d=0;d<4;d++)if(m&BIT[d])p+=`<path d="${arm(d)}" stroke="#1b1f2e" stroke-width="${OW}"/>`;
+      for(let d=0;d<4;d++)if(m&BIT[d])p+=`<path d="${arm(d)}" stroke="${w?'#2f80ed':'#8796ad'}" stroke-width="${BW}"/>`;
+      if(w)for(let d=0;d<4;d++)if(m&BIT[d])p+=`<path class="pflow" d="${arm(d,inD[i]===d)}" stroke="#bfe3ff" stroke-width="${WW*.55}" stroke-dasharray="6 8" stroke-linecap="round"/>`;
+      else for(let d=0;d<4;d++)if(m&BIT[d])p+=`<path d="${arm(d)}" transform="translate(${-C*.04} ${-C*.04})" stroke="#c9d3e2" stroke-width="${WW*.45}" stroke-linecap="round"/>`;
+      p+=`<circle cx="${cx}" cy="${cy}" r="${C*.2}" fill="${w?'#2f80ed':'#8796ad'}" stroke="#1b1f2e" stroke-width="1.6"/><circle cx="${cx-C*.06}" cy="${cy-C*.06}" r="${C*.06}" fill="#fff" opacity=".55"/>`;
+      s+=Q.spin===i&&motionOK()?`<g>${p}<animateTransform attributeName="transform" type="rotate" values="-90 ${cx} ${cy};8 ${cx} ${cy};0 ${cx} ${cy}" dur=".26s" fill="freeze" calcMode="spline" keyTimes="0;.7;1" keySplines=".2 0 .4 1;.4 0 .6 1"/></g>`:p;
+      s+='</g>'}
+    // 물탱크
+    const ty=Q.rs*C+C/2;s+=`<g pointer-events="none"><rect x="${-C*1.05}" y="${ty-C*.42}" width="${C*.8}" height="${C*.84}" rx="${C*.2}" fill="#2f80ed" stroke="#1b1f2e" stroke-width="2"/><path d="M${-C*.98} ${ty-C*.05}q${C*.16} ${-C*.12} ${C*.33} 0t${C*.33} 0V${ty+C*.35}H${-C*.98}z" fill="#7cc4ff"/><rect x="${-C*.3}" y="${ty-C*.13}" width="${C*.32}" height="${C*.26}" fill="#5f6c82" stroke="#1b1f2e" stroke-width="1.5"/></g>`;
+    Q.sinks.forEach(sk=>{const x=sk.c%n*C+C/2+MD[sk.d][0]*C*1.02,y=Math.floor(sk.c/n)*C+C/2+MD[sk.d][1]*C*1.02,full=f.has(sk.c)&&Q.cur[sk.c]&BIT[sk.d],z=C*.34;
+      s+=`<g pointer-events="none" class="${full?'hfull':''}"><rect x="${x-z}" y="${y-z*.35}" width="${z*2}" height="${z*1.3}" rx="${z*.12}" fill="${full?'#fff6d6':'#f4efe6'}" stroke="#1b1f2e" stroke-width="1.8"/><path d="M${x-z*1.25} ${y-z*.25}L${x} ${y-z*1.25}L${x+z*1.25} ${y-z*.25}z" fill="#e8553f" stroke="#1b1f2e" stroke-width="1.8" stroke-linejoin="round"/><rect x="${x-z*.75}" y="${y}" width="${z*.55}" height="${z*.5}" fill="${full?'#ffd23f':'#9aa3b5'}" stroke="#1b1f2e" stroke-width="1.2"/><rect x="${x+z*.2}" y="${y+z*.15}" width="${z*.5}" height="${z*.8}" rx="${z*.1}" fill="#8b5a2b" stroke="#1b1f2e" stroke-width="1.2"/>${full?`<path d="M${x+z*.95} ${y-z*1.25}q${z*.35} ${z*.45} 0 ${z*.6}q${-z*.35} ${-z*.15} 0 ${-z*.6}z" fill="#3d8ef0" stroke="#1b1f2e" stroke-width="1"/>`:''}</g>`});
+    return `<div class="box ppb"><svg viewBox="${-C*1.15} ${-C*1.4} ${n*C+C*2.3} ${n*C+C*2.8}" role="img" aria-label="물길 판">${s}</svg></div>`},
   opts:Q=>`<div class="mstat">돌린 횟수 <b>${Q.taps}</b> <span class="note">(${Q.lim}번 안에 별)</span></div>`,
-  onStage(e){const c=dataC(e);if(c==null)return;const i=+c;Q.cur[i]=prot(Q.cur[i]);Q.taps++;Q.hc=null;tone([560],.1,.04,.05);drawStage();drawOpts();
+  onStage(e){const c=dataC(e);if(c==null)return;const i=+c;const w0=GX.pipe.flow(Q).f.size;Q.cur[i]=prot(Q.cur[i]);Q.taps++;Q.hc=null;Q.spin=i;const w1=GX.pipe.flow(Q).f.size;tone(w1>w0?[560,840]:[560],.06,.06,.06);drawStage();Q.spin=null;drawOpts();
     if(GX.pipe.flow(Q).ok){Q.fails=Q.taps>Q.lim?1:0;gxWin()}},
   explain:Q=>`<p>${Q.taps}번 돌려서 물이 집까지 갔어요!${Q.taps>Q.lim?' 다음엔 더 적게 돌려 봐요':''}</p>`,
   hint(Q){const c=[...Q.tree].find(i=>Q.cur[i]!==Q.sol[i]&&!((Q.sol[i]===5||Q.sol[i]===10)&&Q.cur[i]===(Q.sol[i]===5?5:10)));if(c==null)return;Q.peek=1;Q.cur[c]=Q.sol[c];Q.hc=c;drawStage();mMsg('노란 칸의 관을 맞게 돌려 줬어요');if(GX.pipe.flow(Q).ok)gxWin()}};
@@ -1751,9 +1821,12 @@ const MILE={count:{21:'5층 블록이 나와요',28:'6×6 넓은 땅이 열렸�
 
 let ac=null;
 function tone(fs,gap=.12,len=.26,vol=.18){if(!S.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t0=ac.currentTime;
-  fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=t0+i*gap;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*.5,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+len+.05)})}catch(e){}}
-function burst(){const el=$('cf'),cols=['#ff5b4f','#3d8ef0','#ffd23f','#25ad57'];
-  for(let i=0;i<18;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'vw';s.style.background=pick(cols);s.style.animationDelay=(Math.random()*.3).toFixed(2)+'s';el.appendChild(s);setTimeout(()=>s.remove(),1900)}}
+  fs.forEach((f,i)=>{const t=t0+i*gap;[[f,'triangle',vol*.6],[f*2,'sine',vol*.16]].forEach(([fr,ty,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=fr;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+len+.05)})})}catch(e){}}
+function burst(){const el=$('cf'),cols=['#ff5b4f','#3d8ef0','#ffd23f','#25ad57','#a66bff','#ff8a3d'];
+  for(let i=0;i<34;i++){const s=document.createElement('i');s.className=pick(['','c','r']);s.style.left=Math.random()*100+'vw';s.style.background=pick(cols);s.style.setProperty('--dx',(Math.random()*30-15).toFixed(1)+'vw');s.style.setProperty('--rot',R(-720,720)+'deg');s.style.animationDuration=(1.2+Math.random()*.7).toFixed(2)+'s';s.style.animationDelay=(Math.random()*.35).toFixed(2)+'s';el.appendChild(s);setTimeout(()=>s.remove(),2600)}}
+function fx(cls,ms){const st=$('stage');st.classList.remove(cls);void st.offsetWidth;st.classList.add(cls);clearTimeout(fx[cls]);fx[cls]=setTimeout(()=>st.classList.remove(cls),ms)}
+function sparkle(){const r=$('stage').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<10;i++){const s=document.createElement('div'),a=i/10*Math.PI*2+Math.random()*.3,d=120+Math.random()*90;s.className='spark';s.textContent='★';s.style.left=cx+'px';s.style.top=cy+'px';s.style.setProperty('--dx',(Math.cos(a)*d).toFixed(0)+'px');s.style.setProperty('--dy',(Math.sin(a)*d).toFixed(0)+'px');s.style.animationDelay=(Math.random()*.12).toFixed(2)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}}
 function popStar(){const r=$('star').getBoundingClientRect(),s=document.createElement('div');s.className='plus';s.textContent='+1 ★';s.style.left=(r.left-10)+'px';s.style.top=(r.top+r.height)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1200)}
 const bar=()=>Array.from({length:need(S.lv)},(_,i)=>`<i class="${i<S.xp?'on':''}"></i>`).join('');
 
@@ -1808,8 +1881,8 @@ $('m2').onclick=()=>{$('modal').hidden=true;drawHud();if(mFns[1])mFns[1]()};
 let G='count',solved=false,tries=0,hint=false,rotDeg=0;
 const HINT={count:'층마다 색칠',shadow:'꼭대기에 점',rotate:'돌려 보기',build:'숫자로 보기',match:'힌트',puzzle:'힌트',net:'힌트',maze:'힌트',tangram:'힌트',push:'힌트'};
 function drawStage(){
-  const st=$('stage');st.className='stage';
-  if(GX[G]){st.innerHTML=GX[G].stage(Q);return}
+  const st=$('stage');st.className=['stage',...['enter','won','nope'].filter(c=>st.classList.contains(c))].join(' ');
+  if(GX[G]){st.innerHTML=GX[G].stage(Q);GX[G].post&&GX[G].post(Q);return}
   if(G==='count')st.innerHTML=`<div class="box">${scene(Q.h,{mh:Q.mh,layers:hint})}</div>`;
   else if(G==='shadow'){
     if(Q.view==='top')st.innerHTML=`<div class="box">${scene(Q.h,{mh:Q.mh,dots:hint,col:BLUE})}</div>`;
@@ -1895,7 +1968,7 @@ function newQ(){
   $('q').textContent=q;$('sub').textContent=sub;$('hint').textContent=hn;
   $('next').textContent='다른 문제';$('next').classList.remove('go');
   $('fb').className='fb';$('fb').innerHTML='';
-  drawStage();drawOpts();drawHud();
+  drawStage();drawOpts();drawHud();fx('enter',520);
   if(G==='count'||G==='shadow'||G==='rotate'||G==='net'||(GX[G]&&GX[G].choice))lockOpts(st<=5?2000:st<=12?3000:4000,'잘 보는 시간');else unlock();
   if(G==='tangram')tgTimer();
 }
@@ -1925,7 +1998,7 @@ function win(){
   solved=true;unlock();const first=tries<=1,before=stage(G);
   if(first)S.sk[G]=Math.min(999,S.sk[G]+.5);else S.sk[G]=Math.max(1,S.sk[G]-.25);
   const up=stage(G)>before;
-  if(first){tone([659,880,1175],.09,.18);burst()}else tone([523,659],.1,.15);
+  if(first){tone([523,659,784,1047],.075,.3,.2);burst();sparkle()}else tone([523,659],.1,.2);fx('won',800);
   let bonus='';
   if(first){combo++;fails=0;award();if(combo%5===0){S.stars++;S.xp=Math.min(S.xp+1,need(S.lv)-1);bonus=`<span class="up">생각 콤보 ${combo}! 보너스 별 +1</span>`;save();drawHud()}}
   else{combo=0;fails++;save();drawHud()}
@@ -2007,7 +2080,7 @@ $('opts').addEventListener('click',e=>{
   if(locked()){nudge();return}
   tries++;const o=Q.opts[+b.dataset.i];
   if(o.ok){b.classList.add('ok');win();return}
-  o.bad=1;tone([220,165],.14,.3,.14);
+  o.bad=1;tone([220,165],.14,.3,.14);fx('nope',420);
   if(tries>=2){giveUp();return}
   if(G!=='count')Q.opts=shuffle(Q.opts);
   drawOpts();lose(o);lockOpts(3000,'생각 시간');
