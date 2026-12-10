@@ -1,7 +1,7 @@
 {
  "_readme": "GitHub Actions가 매일 scripts/update.mjs로 자동 갱신합니다. 손으로 고칠 때는 points에 [\"연도-주차\", 값]을 추가하세요.",
- "updated": "2026-12-05",
- "latestWeek": "2026-48",
+ "updated": "2026-12-11",
+ "latestWeek": "2026-49",
  "diseases": [
   {
    "id": "flu",
@@ -76,7 +76,7 @@
    "unit": "명/외래 1,000명",
    "threshold": 12.9,
    "source": "질병청 감염병 표본감시 주간소식지",
-   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261203163904112&q_clsfNo=2",
+   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261210162425037&q_clsfNo=2",
    "points": [
     [
      "2026-32",
@@ -137,6 +137,10 @@
     [
      "2026-48",
      48.2
+    ],
+    [
+     "2026-49",
+     54.1
     ]
    ],
    "ref": 70.9,
@@ -360,7 +364,7 @@
    "unit": "명/주(223곳)",
    "note": "44주 입원환자 중 65세 이상 64.9% · 인플루엔자 양성 사망 신고 21건(전년 동기 4건)",
    "source": "질병청 감염병 표본감시 주간소식지",
-   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261203163904112&q_clsfNo=2",
+   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261210162425037&q_clsfNo=2",
    "points": [
     [
      "2026-33",
@@ -416,7 +420,11 @@
     ],
     [
      "2026-48",
-     1356
+     1361
+    ],
+    [
+     "2026-49",
+     1738
     ]
    ],
    "noteWeek": "2026-44"
@@ -432,7 +440,7 @@
    "unit": "%",
    "note": "44주 우세 아형 A(H1N1)pdm09 (29.8%)",
    "source": "질병청 감염병 표본감시 주간소식지",
-   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261203163904112&q_clsfNo=2",
+   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261210162425037&q_clsfNo=2",
    "points": [
     [
      "2026-32",
@@ -489,6 +497,10 @@
     [
      "2026-48",
      32.8
+    ],
+    [
+     "2026-49",
+     42.2
     ]
    ],
    "noteWeek": "2026-44"
@@ -503,7 +515,7 @@
    "metric": "코로나19 입원환자 수",
    "unit": "명/주",
    "source": "질병청 감염병 표본감시 주간소식지",
-   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261203163904112&q_clsfNo=2",
+   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261210162425037&q_clsfNo=2",
    "points": [
     [
      "2026-39",
@@ -544,6 +556,10 @@
     [
      "2026-48",
      218
+    ],
+    [
+     "2026-49",
+     194
     ]
    ]
   },
@@ -557,7 +573,7 @@
    "metric": "급성호흡기감염증 입원환자 수",
    "unit": "명/주",
    "source": "질병청 감염병 표본감시 주간소식지",
-   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261203163904112&q_clsfNo=2",
+   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261210162425037&q_clsfNo=2",
    "points": [
     [
      "2026-43",
@@ -581,11 +597,15 @@
     ],
     [
      "2026-48",
-     2622
+     2634
+    ],
+    [
+     "2026-49",
+     3152
     ]
    ],
-   "note": "48주 원인: 인플루엔자 바이러스 51.7%, 리노바이러스 16.0%, 호흡기세포융합바이러스 11.4%",
-   "noteWeek": "2026-48"
+   "note": "49주 원인: 인플루엔자 바이러스 55.1%, 리노바이러스 13.4%, 호흡기세포융합바이러스 11.7%",
+   "noteWeek": "2026-49"
   },
   {
    "id": "hfmd-0-6",
@@ -597,7 +617,7 @@
    "metric": "수족구병 의사환자 분율",
    "unit": "명/외래 1,000명",
    "source": "질병청 감염병 표본감시 주간소식지",
-   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261203163904112&q_clsfNo=2",
+   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261210162425037&q_clsfNo=2",
    "points": [
     [
      "2026-40",
@@ -634,6 +654,10 @@
     [
      "2026-48",
      4.2
+    ],
+    [
+     "2026-49",
+     3.7
     ]
    ]
   },
@@ -1473,7 +1497,7 @@
    "metric": "코로나19 바이러스 검출률",
    "unit": "%",
    "source": "질병청 감염병 표본감시 주간소식지",
-   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261203163904112&q_clsfNo=2",
+   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261210162425037&q_clsfNo=2",
    "points": [
     [
      "2026-39",
@@ -1514,6 +1538,10 @@
     [
      "2026-48",
      5
+    ],
+    [
+     "2026-49",
+     4.1
     ]
    ]
   },
@@ -1527,7 +1555,7 @@
    "metric": "마이코플라스마 입원환자 수(추정)",
    "unit": "명/주",
    "source": "질병청 감염병 표본감시 주간소식지",
-   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261203163904112&q_clsfNo=2",
+   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261210162425037&q_clsfNo=2",
    "points": [
     [
      "2026-42",
@@ -1556,10 +1584,14 @@
     [
      "2026-48",
      33
+    ],
+    [
+     "2026-49",
+     32
     ]
    ],
-   "note": "48주 세균성 입원 39명 중 마이코플라스마 84.6%",
-   "noteWeek": "2026-48"
+   "note": "49주 세균성 입원 40명 중 마이코플라스마 80.0%",
+   "noteWeek": "2026-49"
   },
   {
    "id": "sari-hosp",
@@ -1571,7 +1603,7 @@
    "metric": "중증급성호흡기감염증 입원환자 수",
    "unit": "명/주",
    "source": "질병청 감염병 표본감시 주간소식지",
-   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261203163904112&q_clsfNo=2",
+   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261210162425037&q_clsfNo=2",
    "points": [
     [
      "2026-41",
@@ -1603,7 +1635,11 @@
     ],
     [
      "2026-48",
-     435
+     457
+    ],
+    [
+     "2026-49",
+     477
     ]
    ]
   },
@@ -1617,7 +1653,7 @@
    "metric": "장관감염증 환자 수",
    "unit": "명/주",
    "source": "질병청 감염병 표본감시 주간소식지",
-   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261203163904112&q_clsfNo=2",
+   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261210162425037&q_clsfNo=2",
    "points": [
     [
      "2026-41",
@@ -1650,6 +1686,10 @@
     [
      "2026-48",
      521
+    ],
+    [
+     "2026-49",
+     558
     ]
    ]
   },
@@ -1663,7 +1703,7 @@
    "metric": "노로바이러스 환자 수(추정)",
    "unit": "명/주",
    "source": "질병청 감염병 표본감시 주간소식지",
-   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261203163904112&q_clsfNo=2",
+   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261210162425037&q_clsfNo=2",
    "points": [
     [
      "2026-42",
@@ -1692,10 +1732,14 @@
     [
      "2026-48",
      176
+    ],
+    [
+     "2026-49",
+     208
     ]
    ],
-   "note": "48주 장관감염증 521명 × 바이러스 64.9% × 노로 52.1%",
-   "noteWeek": "2026-48"
+   "note": "49주 장관감염증 558명 × 바이러스 66.7% × 노로 55.9%",
+   "noteWeek": "2026-49"
   },
   {
    "id": "hfmd-ili",
@@ -1707,7 +1751,7 @@
    "metric": "수족구병 의사환자 분율",
    "unit": "명/외래 1,000명",
    "source": "질병청 감염병 표본감시 주간소식지",
-   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261203163904112&q_clsfNo=2",
+   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261210162425037&q_clsfNo=2",
    "points": [
     [
      "2026-41",
@@ -1740,6 +1784,10 @@
     [
      "2026-48",
      2.9
+    ],
+    [
+     "2026-49",
+     2.5
     ]
    ]
   },
@@ -1845,7 +1893,7 @@
    "metric": "리노바이러스 입원환자 수(추정)",
    "unit": "명/주",
    "source": "질병청 감염병 표본감시 주간소식지",
-   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261203163904112&q_clsfNo=2",
+   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261210162425037&q_clsfNo=2",
    "points": [
     [
      "2026-44",
@@ -1866,6 +1914,10 @@
     [
      "2026-48",
      420
+    ],
+    [
+     "2026-49",
+     422
     ]
    ]
   },
@@ -1922,11 +1974,15 @@
    "unit": "명/주",
    "note": "급성호흡기감염증 입원 × RSV 비중(상위 3개 원인일 때만 공개)",
    "source": "질병청 감염병 표본감시 주간소식지",
-   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261203163904112&q_clsfNo=2",
+   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261210162425037&q_clsfNo=2",
    "points": [
     [
      "2026-48",
      299
+    ],
+    [
+     "2026-49",
+     369
     ]
    ]
   }
@@ -1939,15 +1995,17 @@
    "20261112163809554",
    "20261119172118068",
    "20261125170119381",
-   "20261203163904112"
+   "20261203163904112",
+   "20261210162425037"
   ],
-  "lastRun": "2026-12-05 03:04",
+  "lastRun": "2026-12-11 00:23",
   "sources": [
    {
     "id": "bulletin",
     "name": "질병청 주간소식지",
     "status": "ok",
-    "detail": "새 글 없음(최신 2026년 48주차)"
+    "detail": "2026년 49주차 소식지 반영(+17값)",
+    "week": "2026-49"
    },
    {
     "id": "press",
