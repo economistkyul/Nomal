@@ -97,6 +97,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 </style>
 <details class="pm bk" id="pm">
 <summary>부모님 메뉴 · 초기화 · 체험 모드</summary>
+<div class="r"><button class="bk sb repb" id="openRep">📊 성장 리포트 · 두뇌 체크</button></div>
 <div class="r"><button class="bk sb" id="trialBtn" aria-pressed="false">체험 모드 끔</button><span class="note" style="font-size:14.5px;color:var(--soft)">켜면 어른이 해 봐도 아이 기록이 바뀌지 않아요</span></div>
 <h3>게임별 단계 (맞히면 저절로 올라가요)</h3>
 <div class="stc" id="stc"></div>
@@ -265,6 +266,25 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 .pc.psel{filter:drop-shadow(0 0 6px #ffd23f)}
 .pzg{fill:none;stroke-width:4;stroke-dasharray:6 5;animation:tw .7s infinite alternate}
 .wsb svg{max-height:70vh}.wst{cursor:pointer}
+.repb{width:100%;background:#eaf4ff}
+.repw{max-width:760px;margin:0 auto;padding:4px 12px 40px}.rcard{background:#fff;border:3px solid #1b1f2e;border-radius:18px;padding:14px 16px;margin-top:12px;box-shadow:0 5px 0 #1b1f2e}
+.rcard h3{margin:0 0 8px;font-family:"Black Han Sans";font-weight:400;font-size:22px}.rcard h3 small{font-family:inherit;font-size:14px;color:var(--soft);margin-left:6px}
+.rrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rrow input{font-size:17px;padding:6px 8px;border:2px solid #1b1f2e;border-radius:10px}
+.rdom{display:grid;grid-template-columns:120px 1fr 64px;gap:4px 10px;align-items:center;margin:10px 0}.rdn{font-weight:700;font-size:15px}.rdom b{text-align:right;font-size:16px}
+.rbar{position:relative;display:block;height:16px;border:2px solid #1b1f2e;border-radius:9px;background:#f1f4fa;overflow:visible}.rbar>i{display:block;height:100%;border-radius:7px}
+.rprev{position:absolute;top:-5px;width:3px;height:22px;background:#1b1f2e;border-radius:2px}.rsub{grid-column:1/-1;font-size:13.5px;color:var(--soft)}
+.rtxt{font-size:15.5px;line-height:1.55;margin:8px 0 0}.rnote{margin-top:12px;font-size:13px;line-height:1.5}.rref{margin-top:12px;padding:10px 12px;border-radius:12px;background:#fff6e0;font-size:15px;line-height:1.5}
+.rchart{width:100%;height:auto}.rax{font-size:11px;fill:#7b839c}.rleg{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.rleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.repw .dgo,.tstw .dgo{width:100%;min-height:54px;margin-top:14px;font-family:"Black Han Sans";font-size:21px;background:var(--ok);color:#fff}
+.tstw{max-width:820px;margin:10px auto;padding:18px}.tin{text-align:center}.tin h2{font-family:"Black Han Sans";font-weight:400;font-size:30px;margin:6px 0}.tin p{font-size:17px;line-height:1.6}
+.tq{text-align:center;font-size:19px;margin:4px 0 8px}.ttm{display:block;height:8px;border-radius:4px;background:#eef1f7;overflow:hidden;margin:0 auto 10px;max-width:520px}.ttm i{display:block;height:100%;background:#3d8ef0;transform-origin:left}
+.tmrt{width:150px;margin:0 auto 12px}.tops4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:620px;margin:0 auto}.tops6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:660px;margin:10px auto 0}
+.topt{padding:6px;background:#fff;min-height:64px}.topt svg{width:100%;height:auto;display:block}.tmxg{max-width:290px;margin:0 auto}
+.tfb{min-height:30px;text-align:center;font-size:18px;margin-top:8px}.tfb .good{color:#22b35e}.tfb .bad{color:#e8553f}
+.tcor{position:relative;height:min(62vh,440px);max-width:560px;margin:0 auto;background:#1e2333;border-radius:18px}
+.tblk{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);background:#4b5675;border-radius:12px;padding:0}.tblk.lit{background:#ffd23f;box-shadow:0 0 18px #ffd23f}.tblk:disabled{opacity:1}
+.tspr{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap}.tspt{width:84px;padding:6px;border:3px dashed #3d8ef0;border-radius:14px;background:#fff}.tspr .topt{width:84px}.tspar{font-size:26px}.tno{font-size:18px;width:auto!important;padding:0 14px}
+@media(max-width:600px){.tops6{grid-template-columns:repeat(3,1fr)}.rdom{grid-template-columns:96px 1fr 56px}}
 .trc{fill:#fff;stroke:#c7b991;stroke-width:1.6;stroke-linejoin:round}
 .pvok{fill:#22b35e;opacity:.35;pointer-events:none}.pvno{fill:#ff4d4d;opacity:.3;pointer-events:none}
 .mstat{text-align:center;font-size:20px}.mstat b{font-family:"Black Han Sans";font-weight:400;font-size:30px;color:#8e5cff}
@@ -344,6 +364,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 .ebar{height:10px;border-radius:6px;background:var(--gold);margin:8px auto 0;max-width:420px;transform-origin:left;animation:shrink linear forwards}
 @keyframes shrink{to{transform:scaleX(0)}}
 </style>
+<section id="rep" hidden><div class="hud"><button class="bk sq" id="rback" aria-label="뒤로">&larr;</button><div class="me"><b>성장 리포트</b></div></div><div class="repw" id="repc"></div></section>
+<section id="test" hidden><div class="hud"><button class="bk sq" id="tback" aria-label="그만하기">&larr;</button><div class="me"><b>두뇌 체크</b></div><span class="star bk" id="tprog"></span></div><div class="card tstw" id="tstc"></div></section>
 <section id="event" class="ev" hidden>
 <div class="hud"><button class="bk sq" id="eback" aria-label="홈으로">&larr;</button><div class="me"><b id="eName">이벤트</b></div><span class="star bk"><em>★</em> 이벤트</span></div>
 <div class="card">
@@ -1954,14 +1976,14 @@ const CATS=[
   {id:'math',name:'수학섬',col:'#f07b12',desc:'수와 규칙을 찾아 생각을 키워요',games:['scale','magic','target','pattern','match']},
   {id:'logic',name:'논리섬',col:'#7c4de8',desc:'차근차근 따져 보고 계획을 세워요',games:['sudoku','nono','code','water','river','pipe','push','maze']},
   {id:'memory',name:'기억섬',col:'#e0457b',desc:'잘 보고, 기억하고, 집중해요',games:['pairs','simon','diff','flash']}];
-const fresh=()=>({lv:1,xp:0,stars:0,sk:Object.fromEntries(GAMES.map(g=>[g,1])),tro:[],pend:0,gems:0,plays:{},daily:null,stamps:0,sound:true,streak:{n:0,last:''},quest:null});
+const fresh=()=>({lv:1,xp:0,stars:0,sk:Object.fromEntries(GAMES.map(g=>[g,1])),tro:[],pend:0,gems:0,plays:{},daily:null,stamps:0,sound:true,streak:{n:0,last:''},quest:null,stats:{},days:{},assess:[],birth:''});
 let S=fresh(),trial=false;
 const KEY='blockisland2';
 function load(){
   S=fresh();
   try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;
     S.lv=Math.max(1,Math.floor(+d.lv)||1);S.xp=Math.max(0,Math.floor(+d.xp)||0);S.stars=Math.max(0,Math.floor(+d.stars)||0);S.sound=d.sound!==false;
-    S.pend=Math.max(0,Math.floor(+d.pend)||0);S.gems=Math.max(0,Math.floor(+d.gems)||0);if(d.plays&&typeof d.plays==='object')S.plays=d.plays;if(d.daily&&Array.isArray(d.daily.list)&&d.daily.list.every(g=>GAMES.includes(g)))S.daily=d.daily;S.stamps=Math.max(0,Math.floor(+d.stamps)||0);if(d.streak&&+d.streak.n>=0)S.streak={n:Math.floor(+d.streak.n)||0,last:String(d.streak.last||'')};if(d.quest&&d.quest.d&&Array.isArray(d.quest.list))S.quest=d.quest;
+    S.pend=Math.max(0,Math.floor(+d.pend)||0);S.gems=Math.max(0,Math.floor(+d.gems)||0);if(d.plays&&typeof d.plays==='object')S.plays=d.plays;if(d.daily&&Array.isArray(d.daily.list)&&d.daily.list.every(g=>GAMES.includes(g)))S.daily=d.daily;S.stamps=Math.max(0,Math.floor(+d.stamps)||0);if(d.streak&&+d.streak.n>=0)S.streak={n:Math.floor(+d.streak.n)||0,last:String(d.streak.last||'')};if(d.quest&&d.quest.d&&Array.isArray(d.quest.list))S.quest=d.quest;if(d.stats&&typeof d.stats==='object')S.stats=d.stats;if(d.days&&typeof d.days==='object')S.days=d.days;if(Array.isArray(d.assess))S.assess=d.assess;if(typeof d.birth==='string')S.birth=d.birth;
     if(d.sk)GAMES.forEach(g=>{const v=+d.sk[g];if(v>=1&&v<1000)S.sk[g]=v});
     if(Array.isArray(d.tro))S.tro=d.tro.filter(t=>t&&CUPC[t.t]).map(t=>({t:t.t,lv:Math.floor(+t.lv)||5})).slice(0,200);
     if(S.xp>=need(S.lv))S.xp=0;
@@ -2019,8 +2041,8 @@ function drawHome(){
   $('trial').hidden=!trial;
 }
 function drawHud(){$('mini').innerHTML=avatar(S.lv,{head:1});$('gLv').textContent='Lv.'+S.lv;$('gXp').innerHTML=bar();$('star').innerHTML=`<em>★</em> ${S.stars}${combo>=2?`<small>연속 ${combo}</small>`:''}`}
-let curCat=null,Dly=false,curNew=false;
-function show(v){['home','catv','game','event'].forEach(id=>$(id).hidden=id!==v);window.scrollTo(0,0);if(v==='home'){E=null;curCat=null;drawHome()}if(v==='catv')drawCat()}
+let curCat=null,Dly=false,curNew=false,qT0=0;
+function show(v){['home','catv','game','event','rep','test'].forEach(id=>$(id).hidden=id!==v);window.scrollTo(0,0);if(v==='home'){E=null;curCat=null;drawHome()}if(v==='catv')drawCat()}
 const ymd=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 // 듀오링고식: 매일 이어 하기(연속 기록)와 오늘의 퀘스트 3개 + 보물상자
 const ydm=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -2113,7 +2135,7 @@ function drawOpts(){
 }
 function newQ(){
   solved=false;tries=0;hint=false;rotDeg=0;const st0=stage(G),st=effSt(G,st0);let q='',sub='',hn=HINT[G];
-  curNew=!S.plays[G];S.plays[G]=(S.plays[G]||0)+1;
+  curNew=!S.plays[G];S.plays[G]=(S.plays[G]||0)+1;qT0=performance.now();
   if(GX[G]){let gq=null;for(let s2=st;s2>=1&&!gq;s2--)gq=GX[G].gen(s2);Q=gq;q=Q.q;sub=Q.sub;hn=GX[G].hn||'힌트'}
   else if(G==='count'){const [n,mh,a,b]=CT[st];const h=genH(n,mh,a,b);Q={h,mh,ans:total(h)};Q.opts=numOpts(Q.ans,st).map(v=>({v,ok:v===Q.ans}));
     q='블록은 모두 몇 개?';sub=mh>1?'아래에 숨은 블록도 있어요!':'하나씩 짚으며 세어 봐요';}
@@ -2187,7 +2209,7 @@ function win(){
   let bonus='';
   if(first){combo++;fails=0;award();if(combo%5===0){S.stars++;S.xp=Math.min(S.xp+1,need(S.lv)-1);bonus=`<span class="up">생각 콤보 ${combo}! 보너스 별 +1</span>`;save();drawHud()}}
   else{combo=0;fails++;save();drawHud()}
-  if(!trial){bonus+=streakTick()+questTick({first,combo,up,cat:catOf(G),isNew:curNew,st:stage(G)});save();drawHud()}
+  if(!trial){trackWin(first);bonus+=streakTick()+questTick({first,combo,up,cat:catOf(G),isNew:curNew,st:stage(G)});save();drawHud()}
   const ex=explain();
   $('fb').className='fb good';
   $('fb').innerHTML=`<div class="big">${first?pick(['정답!','최고야!','우와, 맞았어!','블록 박사!']):'찾았어요'}</div>${up?`<span class="up">단계 업! ${stage(G)}단계</span>${stage(G)===GMAX[G]+1?'<span class="up">마스터 단계 도착! 이제 가장 어려운 문제들이 섞여 나와요</span>':MILE[G]&&MILE[G][stage(G)]?`<span class="up">새 도전 — ${MILE[G][stage(G)]}</span>`:''}`:''}${bonus}${first?'':G==='tangram'&&Q.late?'<p class="note">모래시계보다 늦었지만 끝까지 해냈어요! 다음엔 시간 안에 도전!</p>':'<p class="note">다시 생각해서 찾았어요! 별은 한 번에 맞히면 받아요</p>'}${ex}`;
@@ -2195,6 +2217,7 @@ function win(){
   document.querySelectorAll('#opts .opt[data-i]').forEach(b=>b.disabled=true);
 }
 function giveUp(){
+  if(!trial){const t=S.stats[G]||(S.stats[G]={n:0,f:0,t:0,g:0});t.g=(t.g||0)+1}
   solved=true;unlock();S.sk[G]=Math.max(1,S.sk[G]-.5);combo=0;fails++;save();drawHud();
   tone([220,165,131],.16,.3,.14);
   Q.opts&&Q.opts.forEach(o=>{if(o.ok)o.show=1});
@@ -2570,8 +2593,135 @@ $('reset').onclick=()=>{
   rArm=false;clearTimeout(rT);const snd=S.sound;S=fresh();S.sound=snd;trial=false;
   try{localStorage.removeItem(KEY)}catch(e){}save();$('reset').textContent='처음부터 다시';drawHome();
 };
+/* ================= 성장 리포트 · 두뇌 체크 ================= */
+const DOM=[{id:'space',name:'시공간',full:'시공간 능력',col:'#3d8ef0',test:'mr'},{id:'math',name:'수 추론',full:'수·양 추론',col:'#f07b12',test:null},{id:'logic',name:'논리 추론',full:'논리·유동 추론',col:'#7c4de8',test:'mx'},{id:'memory',name:'기억·집중',full:'작업기억·주의',col:'#e0457b',test:'wm'}];
+function trackWin(first){const t=S.stats[G]||(S.stats[G]={n:0,f:0,t:0,g:0});t.n++;if(first)t.f++;t.t+=Math.min(300,Math.max(0,(performance.now()-qT0)/1000));
+  const d={};CATS.forEach(c=>{d[c.id]=+(c.games.reduce((a,g)=>a+stage(g),0)/c.games.length).toFixed(2)});d.n=((S.days[ymd()]||{}).n||0)+1;S.days[ymd()]=d;
+  const ks=Object.keys(S.days);if(ks.length>150)ks.sort((a,b)=>new Date(a)-new Date(b)).slice(0,ks.length-150).forEach(k=>delete S.days[k])}
+const ageM=()=>{if(!/^\d{4}-\d{2}$/.test(S.birth||''))return null;const [y,m]=S.birth.split('-').map(Number),n=new Date();return (n.getFullYear()-y)*12+(n.getMonth()+1-m)};
+const ageTxt=m=>m==null?'':`만 ${Math.floor(m/12)}세 ${m%12}개월`;
+function domStats(c){let n=0,f=0,t=0,g=0,top=[];c.games.forEach(k=>{const s=S.stats[k];if(s){n+=s.n;f+=s.f;t+=s.t;g+=s.g||0;top.push([k,s.n])}});
+  const st=c.games.reduce((a,k)=>a+stage(k),0)/c.games.length,mx=c.games.reduce((a,k)=>a+GMAX[k],0)/c.games.length;
+  return {n,f,t,g,st,mx,rate:n?f/n:null,avgT:n?t/n:null,top:top.sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>GNAME[x[0]])}}
+function lineChart(series,labels){const W=560,H=200,P=34,all=series.flatMap(s=>s.v),mx=Math.max(2,...all),mn=Math.max(0,Math.min(...all)-1);
+  const X=i=>P+(labels.length<2?0:i*(W-P-12)/(labels.length-1)),Y=v=>H-24-(v-mn)/(mx-mn||1)*(H-44);let s='';
+  for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;s+=`<path d="M${P} ${Y(v)}H${W-8}" stroke="#e3e8f2"/><text x="${P-6}" y="${Y(v)+4}" class="rax" text-anchor="end">${v.toFixed(0)}</text>`}
+  labels.forEach((l,i)=>{if(labels.length<=8||i%Math.ceil(labels.length/8)===0||i===labels.length-1)s+=`<text x="${X(i)}" y="${H-6}" class="rax" text-anchor="middle">${l}</text>`});
+  series.forEach(se=>{s+=`<path d="${se.v.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="${se.col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;const i=se.v.length-1;s+=`<circle cx="${X(i)}" cy="${Y(se.v[i])}" r="4.5" fill="${se.col}" stroke="#fff" stroke-width="2"/>`});
+  return `<svg viewBox="0 0 ${W} ${H}" class="rchart" role="img" aria-label="성장 그래프">${s}</svg>`}
+const BC_REF=[[72,84,3,'만 6세 무렵 약 3개'],[84,96,4,'만 7세 무렵 약 4개'],[96,108,4.5,'만 8세 무렵 약 4~5개'],[108,132,4.7,'만 9~10세 무렵 약 5개'],[132,180,5.2,'만 11~14세 무렵 약 5개']];
+function drawRep(){const am=ageM(),A=S.assess,last=A[A.length-1],prev=A[A.length-2];
+  const ds=CATS.map(c=>({c,dm:DOM.find(d=>d.id===c.id),...domStats(c)}));
+  const pct=ds.map(d=>d.st/d.mx*100),avg=pct.reduce((a,b)=>a+b,0)/pct.length;
+  let h=`<div class="rcard"><div class="rrow"><b>아이 생년월</b><input type="month" id="birth" value="${S.birth||''}" min="2012-01" max="${new Date().getFullYear()}-12"><span class="note">${am!=null?ageTxt(am):'입력하면 나이에 맞춰 비교해요'}</span></div></div>`;
+  h+=`<div class="rcard"><h3>영역별 실력 <small>게임 기록</small></h3>`+ds.map((d,i)=>`<div class="rdom"><span class="rdn" style="color:${d.dm.col}">${d.dm.full}</span><i class="rbar"><i style="width:${Math.min(100,pct[i]).toFixed(0)}%;background:${d.dm.col}"></i></i><b>${d.st.toFixed(1)}단계</b>
+    <span class="rsub">${d.n?`푼 문제 ${d.n} · 한 번에 맞힘 ${Math.round(d.rate*100)}% · 평균 ${Math.round(d.avgT)}초${d.top.length?' · 많이 한 게임: '+d.top.join(', '):''}`:'아직 기록이 없어요'}</span></div>`).join('');
+  const st=ds.map((d,i)=>[d,pct[i]-avg]).filter(x=>x[0].n>=5),strong=st.filter(x=>x[1]>8).sort((a,b)=>b[1]-a[1]),weak=st.filter(x=>x[1]<-8).sort((a,b)=>a[1]-b[1]);
+  h+=`<p class="rtxt">${st.length<2?'게임을 조금 더 하면 강점 분석이 나와요.':`${strong.length?`<b>상대적 강점:</b> ${strong.map(x=>x[0].dm.full).join(', ')}. `:''}${weak.length?`<b>더 키울 곳:</b> ${weak.map(x=>x[0].dm.full).join(', ')} — 이 섬 게임을 조금씩 더 해 보세요. `:''}${!strong.length&&!weak.length?'네 영역이 고르게 자라고 있어요.':''}`}</p></div>`;
+  const dk=Object.keys(S.days).sort((a,b)=>new Date(a)-new Date(b)).slice(-30);
+  if(dk.length>=2)h+=`<div class="rcard"><h3>성장 그래프 <small>섬별 평균 단계 · 최근 ${dk.length}일</small></h3>${lineChart(DOM.map(d=>({col:d.col,v:dk.map(k=>S.days[k][d.id]||1)})),dk.map(k=>k.slice(5).replace('-','/')))}<div class="rleg">${DOM.map(d=>`<span><i style="background:${d.col}"></i>${d.name}</span>`).join('')}</div>
+    <p class="rtxt">${(()=>{const a=S.days[dk[0]],b=S.days[dk[dk.length-1]],g=DOM.map(d=>[d,(b[d.id]||1)-(a[d.id]||1)]).sort((x,y)=>y[1]-x[1]);return g[0][1]>0?`이 기간에 <b>${g[0][0].full}</b>이 가장 많이 자랐어요 (+${g[0][1].toFixed(1)}단계).`:'꾸준히 하면 그래프가 올라가요.'})()} 하루 평균 ${Math.round(dk.reduce((a,k)=>a+(S.days[k].n||0),0)/dk.length)}문제를 풀었어요.</p></div>`;
+  h+=`<div class="rcard"><h3>두뇌 체크 <small>한 달에 한 번, 같은 조건으로 재요</small></h3>`;
+  if(last){const sc=bcScores(last),ps=prev?bcScores(prev):null;
+    h+=`<p class="rtxt">최근 ${last.d}${last.age!=null?' · '+ageTxt(last.age):''}</p>`+BC_SUB.map(k=>`<div class="rdom"><span class="rdn" style="color:${BC_META[k].col}">${BC_META[k].name}</span><i class="rbar"><i style="width:${sc[k]}%;background:${BC_META[k].col}"></i>${ps?`<em class="rprev" style="left:${ps[k]}%"></em>`:''}</i><b>${sc[k]}점</b><span class="rsub">${BC_META[k].raw(last)}${ps?` · 지난번보다 ${sc[k]-ps[k]>=0?'+':''}${sc[k]-ps[k]}점`:''}</span></div>`).join('');
+    const ref=last.age!=null&&BC_REF.find(r=>last.age>=r[0]&&last.age<r[1]);
+    h+=`<div class="rref"><b>또래와 비교할 수 있는 항목: 거꾸로 기억하기</b><br>${ref?`이번 결과 <b>${last.wmB}개</b> · 연구 참고치 ${ref[3]} → <b>${last.wmB>=ref[2]+1?'또래 참고치보다 높아요':last.wmB<=ref[2]-1?'또래 참고치보다 낮아요':'또래 참고치와 비슷해요'}</b>`:'생년월을 넣으면 또래 참고치와 비교해 드려요 (만 6~14세).'}<br><span class="note">참고치는 아동 공간 기억 연구들의 평균을 정리한 대략값이에요. 연구마다 방식이 달라 ±1개 정도는 차이가 날 수 있어요.</span></div>`;
+    const sc4=BC_SUB.map(k=>[k,sc[k]]),av=sc4.reduce((a,x)=>a+x[1],0)/4,best=sc4.slice().sort((a,b)=>b[1]-a[1])[0];
+    h+=`<p class="rtxt">네 검사 중 <b>${BC_META[best[0]].name}</b>이 가장 높아요${best[1]-av>12?' — 뚜렷한 강점이에요':''}.</p>`}
+  else h+='<p class="rtxt">아직 두뇌 체크를 하지 않았어요. 아이가 편안할 때 10분 정도 해 보세요.</p>';
+  const nextOk=!last||(Date.now()-new Date(last.d))/864e5>=21;
+  h+=`<button class="bk dgo" id="bcStart"${nextOk?'':' data-soon="1"'}>${nextOk?'두뇌 체크 시작 (약 10분)':'두뇌 체크 다시 하기 (3주 뒤 권장)'}</button>`;
+  h+=`<p class="note rnote">두뇌 체크는 공식 지능검사가 아니에요. 검사 방식은 실제 신경심리검사(코시 블록, 행렬 추론, 심적 회전, 기호 찾기)를 본떴지만, 우리나라 또래 수천 명과 비교한 기준이 없어 IQ나 백분위를 낼 수 없어요. 같은 조건으로 반복해 아이 자신의 변화와 강점을 보는 용도예요. 정확한 지능 평가가 필요하면 만 7세 7개월까지는 K-WPPSI-IV, 그 뒤로는 K-WISC 검사를 아동발달센터나 소아정신과에서 받을 수 있어요.</p></div>`;
+  $('repc').innerHTML=h}
+$('openRep').addEventListener('click',()=>{show('rep');drawRep()});
+$('rback').addEventListener('click',()=>show('home'));
+$('repc').addEventListener('change',e=>{if(e.target.id==='birth'){S.birth=e.target.value;save();drawRep()}});
+$('repc').addEventListener('click',e=>{const b=e.target.closest('#bcStart');if(!b)return;if(b.dataset.soon&&!confirm('지난 검사에서 3주가 안 지났어요. 너무 자주 하면 문제에 익숙해져 결과가 부풀어요. 그래도 할까요?'))return;bcBegin()});
+
+// ---------- 두뇌 체크 ----------
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rI=(r,a,b)=>a+Math.floor(r()*(b-a+1)),rP=(r,a)=>a[Math.floor(r()*a.length)],rS=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const BC_SUB=['mr','mx','wm','sp'];
+const BC_META={mr:{name:'모양 돌려 보기',col:'#3d8ef0',raw:a=>`맞힘 ${a.mr}/14`},mx:{name:'규칙 찾기 추론',col:'#7c4de8',raw:a=>`맞힘 ${a.mx}/12`},
+  wm:{name:'순서 기억',col:'#e0457b',raw:a=>`따라 하기 ${a.wmF}개 · 거꾸로 ${a.wmB}개`},sp:{name:'빨리 찾기',col:'#14b8a6',raw:a=>`1분에 ${a.sp}개 맞힘${a.spE?` · 실수 ${a.spE}`:''}`}};
+function bcScores(a){return {mr:Math.round(a.mr/14*100),mx:Math.round(a.mx/12*100),wm:Math.round(Math.min(1,(a.wmF+a.wmB)/14)*100),sp:Math.round(Math.min(1,Math.max(0,a.sp-a.spE)/40)*100)}}
+const pkey=c=>[0,1,2,3].map(k=>JSON.stringify(rotK(c,k))).sort()[0];
+function bcPoly(r,k){for(let t=0;t<500;t++){const c=[[0,0]];while(c.length<k){const [x,y]=rP(r,c),[dx,dy]=rP(r,DIR),p=[x+dx,y+dy];if(!c.some(q=>q[0]===p[0]&&q[1]===p[1]))c.push(p)}const n=norm(c);if(pkey(n)!==pkey(norm(mir(n))))return n}return norm([[0,0],[1,0],[2,0],[2,1]])}
+function bcNear(r,c){const K=pkey(c),M=pkey(norm(mir(c)));for(let t=0;t<200;t++){const d=c.slice();d.splice(rI(r,0,d.length-1),1);const [x,y]=rP(r,d),[dx,dy]=rP(r,DIR),p=[x+dx,y+dy];if(d.some(q=>q[0]===p[0]&&q[1]===p[1])||c.some(q=>q[0]===p[0]&&q[1]===p[1]))continue;d.push(p);
+  const seen=new Set([d[0].join()]),st=[d[0]];while(st.length){const [a,b]=st.pop();DIR.forEach(([u,v])=>{const k=(a+u)+','+(b+v);if(!seen.has(k)&&d.some(q=>q[0]===a+u&&q[1]===b+v)){seen.add(k);st.push([a+u,b+v])}})}
+  if(seen.size!==d.length)continue;const n=norm(d),k=pkey(n);if(k!==K&&k!==M&&pkey(norm(mir(n)))!==K)return n}return null}
+function bcMakeMR(r){const ks=[4,4,4,5,5,5,5,6,6,6,7,7,7,8,8];return ks.map((k,i)=>{const t=bcPoly(r,k),mr=rS(r,[0,1,2,3]),opts=[{c:rotK(t,rI(r,1,3)),ok:1},{c:rotK(norm(mir(t)),mr[0])},{c:rotK(norm(mir(t)),mr[1])}];
+  if(i>=8){const nb=bcNear(r,t);if(nb)opts.push({c:rotK(nb,rI(r,0,3))})}
+  if(opts.length<4)opts.push({c:rotK(norm(mir(t)),mr[2])});
+  const seen=new Set();for(let q=opts.length-1;q>=0;q--){const k2=JSON.stringify(opts[q].c);if(seen.has(k2))opts.splice(q,1);else seen.add(k2)}
+  return {t,opts:rS(r,opts),prac:i===0}})}
+const MX_RULES=[['row','const','one'],['col','const','one'],['row','const','progC'],['col','row','one'],['latin','const','one'],['const','row','progC'],['latin','row','one'],['latin','const','progR'],['latin','latin2','one'],['col','latin','progR'],['latin','latin2','progC'],['latin','latin2','latin']];
+function bcMakeMX(r){const items=[{rule:['row','const','one'],prac:1},...MX_RULES.map(rule=>({rule}))];
+  return items.map(it=>{const sh=rS(r,[0,1,2,3,4,5]).slice(0,3),co=rS(r,[...SHC.slice(0,6)]).slice(0,3),[a,b,c]=it.rule;
+    const V=(rule,vals,R,C)=>rule==='const'?vals[0]:rule==='row'?vals[R]:rule==='col'?vals[C]:rule==='latin'?vals[(R+C)%3]:vals[(R+2*C)%3];
+    const cnt=(R,C)=>c==='one'?1:c==='progC'?C+1:c==='progR'?R+1:[1,2,3][(R+C)%3];
+    const cell=(R,C)=>({k:V(a,sh,R,C),c:V(b,co,R,C),n:cnt(R,C)}),ans=cell(2,2),key=o=>o.k+'|'+o.c+'|'+o.n,opts=[{...ans,ok:1}],seen=new Set([key(ans)]);
+    const tryAdd=o=>{if(!seen.has(key(o))){seen.add(key(o));opts.push(o)}};
+    tryAdd({...ans,k:rP(r,sh.filter(x=>x!==ans.k))});tryAdd({...ans,c:rP(r,co.filter(x=>x!==ans.c))});tryAdd({...ans,n:ans.n===3?2:ans.n+1});
+    for(let g=0;g<60&&opts.length<6;g++)tryAdd({k:rP(r,sh),c:rP(r,co),n:rI(r,1,3)});
+    return {grid:[0,1,2].map(R=>[0,1,2].map(C=>cell(R,C))),opts:rS(r,opts),prac:!!it.prac}})}
+const CORSI=[[14,22],[47,10],[84,18],[28,48],[62,40],[90,58],[10,80],[44,72],[76,88]];
+function bcSeq(r,n){return rS(r,[0,1,2,3,4,5,6,7,8]).slice(0,n)}
+const SPSYM=[[0,0],[1,0],[1,180],[2,45],[3,0],[4,0],[5,0],[1,90],[1,270],[4,45]];
+function bcBegin(){const form=S.assess.length%3,r=mulberry(9001+form*7919);
+  BC={form,r,step:0,sub:'intro',i:0,mr:0,mrT:0,mx:0,mxMiss:0,wmF:0,wmB:0,sp:0,spE:0,MR:bcMakeMR(r),MX:bcMakeMX(r),age:ageM(),tm:null};show('test');bcDraw()}
+let BC=null;
+const BC_ORDER=['mr','mx','wm','sp'];
+const BC_INTRO={mr:['모양 돌려 보기','위의 조각을 <b>빙글 돌렸을 때</b> 똑같은 것을 골라요. 뒤집으면(거울) 다른 조각이에요! 한 문제에 25초.'],
+  mx:['규칙 찾기','가로줄과 세로줄의 <b>규칙</b>을 찾아 빈칸에 들어갈 그림을 골라요. 모양·색·개수를 모두 봐요. 한 문제에 45초.'],
+  wm:['순서 기억','블록이 하나씩 반짝여요. 먼저 <b>반짝인 순서대로</b> 누르고, 다음엔 <b>거꾸로</b> 눌러요.'],
+  sp:['빨리 찾기','왼쪽 그림과 <b>똑같은 그림</b>이 오른쪽에 있으면 그 그림을, 없으면 <b>없어요</b>를 눌러요. 1분 동안 최대한 많이!']};
+function bcClear(){clearInterval(BC&&BC.tm);clearTimeout(BC&&BC.to)}
+function bcTimer(sec,onEnd){bcClear();const t0=performance.now();BC.tm=setInterval(()=>{const left=sec-(performance.now()-t0)/1000,el=document.getElementById('bct');if(el)el.style.transform=`scaleX(${Math.max(0,left/sec)})`;if(left<=0){clearInterval(BC.tm);onEnd()}},100)}
+function bcNext(){bcClear();const k=BC_ORDER[BC.step];BC.step++;BC.sub='intro';BC.i=0;if(BC.step>=BC_ORDER.length)return bcFinish();bcDraw()}
+function bcDraw(){const k=BC_ORDER[BC.step];$('tprog').textContent=`${BC.step+1} / 4`;const T=$('tstc');
+  if(BC.sub==='intro'){T.innerHTML=`<div class="tin"><span class="sth">검사 ${BC.step+1}</span><h2>${BC_INTRO[k][0]}</h2><p>${BC_INTRO[k][1]}</p>${BC.step===0?'<p class="note">힌트도 기회도 없어요. 모르면 생각나는 대로 골라도 괜찮아요. 아빠·엄마는 도와주지 않고 지켜봐 주세요.</p>':''}<button class="bk dgo" id="tgo">${k==='sp'||k==='wm'?'시작!':'연습 문제부터'}</button></div>`;return}
+  if(k==='mr')return bcMR();if(k==='mx')return bcMX();if(k==='wm')return bcWM();if(k==='sp')return bcSP()}
+$('tstc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!BC)return;
+  if(b.id==='tgo'){const k=BC_ORDER[BC.step];BC.sub='run';if(k==='wm'){BC.wm={dir:'F',len:2,trial:0,ok:0,best:0}}bcDraw();return}
+  if(b.dataset.o!=null&&BC.onPick)BC.onPick(+b.dataset.o,b);
+  if(b.dataset.blk!=null&&BC.onBlk)BC.onBlk(+b.dataset.blk,b);
+  if(b.id==='tdone'){show('rep');drawRep()}});
+$('tback').addEventListener('click',()=>{if(BC&&BC.sub!=='done'&&!confirm('두뇌 체크를 그만할까요? 이번 결과는 저장되지 않아요.'))return;bcClear();BC=null;show('rep');drawRep()});
+function bcFeedback(ok,prac,then){if(prac){$('tfb').innerHTML=ok?'<b class="good">맞았어요! 이제 진짜 시작해요</b>':'<b class="bad">아쉬워요. 이번엔 연습이었어요</b>';BC.to=setTimeout(then,1300)}else{tone([600],.05,.05,.05);then()}}
+function bcMR(){const it=BC.MR[BC.i];if(!it)return bcNext();const cols=[LAYER[1],LAYER[3],LAYER[0],LAYER[2]];BC.t0=performance.now();
+  $('tstc').innerHTML=`<p class="tq">${it.prac?'연습 · ':''}${it.prac?'':BC.i+'/14 · '}위 조각을 돌리면 어느 것과 같을까요?</p><i class="ttm"><i id="bct"></i></i><div class="tmrt">${poly(it.t,LAYER[1])}</div><div class="tops4">${it.opts.map((o,j)=>`<button class="bk topt" data-o="${j}">${poly(o.c,LAYER[1])}</button>`).join('')}</div><div id="tfb" class="tfb"></div>`;
+  const done=j=>{bcClear();BC.onPick=null;const ok=j!=null&&it.opts[j].ok;if(!it.prac&&ok){BC.mr++;BC.mrT+=(performance.now()-BC.t0)/1000}bcFeedback(ok,it.prac,()=>{BC.i++;bcMR()})};
+  BC.onPick=j=>done(j);bcTimer(25,()=>done(null))}
+function mxCell(o,x,y,S){const pos=o.n===1?[[0,0]]:o.n===2?[[-.22,0],[.22,0]]:[[0,-.2],[-.22,.18],[.22,.18]],rr=o.n===1?S*.28:S*.17;return pos.map(([a,b])=>shp(o.k,o.c,x+S/2+a*S,y+S/2+b*S,rr)).join('')}
+function bcMX(){const it=BC.MX[BC.i];if(!it||BC.mxMiss>=4)return bcNext();BC.t0=performance.now();const S=70;let g='';
+  it.grid.forEach((row,R)=>row.forEach((o,C)=>{const x=C*(S+6),y=R*(S+6);g+=`<rect x="${x}" y="${y}" width="${S}" height="${S}" rx="8" fill="#fff" stroke="#1b1f2e" stroke-width="2"/>`;g+=R===2&&C===2?`<text x="${x+S/2}" y="${y+S*.68}" class="qm" style="font-size:${S*.5}px;fill:#9aa3b5">?</text>`:mxCell(o,x,y,S)}));
+  $('tstc').innerHTML=`<p class="tq">${it.prac?'연습 · ':BC.i+'/12 · '}빈칸에 들어갈 그림은?</p><i class="ttm"><i id="bct"></i></i><div class="tmxg"><svg viewBox="-4 -4 ${3*S+20} ${3*S+20}">${g}</svg></div><div class="tops6">${it.opts.map((o,j)=>`<button class="bk topt" data-o="${j}"><svg viewBox="0 0 ${S} ${S}">${mxCell(o,0,0,S)}</svg></button>`).join('')}</div><div id="tfb" class="tfb"></div>`;
+  const done=j=>{bcClear();BC.onPick=null;const ok=j!=null&&it.opts[j].ok;if(!it.prac){if(ok){BC.mx++;BC.mxMiss=0}else BC.mxMiss++}bcFeedback(ok,it.prac,()=>{BC.i++;bcMX()})};
+  BC.onPick=j=>done(j);bcTimer(45,()=>done(null))}
+function bcWM(){const w=BC.wm;if(w.len>9){return bcWMnext()}const seq=bcSeq(BC.r,w.len);w.seq=seq;w.inp=[];
+  $('tstc').innerHTML=`<p class="tq">${w.dir==='F'?'반짝인 <b>순서대로</b>':'반짝인 순서를 <b>거꾸로</b>'} 눌러요 · ${w.len}개</p><div class="tcor">${CORSI.map(([x,y],i)=>`<button class="bk tblk" data-blk="${i}" style="left:${x}%;top:${y}%" disabled></button>`).join('')}</div><div id="tfb" class="tfb"></div>`;
+  const bs=[...document.querySelectorAll('.tblk')];let k=0;
+  const flash=()=>{if(k>=seq.length){bs.forEach(b=>b.disabled=false);$('tfb').textContent='이제 눌러요!';return}const b=bs[seq[k]];b.classList.add('lit');tone([440+seq[k]*40],.05,.3,.06);BC.to=setTimeout(()=>{b.classList.remove('lit');k++;BC.to=setTimeout(flash,300)},700)};
+  BC.to=setTimeout(flash,700);
+  BC.onBlk=(i,b)=>{if(b.disabled)return;b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),200);w.inp.push(i);
+    if(w.inp.length===seq.length){bs.forEach(x=>x.disabled=true);const want=w.dir==='F'?seq:seq.slice().reverse(),ok=want.every((v,j)=>v===w.inp[j]);
+      if(ok){w.ok++;w.best=Math.max(w.best,w.len)}w.trial++;$('tfb').innerHTML=ok?'<b class="good">좋아요!</b>':'<b class="bad">다음 거 해 봐요</b>';
+      BC.to=setTimeout(()=>{if(w.trial>=2){if(!w.ok)return bcWMnext();w.len++;w.trial=0;w.ok=0}bcWM()},900)}}}
+function bcWMnext(){const w=BC.wm;if(w.dir==='F'){BC.wmF=w.best;BC.wm={dir:'B',len:2,trial:0,ok:0,best:0};$('tstc').innerHTML=`<div class="tin"><h2>이번엔 거꾸로!</h2><p>반짝인 순서를 <b>마지막부터 거꾸로</b>눌러요.</p><button class="bk dgo" id="twb">준비됐어요</button></div>`;
+  document.getElementById('twb').onclick=()=>bcWM();return}BC.wmB=w.best;bcNext()}
+function spSym(i,x,y,r){const [k,rot]=SPSYM[i];return shp(k,'#3b4256',x,y,r,rot)}
+function bcSP(){let n=0;BC.spT0=performance.now();
+  const trial=()=>{const r=BC.r,tg=rI(r,0,SPSYM.length-1),has=r()<.5,others=rS(r,[...Array(SPSYM.length).keys()].filter(v=>v!==tg)).slice(0,4);const row=has?rS(r,[tg,...others.slice(0,3)]):others;
+    $('tstc').innerHTML=`<p class="tq">똑같은 그림을 찾아요! · 맞힘 ${BC.sp}</p><i class="ttm"><i id="bct"></i></i><div class="tspr"><span class="tspt"><svg viewBox="0 0 60 60">${spSym(tg,30,30,22)}</svg></span><span class="tspar">→</span>${row.map(v=>`<button class="bk topt" data-o="${v}"><svg viewBox="0 0 60 60">${spSym(v,30,30,22)}</svg></button>`).join('')}<button class="bk topt tno" data-o="-1">없어요</button></div>`;
+    BC.onPick=v=>{const ok=has?v===tg:v===-1;if(ok)BC.sp++;else{BC.spE++;tone([220],.05,.1,.06)}trial()}};
+  trial();const left=60-(performance.now()-BC.spT0)/1000;bcTimer(60,()=>{BC.onPick=null;bcNext()})}
+function bcFinish(){bcClear();const a={d:ymd(),age:BC.age,form:BC.form,mr:BC.mr,mrT:BC.mr?+(BC.mrT/BC.mr).toFixed(1):0,mx:BC.mx,wmF:BC.wmF,wmB:BC.wmB,sp:BC.sp,spE:BC.spE};
+  if(!trial){S.assess.push(a);S.stars+=5;save();drawHud()}BC.sub='done';const sc=bcScores(a);burst();tone([523,659,784,1047],.08,.3,.2);
+  $('tstc').innerHTML=`<div class="tin"><h2>두뇌 체크 끝! 수고했어요</h2><p>${trial?'체험 모드라 결과는 저장하지 않았어요.':'별 +5를 받았어요.'}</p>${BC_SUB.map(k=>`<div class="rdom"><span class="rdn" style="color:${BC_META[k].col}">${BC_META[k].name}</span><i class="rbar"><i style="width:${sc[k]}%;background:${BC_META[k].col}"></i></i><b>${sc[k]}점</b><span class="rsub">${BC_META[k].raw(a)}</span></div>`).join('')}<button class="bk dgo" id="tdone">성장 리포트 보기</button></div>`}
+
 load();if(!S.plays.water&&(S.sk.water||1)<=1&&S.sk.hanoi>1){S.sk.water=Math.floor(S.sk.hanoi);save()}drawHome();
-if(/selftest/.test(location.search)){window.__q=()=>Q;window.__t={fold,NETS,vOK,NORM,tgAtoms,tgShape,TG_SQUARE,skSolve,GX,sdLogic,GMAX,stage};window.__play=(g,st)=>{G=g;S.sk[g]=st;Dly=false;show('game');newQ();return Q};window.__S=()=>S}
+if(/selftest/.test(location.search)){window.__q=()=>Q;window.__t={fold,NETS,vOK,NORM,tgAtoms,tgShape,TG_SQUARE,skSolve,GX,sdLogic,GMAX,stage};window.__play=(g,st)=>{G=g;S.sk[g]=st;Dly=false;show('game');newQ();return Q};window.__S=()=>S;window.__bc=()=>BC;window.__bcx={pkey:c=>pkey(c),norm:c=>norm(c)}}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
