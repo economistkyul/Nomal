@@ -216,7 +216,7 @@ details.fold summary{cursor:pointer;font-weight:700;padding:4px 0}
 
 <div class="app">
   <header class="band">
-    <div class="brand"><h1>세계 선거 지도</h1><span class="asof">자료 수집 2026.12.12 · 상태와 D-day는 열어 본 날짜 기준으로 계산됩니다</span></div>
+    <div class="brand"><h1>세계 선거 지도</h1><span class="asof">자료 수집 2026.12.13 · 상태와 D-day는 열어 본 날짜 기준으로 계산됩니다</span></div>
     <div class="tickrow"><span class="onair">속보</span><div class="tickwrap"><div class="tick" id="tick"></div></div></div>
   </header>
 
@@ -361,7 +361,7 @@ const E=[
  facts:[["예정일","2027.02.11 (11.14 연기 발표, Al Jazeera)"],["이전 예정일","2026.12.22 (연기)"],["유형","대통령과 의회 (일반 선거)"]],src:["idea","ssd1"]},
 
 {id:"fji",c:"피지",iso:"FJI",reg:"oceania",type:"총선",title:"피지 총선",date:"2026-12-31",approx:true,ll:[-17.7,178.1],
- sum:"2026년 말에서 2027년 사이로 예상되며 날짜가 정해지지 않았습니다.",facts:[["일정","미확정"]],src:["idea"]},
+ sum:"라부카 총리가 12월 24일 의회를 해산한다고 확정했습니다(PINA 12.10, 피지 선 인용). 총선 날짜는 아직 정해지지 않았고 12월 24일~2027년 2월 첫째 주 사이로 예상됩니다. 국민투표와 같은 날 치르는 방안도 준비 중입니다.",facts:[["의회 해산","2026.12.24 확정 (라부카 총리 발언)"],["총선 날짜","미확정 · 12.24~2027.02 첫째 주 예상"],["국민투표","2026년 국민투표법에 따라 총선과 같은 날 실시 가능, 투표용지 색 구분"],["선거 영장","당초 12.9 예정이었으나 해산 시점에 연동 (PINA)"],["정부 지위","라부카 총리는 '임시 정부'가 아니라고 밝힘"]],src:["idea","fjpina"]},
 
 {id:"zaf",c:"남아프리카공화국",iso:"ZAF",reg:"africa",type:"지방선거",title:"남아공 지방선거",date:"2026-11-04",end:"2026-11-08",ll:[-29,24],
  sum:"11월 4일에 치러졌고 11월 8일 선관위가 자유롭고 공정했다고 선언했습니다. ANC가 전국 득표 약 32.5%로 1위였지만 역대 최저이고, 어느 대도시에서도 단독 과반을 얻지 못했습니다.",
@@ -560,6 +560,7 @@ const S={
   gmb2:["AllAfrica 여론조사","https://allafrica.com/stories/202508220712.html"],
   gmb3:["Trust Radio","https://trustradio.com.ng/en/gambia-sets-december-2026-presidential-election-date"],
   idea:["IDEA 선거 추적","https://www.idea.int/democracytracker/elections-list"],
+  fjpina:["PINA: 피지 총리 12.24 의회 해산 확정","https://pina.com.fj/2026/12/10/fiji-pm-confirms-24-december-dissolution-of-parliament/"],
   hti:["ASCOA 중남미 선거 안내","https://www.as-coa.org/content/guide-2026-latin-american-elections"],
   zafs:["SAnews: 선관위, 지방선거 자유롭고 공정했다고 선언 (11.8)","https://www.sanews.gov.za/index.php/south-africa/iec-declares-lge-2026-free-and-fair"],
   zafa:["Africanews: ANC 1위지만 역대 최저, 최종 결과 (11.8)","https://www.africanews.com/amp/2026/11/08/anc-leads-south-africas-local-polls-but-records-all-time-election-low-final-results/"],
@@ -670,6 +671,7 @@ const NEWS={
  zaf:[["zafs","SAnews: 선관위, 투표율 52%·ANC 3,246석 (11.8)"],["zafa","Africanews: ANC 약 32.5%, 역대 최저 (11.8)"],["zafg","남아공 정부: 선거일 11월 4일 관보 공고 (8.7)"]],
  gmb:[["gmbajc","AJC: 바로 39%·다르보 34%, 투표율 약 69% (12.7)"],["gmbdn","Daily News Egypt/APA: 바로 39.3% 당선, 다르보 승복 (12.6)"],["gmbapa","APA: 바로 당선 선언 (12.6)"],["gmbaj","알자지라: 투표 시작, 결과는 12.6 밤 예상 (12.5)"],["gmbxh","신화통신: 유권자 1,146,474명·투표소 1,773곳, 선거구별 개표 (12.4)"],["gmbap","AP: 구슬 투표, 바로 포함 후보 7명, 결과는 다음 날쯤 (12.2)"],["gmbk","Kuwait Times: 바로 3선 도전, 소폭 우세·물가와 정전이 쟁점 (12.1)"],["gmbrt","Rio Times: 바로 '의심 없다', CepRass 조사·폴리마켓 82% (11.28 갱신)"],["gmb4","TimesLIVE/로이터: 바로 3선 출마 승인, 후보 9명 (11.16)"]],
  us:[["usmn","AP/CP24: 미네소타 1 재검표 끝, 민주 존슨 승리·민주 260석 (12.4)"],["usrc","Roll Call: 하원 미확정 3곳, 미네소타 1 재검표 (12.3)"],["uspw","Political Wire: 루이지애나 결선 12.12 (12.4)"],["scr","Scripps News: 민주당 하원 258석 이상, 미확정 4석 (11.22)"],["ymid","Yahoo: 중간선거 최종 집계, 하원 민주 257석·미결정 7곳 (11.18)"],["akbg","Alaska's News Source: 베기치, 선호순위 집계 끝에 재선 (11.18)"],["fvak","FairVote: 알래스카 하원 베기치 51.4 대 48.6 예비 집계 (11.18)"],["aknews","Alaska's News Source: AP, 펠톨라 승리 선언 (11.17)"],["wral","WRAL/AP: AP가 알래스카 상원을 펠톨라로 선언한 이유 (11.18)"],["dmdk2","Democracy Docket: 펠톨라 1.1만 표 우세, 11.18 선호순위 집계 예정 (11.17)"],["jind","Juneau Independent: 펠톨라 설리번에 10,412표 앞서, 개표 96% (11.13)"],["apub","Alaska Public Media: 격차 3,975표, 11.18 마감 (11.11)"],["fxak","Fox News: 펠톨라 알래스카 상원 격차 2,517표 (11.10)"],["dmdk","Democracy Docket: 콜롬 승리, 하이드스미스 패배 인정 (11.11)"],["wlbt","WLBT: 하이드스미스 '결정을 존중한다' (11.12)"],["t270","270toWin: 미결정 경합 정리, 상원 다수 확정 (11.10)"],["msfp","Mississippi Free Press: 상원 개표 실시간 중계 (11.11)"],["wlrn","WLRN: 오하이오 브라운 승리 (11.3)"],["yhm","Yahoo: AP 집계 의석 현황, 미시시피·알래스카 미결정 (11.7)"],["cnn","CNN: 실시간 중계, 의회 승패 속보"],["cbs","CBS: 하원 개표 결과와 출구조사"],["cnbc","CNBC: 실시간 중계, 트럼프 결과 수용 발언"],["nbc","NBC: 개표 현황과 상원 탈환 보도"],["msnow","MS NOW: 민주당이 양원을 가져가는 흐름 분석"],["fnn","Federal News Network: 상원 예측시장 현황 (10.20)"],["nwk1","Newsweek: 예측시장 속 민주당 기대치 (3월)"],["nwk2","Newsweek: 민주당 양원 승리와 알래스카 상원 접전 (11.4)"],["akp","Alaska Public Media: 알래스카 개표 현황 (11.4)"],["rsn","Reason: 펠톨라 근소 우세, 개표 약 3/4 (11.6)"],["defi","DeFi Rate: 예측시장 확률 모음"],["pollcheck","PollCheck: 일반 투표와 지지율 평균"],["poliwave","Poliwave: 모델 예측"]],
+ fji:[["fjpina","PINA: 라부카, 12.24 의회 해산 확정·총선은 2월 초까지 (12.10)"]],
  nz:[["nzop","ODT: 국민당·Opportunity 이번 주 여러 차례 회동, 공통분모 찾는 중 (12.10)"],["nzrc","1News: 와이라라파 재검표, 맥애널티 71표 차 수성 (12.5)"],["nzrs","Reuters/The Star: 노동당, 재검표 두 곳 모두 승리 (12.6)"],["nz1wk","1News/RNZ: 연정 협상 첫 주, 재검표 2곳으로 영장 반환 지연 (12.4)"],["nzabc","ABC/로이터: 공식 결과, 중도우파 65석·좌파 58석·Opportunity 7석 (11.27)"],["nzap","AP: 최종 개표, 중도 신당이 결정권 (11.27)"],["n1x","1News: 룩슨, 특별투표 약 40만 표 대기·정식 연정 협상은 확정 뒤 (11.16)"],["n1w","1News: Opportunity, 룩슨·힙킨스와 회동 (11.10)"],["n1e","1News: 초접전 선거구 5곳 (11.8)"],["opb","OPB: 승자 불분명, 특별투표 3주 (11.8)"],["nzel","선거관리위원회: 잠정 결과 (11.7)"],["nwk2","Newsweek: 중도우파 67석, 초접전"],["pred","PredScope: 폴리마켓 총리 시장 현황"],["n1v","1News: 마지막 여론조사, 접전 (11.3)"],["nzp","Wikipedia: 여론조사 모음"],["odt","ODT: RNZ 조사에서 NZ First 3위"],["spin","The Spinoff: 룩슨과 힙킨스 접전 분석 (3월)"],["itst","interest.co.nz: 총선 일정 발표"],["nzw","Wikipedia: 선거 개요"]],
  vic:[["vicg","The Nightly: 녹색당, 사상 첫 제1야당 주장 (12.2)"],["vicsw","The Nightly: 윌슨 주총리 취임, 내각은 2명만 먼저 임명 (11.30)"],["vicabc","ABC: 연합 압승·노동당 참패 속보 (11.28~29)"],["kal","Kalshi: 승자 예측시장"],["vicn","The Nightly: 야당 대표 윌슨 우세 보도"],["vicp","빅토리아 의회: 선거 일정"],["vicw","Wikipedia: 선거 개요"]],
  cpv:[["cpvx","Xinhua: 네베스 63.8% 승리 선언, 개표 약 97% (11.16)"],["cpvn","Rio Times: 네베스 재선, 호자 31.6%·패배 인정 (11.16)"],["cpvr","TSF: 네베스 63.7%, 호자 31.6% (개표 93%, 11.15)"],["cpvt","RTP: 네베스 개표 선두 (11.15)"],["cpvm","Rio Times: 폴리마켓 네베스 약 95%, 후보 6명 (11.9 기준)"],["cpvf","Forbes Africa Lusófona: 헌법재판소가 5명 후보 승인"],["afn","Africanews: 선거운동 시작, 후보 6명 (11.1)"],["cpvo","Rio Times: 예측시장 86%"],["cpvp","Rio Times: 선거 준비 현황"],["cpvw","Wikipedia: 선거 개요"]],
@@ -704,6 +706,7 @@ const STEPS={
   esp:[["조기선거 발표","2026-10-05"],["선거운동","2026-11-13"],["투표일","2026-11-29"],["새 의회 구성","2026-12-23"],["페이호 취임 희망(상원의장 발언)","2027-01-15"]],
   bra:[["1차 투표","2026-10-04"],["결선","2026-10-25"],["취임","2027-01-05"]],
   hti:[["기존 1차(7.28 발표, 폐기)","2026-12-13"],["새 1차 투표(10.28 공표)","2027-07-18"],["새 결선·지방선거","2027-10-04"]],
+  fji:[["의회 해산(예정)","2026-12-24"]],
   nga:[["대선·국회","2027-01-16"],["주지사·주의회","2027-02-06"]]
 };
 function headline(e){
