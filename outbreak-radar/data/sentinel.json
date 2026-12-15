@@ -75,8 +75,8 @@
    "metric": "의사환자 분율",
    "unit": "명/외래 1,000명",
    "threshold": 12.9,
-   "source": "질병청 감염병 표본감시 주간소식지",
-   "sourceUrl": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsSn=1010&q_bbsDocNo=20261210162425037&q_clsfNo=2",
+   "source": "질병청 인플루엔자 보도자료",
+   "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/42/313801/artclView.do",
    "points": [
     [
      "2026-32",
@@ -157,7 +157,7 @@
    "unit": "명/외래 1,000명",
    "threshold": 12.9,
    "source": "질병청 인플루엔자 보도자료",
-   "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/41/313801/artclView.do",
+   "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/42/313801/artclView.do",
    "points": [
     [
      "2026-35",
@@ -192,7 +192,7 @@
    "unit": "명/외래 1,000명",
    "threshold": 12.9,
    "source": "질병청 인플루엔자 보도자료",
-   "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/41/313801/artclView.do",
+   "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/42/313801/artclView.do",
    "points": [
     [
      "2026-35",
@@ -239,7 +239,7 @@
    "unit": "명/외래 1,000명",
    "threshold": 12.9,
    "source": "질병청 인플루엔자 보도자료",
-   "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/41/313801/artclView.do",
+   "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/42/313801/artclView.do",
    "points": [
     [
      "2026-35",
@@ -280,7 +280,7 @@
    "unit": "명/외래 1,000명",
    "threshold": 12.9,
    "source": "질병청 인플루엔자 보도자료",
-   "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/41/313801/artclView.do",
+   "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/42/313801/artclView.do",
    "points": [
     [
      "2026-35",
@@ -315,7 +315,7 @@
    "unit": "명/외래 1,000명",
    "threshold": 12.9,
    "source": "질병청 인플루엔자 보도자료",
-   "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/41/313801/artclView.do",
+   "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/42/313801/artclView.do",
    "points": [
     [
      "2026-35",
@@ -350,7 +350,7 @@
    "unit": "명/외래 1,000명",
    "threshold": 12.9,
    "source": "질병청 인플루엔자 보도자료",
-   "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/41/313801/artclView.do",
+   "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/42/313801/artclView.do",
    "points": [
     [
      "2026-35",
@@ -385,7 +385,7 @@
    "unit": "명/외래 1,000명",
    "threshold": 12.9,
    "source": "질병청 인플루엔자 보도자료",
-   "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/41/313801/artclView.do",
+   "sourceUrl": "https://www.kdca.go.kr/bbs/kdca/42/313801/artclView.do",
    "points": [
     [
      "2026-35",
@@ -1798,7 +1798,7 @@
    "20261203163904112",
    "20261210162425037"
   ],
-  "lastRun": "2026-12-11 11:41",
+  "lastRun": "2026-12-15 13:15",
   "sources": [
    {
     "id": "bulletin",
@@ -1809,16 +1809,16 @@
    {
     "id": "press",
     "name": "질병청 독감 보도자료",
-    "status": "error",
-    "detail": "",
-    "week": null
+    "status": "ok",
+    "detail": "연령별 독감 49주 반영(+0값)",
+    "week": "2026-49"
    },
    {
     "id": "regional",
     "name": "시도별 영유아 독감",
-    "status": "ok",
-    "detail": "16개 시도 반영",
-    "week": "2026-49"
+    "status": "error",
+    "detail": "0개 시도 반영 · 없음: 서울, 부산, 대구, 인천, 울산, 대전, 세종, 경기, 강원, 충북, 충남, 전북, 전남광주, 경북, 경남, 제주",
+    "week": null
    }
   ]
  }
