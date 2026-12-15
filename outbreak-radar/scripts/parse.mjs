@@ -121,17 +121,27 @@ export function parseWeeklyBulletin(text) {
 export function parseFluPress(text, year) {
   const t = text.replace(/\s+/g, ' ');
   const P = {};
+  let W = null, Y = year || new Date().getFullYear();
   const tr = t.match(/최근\s*4주\s*ILI\s*분율\)?\s*((?:\d{1,2}주\s*[\d.]+명[^\d]{0,12})+)/);
-  if (!tr) return { points: P };
-  const pairs = [...tr[1].matchAll(/(\d{1,2})주\s*([\d.]+)명/g)].map(x => [+x[1], +x[2]]);
-  const W = Math.max(...pairs.map(p => p[0]));
-  const Y = year || new Date().getFullYear();
+  if (tr) {
+    const pairs = [...tr[1].matchAll(/(\d{1,2})주\s*([\d.]+)명/g)].map(x => [+x[1], +x[2]]);
+    W = Math.max(...pairs.map(p => p[0]));
+    P['flu-ili-all'] = pairs.map(([w, v]) => [`${w > W ? Y - 1 : Y}-${w}`, v]);
+  } else {
+    // 2026년 11월 중순부터의 문장: "’26년 49주(11.29.~12.5.) 인플루엔자 의사환자 분율은 외래환자 1,000명당 54.1명"
+    const s = t.match(/[’'‘]?(\d{2})년\s*(\d{1,2})주\s*\([^)]*\)\s*인플루엔자\s*의사환자\s*분율은\s*외래환자\s*1,000명당\s*([\d.]+)명/);
+    if (!s) return { points: P };
+    Y = 2000 + +s[1]; W = +s[2];
+    P['flu-ili-all'] = [[`${Y}-${W}`, +s[3]]];
+  }
   const k = w => `${w > W ? Y - 1 : Y}-${w}`;
-  P['flu-ili-all'] = pairs.map(([w, v]) => [k(w), v]);
-  const AGE = { '0세': 'flu-ili-0', '1-6세': 'flu-ili-1-6', '7-12세': 'flu-ili-7-12', '13-18세': 'flu-ili-13-18', '19-49세': 'flu-ili-19-49', '50-64세': 'flu-ili-50-64', '65세이상': 'flu-ili-65', '65세 이상': 'flu-ili-65' };
-  const ages = t.match(/\*\s*((?:(?:0세|1-6세|7-12세|13-18세|19-49세|50-64세|65세\s?이상)\s*\(\s*[\d.]+명\)\s*>?\s*){5,})/);
-  if (ages) for (const x of ages[1].matchAll(/(0세|1-6세|7-12세|13-18세|19-49세|50-64세|65세\s?이상)\s*\(\s*([\d.]+)명\)/g)) {
-    const id = AGE[x[1]] || AGE[x[1].replace(/\s/, '')];
+  const AGE = { '0세': 'flu-ili-0', '1-6세': 'flu-ili-1-6', '7-12세': 'flu-ili-7-12', '13-18세': 'flu-ili-13-18', '19-49세': 'flu-ili-19-49', '50-64세': 'flu-ili-50-64', '65세이상': 'flu-ili-65' };
+  // 괄호 안에 "’25년 정점 19.8명" 같은 덧말이 붙어도 읽는다
+  const AG = '0세|1-6세|7-12세|13-18세|19-49세|50-64세|65세\\s?이상';
+  const one = `(${AG})\\s*\\(\\s*([\\d.]+)명[^)]{0,40}\\)`;
+  const list = t.match(new RegExp(`\\*\\s*((?:(?:${AG})\\s*\\(\\s*[\\d.]+명[^)]{0,40}\\)\\s*>?\\s*){5,})`));
+  if (list) for (const x of list[1].matchAll(new RegExp(one, 'g'))) {
+    const id = AGE[x[1].replace(/\s/g, '')];
     if (id) P[id] = [[k(W), +x[2]]];
   }
   return { week: `${Y}-${W}`, points: P };

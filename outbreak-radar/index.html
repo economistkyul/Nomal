@@ -229,7 +229,8 @@ html,body{margin:0}
       if(!s){var t=el('div','rd-tile none');t.appendChild(el('span','n',n));t.appendChild(el('span','v','자료 없음'));box.appendChild(t);return}
       var r=s.res,b=el('button','rd-tile st-'+r.stage+(S.region===n?' sel':''));b.type='button';b.id='tile-'+n;
       b.setAttribute('aria-label',n+' '+fmt(r.last)+' '+D.STAGES[r.stage].label+' 전주 대비 '+sg(r.wow));
-      b.appendChild(el('span','n',n));b.appendChild(el('span','v',fmt(r.last)));
+      var lk=s.points[s.points.length-1][0],old=lk!==S.data.latestWeek;
+      b.appendChild(el('span','n',n));b.appendChild(el('span','v',fmt(r.last)+(old?' ('+(+lk.split('-')[1])+'주)':'')));
       var d=el('span','d');d.appendChild(el('i',null,ICON[r.stage]+' '));d.appendChild(document.createTextNode(sg(r.wow)));b.appendChild(d);
       b.onclick=function(){S.region=S.region===n?null:n;map();if(S.region)$('detail-region').scrollIntoView({behavior:'smooth',block:'nearest'})};
       box.appendChild(b);

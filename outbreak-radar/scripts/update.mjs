@@ -174,20 +174,30 @@ async function regional(data, status) {
   const national = new Map((data.series.find(s => s.id === 'flu-ili-1-6')?.points || []).map(p => [p[0], p[1]]));
   const Y = kstNow().getUTCFullYear();
   let changed = 0, ok = [], miss = [], week = null;
+  const got = [];
   for (const [name, slug] of Object.entries(REGION_PAGES)) {
     try {
       const r = parseRegionalFlu(htmlToText(await get(`https://www.yugacrew.com/${slug}/infection-watch/influenza`, 1)), Y);
       if (!r || r.national || r.region !== name) { miss.push(name); continue; }
-      // 전국 1–6세 값을 시도 값처럼 보여 주는 경우 거르기
-      const same = r.points.filter(([k, v]) => national.get(k) === v).length;
-      if (same >= 2) { miss.push(name); continue; }
-      changed += upsert(data, 'flu-0-6-' + name, r.points, {
-        disease: 'flu', age: 'infant', ageLabel: '0–6세', region: name, metric: '의사환자 분율', unit: '명/외래 1,000명',
-        source: '질병청 시·도별 표본감시(육아크루 주간 정리 경유)', sourceUrl: `https://www.yugacrew.com/${slug}/infection-watch/influenza`,
-      });
-      ok.push(name); if (!week || idx(r.week) > idx(week)) week = r.week;
+      got.push({ name, slug, r });
     } catch { miss.push(name); }
     await new Promise(res => setTimeout(res, 800));
+  }
+  // 전국 값을 시도 값처럼 보여 주는 경우 거르기
+  // 1) 그 주 전국 1–6세 값(보도자료)과 같으면 제외
+  // 2) 여러 시도가 같은 주에 똑같은 값을 보이면(전국 대체값) 그 주는 모두 제외
+  const byWeek = new Map();
+  for (const { r } of got) { const v = r.points[0][1]; const m = byWeek.get(r.week) || new Map(); m.set(v, (m.get(v) || 0) + 1); byWeek.set(r.week, m); }
+  for (const { name, slug, r } of got) {
+    const [k0, v0] = r.points[0];
+    const dup = (byWeek.get(r.week)?.get(v0) || 0) >= 4;
+    if (national.get(k0) === v0 || dup) { miss.push(name); continue; }
+    const pts = r.points.filter(([k, v]) => national.get(k) !== v);
+    changed += upsert(data, 'flu-0-6-' + name, pts, {
+      disease: 'flu', age: 'infant', ageLabel: '0–6세', region: name, metric: '의사환자 분율', unit: '명/외래 1,000명',
+      source: '질병청 시·도별 표본감시(육아크루 주간 정리 경유)', sourceUrl: `https://www.yugacrew.com/${slug}/infection-watch/influenza`,
+    });
+    ok.push(name); if (!week || idx(r.week) > idx(week)) week = r.week;
   }
   status.status = ok.length ? 'ok' : 'error'; status.week = week;
   status.detail = `${ok.length}개 시도 반영` + (miss.length ? ` · 없음: ${miss.join(', ')}` : '');
