@@ -127,6 +127,16 @@ svg .lbl{fill:var(--fg);font-weight:700}
 .cm{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--fg)}
 .cv{font-weight:800;font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:560px){.cbars{grid-template-columns:96px 1fr 60px}.ck b{font-size:36px}}
+.ck.p{border-left-color:var(--a)}
+.sleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:6px 0 10px}
+.sleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.sleg i.dl{width:0;height:14px;border-left:2px dashed var(--fg);border-radius:0}
+.sbars{display:grid;grid-template-columns:96px 1fr 72px;gap:4px 10px;align-items:center;font-size:14px}
+.sbars .ct{display:flex;overflow:visible}
+.sg{height:100%}
+.sg:first-child{border-radius:6px 0 0 6px}
+.sd{font-size:12px;color:var(--muted);margin-bottom:10px}
+.sum{font-size:15px;font-weight:600;margin:12px 0 4px}
 </style>
 </head>
 <body>
@@ -184,21 +194,25 @@ svg .lbl{fill:var(--fg);font-weight:700}
 
 <main class="wrap">
 <div class="sec">
-<h2>2020년 이후 누적으로 보면: 물가와 가계 소득</h2>
-<p class="sub">해마다의 물가 상승률이 쌓인 결과와 같은 기간 가계 소득의 누적 변화</p>
+<h2>코로나 이전부터 누적으로 보면: 물가와 가계 소득</h2>
+<p class="sub">해마다의 물가 상승률이 쌓인 결과와, 같은 기간 가계 소득 증가를 소득원별로 나눈 모습</p>
 <!--AUTO:cum-->
 <div class="cumk">
-<div class="ck x"><span>소비자물가 누적</span><b>+19.9%</b><em>6년간</em></div>
-<div class="ck"><span>가구 평균 소득 누적 (명목)</span><b>+25.2%</b><em>물가 감안 +4.4%</em></div>
-<div class="ck"><span>하위 20% 소득 누적 (명목)</span><b>+35.8%</b><em>물가 감안 +13.3%</em></div>
+<div class="ck x"><span>소비자물가 누적</span><b>+20.7%</b><em>7년간</em></div>
+<div class="ck"><span>하위 20% 근로·사업·재산소득</span><b>+12.1%</b><em>물가 감안 −7.2%</em></div>
+<div class="ck p"><span>하위 20% 전체 소득 (공적이전 포함)</span><b>+36.9%</b><em>물가 감안 +13.4%</em></div>
 </div>
-<div class="cbars">
-<span class="cl">소비자물가</span><div class="ct"><div class="cf" style="width:44.1%;background:var(--fg)" title="소비자물가 +19.9%"></div><div class="cm" style="left:44.1%"></div></div><span class="cv">+19.9%</span>
-<span class="cl">가구 평균 소득</span><div class="ct"><div class="cf" style="width:56.0%;background:var(--b)" title="가구 평균 소득 +25.2%"></div><div class="cm" style="left:44.1%"></div></div><span class="cv">+25.2%</span>
-<span class="cl">하위 20% 소득</span><div class="ct"><div class="cf" style="width:79.6%;background:var(--b)" title="하위 20% 소득 +35.8%"></div><div class="cm" style="left:44.1%"></div></div><span class="cv">+35.8%</span>
-<span class="cl">상위 20% 소득</span><div class="ct"><div class="cf" style="width:52.6%;background:var(--b)" title="상위 20% 소득 +23.7%"></div><div class="cm" style="left:44.1%"></div></div><span class="cv">+23.7%</span>
+<div class="sleg"><span><i style="background:var(--b)"></i>근로·사업·재산소득</span><span><i style="background:var(--a)"></i>공적이전소득</span><span><i style="background:var(--prev)"></i>사적이전·비경상소득</span><span><i class="dl"></i>물가 누적 +20.7%</span></div>
+<div class="sbars">
+<span class="cl">하위 20%</span><div class="ct"><div class="sg" style="width:9.7%;background:var(--b)" title="근로·사업·재산 +4.4%p"></div><div class="sg" style="width:64.0%;background:var(--a)" title="공적이전 +28.8%p"></div><div class="sg" style="width:8.3%;background:var(--prev)" title="사적이전·비경상 +3.7%p"></div><div class="cm" style="left:46.1%"></div></div><span class="cv">+36.9%</span>
+<span></span><span class="sd">근로·사업·재산 +4.4%p · 공적이전 +28.8%p · 기타 +3.7%p</span><span></span>
+<span class="cl">가구 평균</span><div class="ct"><div class="sg" style="width:43.3%;background:var(--b)" title="근로·사업·재산 +19.5%p"></div><div class="sg" style="width:13.8%;background:var(--a)" title="공적이전 +6.2%p"></div><div class="sg" style="width:3.7%;background:var(--prev)" title="사적이전·비경상 +1.7%p"></div><div class="cm" style="left:46.1%"></div></div><span class="cv">+27.4%</span>
+<span></span><span class="sd">근로·사업·재산 +19.5%p · 공적이전 +6.2%p · 기타 +1.7%p</span><span></span>
+<span class="cl">상위 20%</span><div class="ct"><div class="sg" style="width:48.9%;background:var(--b)" title="근로·사업·재산 +22.0%p"></div><div class="sg" style="width:6.0%;background:var(--a)" title="공적이전 +2.7%p"></div><div class="sg" style="width:6.9%;background:var(--prev)" title="사적이전·비경상 +3.1%p"></div><div class="cm" style="left:46.1%"></div></div><span class="cv">+27.8%</span>
+<span></span><span class="sd">근로·사업·재산 +22.0%p · 공적이전 +2.7%p · 기타 +3.1%p</span><span></span>
 </div>
-<p class="note">2020년 3분기 → 2026년 3분기, 같은 분기끼리 비교. 세로 점선은 같은 기간 물가 누적 상승률(+19.9%)의 위치. 물가 감안 = (1+소득 증가율) ÷ (1+물가 상승률) − 1</p>
+<p class="sum">2019년 3분기 이후 하위 20% 가구의 근로·사업·재산소득은 +12.1%로 같은 기간 물가 누적 상승률(+20.7%)보다 낮았고, 전체 소득 증가분 중 78%는 공적이전소득 증가분입니다.</p>
+<p class="note">2019년 3분기 → 2026년 3분기, 같은 분기끼리 비교. 기준을 2019년으로 둔 것은 2020년에 긴급재난지원금 등 일시 지원이 있었기 때문. 막대 길이는 전체 소득 증가율이고, 색은 소득원별 기여분(증가액 ÷ 기준 시점 전체 소득). 공적이전소득에는 공적연금·기초연금·각종 수당이 포함되며, 분위는 시점마다 새로 나눈 가구 집단. 물가 감안 = (1+소득 증가율) ÷ (1+물가 상승률) − 1</p>
 <!--/AUTO:cum-->
 <div class="src">자료: 한국은행 ECOS 「소비자물가지수」(901Y009, 분기 평균으로 계산), 국가데이터처 KOSIS 「가계동향조사: 소득5분위별 가구당 가계수지(전국, 1인 이상)」. 매주 자동 갱신</div>
 </div>

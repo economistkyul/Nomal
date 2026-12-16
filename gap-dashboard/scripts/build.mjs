@@ -157,41 +157,62 @@ ${lineChart({ series: [{ data: y, color: 'var(--b)', label: '물가', tip: (v) =
     }
   }
 
-  // 누적 물가와 가계 소득: 2020년 같은 분기 → 최신 분기
+  // 누적 물가와 가계 소득: 2019년 같은 분기(재난지원금 이전) → 최신 분기, 소득원별 기여도
   if (E.cpi && H && H.length) {
     const ts = [...new Set(H.map((r) => r.t))].sort();
     const t1 = ts.at(-1);
     const q = Number(t1.slice(4));
-    const t0 = `2020${String(q).padStart(2, '0')}`;
+    const BASE_Y = 2019;
+    const t0 = `${BASE_Y}${String(q).padStart(2, '0')}`;
     const qAvg = (y, qq) => {
       const ms = [1, 2, 3].map((k) => `${y}${String((qq - 1) * 3 + k).padStart(2, '0')}`);
-      const vs = ms.map((m) => E.cpi.data.find((d) => d.t === m)?.v).filter((v) => v != null);
-      return vs.length === 3 ? vs.reduce((a, b2) => a + b2, 0) / 3 : null;
+      const vs = ms.map((m) => E.cpi.data.find((d2) => d2.t === m)?.v).filter((v) => v != null);
+      return vs.length === 3 ? vs.reduce((x, y2) => x + y2, 0) / 3 : null;
     };
-    const p0 = qAvg(2020, q), p1 = qAvg(Number(t1.slice(0, 4)), q);
+    const p0 = qAvg(BASE_Y, q), p1 = qAvg(Number(t1.slice(0, 4)), q);
     const get = (c1, c2, t) => H.find((r) => r.c1 === c1 && r.c2 === c2 && r.t === t)?.v;
-    const inc = (c1) => { const a = get(c1, '소득', t0), b2 = get(c1, '소득', t1); return a && b2 ? (b2 / a - 1) * 100 : null; };
-    if (p0 && p1 && inc('전체평균') != null) {
+    const decomp = (c1) => {
+      const g = (k, t) => get(c1, k, t);
+      const need = ['소득', '근로소득', '사업소득', '재산소득', '공적이전소득'];
+      if (need.some((k) => g(k, t0) == null || g(k, t1) == null)) return null;
+      const T0 = g('소득', t0), T1 = g('소득', t1);
+      const mk = (t) => g('근로소득', t) + g('사업소득', t) + g('재산소득', t);
+      const M0 = mk(t0), M1 = mk(t1);
+      const pub = g('공적이전소득', t1) - g('공적이전소득', t0);
+      const mkt = M1 - M0;
+      const oth = (T1 - T0) - mkt - pub;
+      return {
+        total: (T1 / T0 - 1) * 100, market: (M1 / M0 - 1) * 100,
+        cMkt: (mkt / T0) * 100, cPub: (pub / T0) * 100, cOth: (oth / T0) * 100,
+        pubShare: T1 > T0 ? (pub / (T1 - T0)) * 100 : null,
+      };
+    };
+    const groups = [['하위 20%', '1분위'], ['가구 평균', '전체평균'], ['상위 20%', '5분위']]
+      .map(([n, c]) => [n, decomp(c)]).filter((x) => x[1]);
+    if (p0 && p1 && groups.length) {
       const P = (p1 / p0 - 1) * 100;
-      const rows = [
-        ['소비자물가', P, 'var(--fg)', '물가'],
-        ['가구 평균 소득', inc('전체평균'), 'var(--b)', '명목'],
-        ['하위 20% 소득', inc('1분위'), 'var(--b)', '명목'],
-        ['상위 20% 소득', inc('5분위'), 'var(--b)', '명목'],
-      ].filter((x) => x[1] != null);
-      const M = Math.ceil(Math.max(...rows.map((x) => x[1])) / 5) * 5 + 5;
       const real = (v) => ((1 + v / 100) / (1 + P / 100) - 1) * 100;
-      const yrs = Number(t1.slice(0, 4)) - 2020;
+      const yrs = Number(t1.slice(0, 4)) - BASE_Y;
       const qn = (t) => `${t.slice(0, 4)}년 ${Number(t.slice(4))}분기`;
-      blocks['cum'] = `<div class="cumk">
+      const low = groups.find((x) => x[0] === '하위 20%')?.[1];
+      const M = Math.ceil(Math.max(P, ...groups.flatMap(([, g]) => [g.total, g.market])) / 10) * 10 + 5;
+      const pct = (v) => `${Math.max(0, (v / M) * 100).toFixed(1)}%`;
+      const seg = (v, c, t) => (v > 0 ? `<div class="sg" style="width:${pct(v)};background:${c}" title="${t} ${sgn(v)}%p"></div>` : '');
+      const cards = low ? `<div class="cumk">
 <div class="ck x"><span>소비자물가 누적</span><b>${sgn(P)}%</b><em>${yrs}년간</em></div>
-<div class="ck"><span>가구 평균 소득 누적 (명목)</span><b>${sgn(inc('전체평균'))}%</b><em>물가 감안 ${sgn(real(inc('전체평균')))}%</em></div>
-${inc('1분위') != null ? `<div class="ck"><span>하위 20% 소득 누적 (명목)</span><b>${sgn(inc('1분위'))}%</b><em>물가 감안 ${sgn(real(inc('1분위')))}%</em></div>` : ''}
-</div>
-<div class="cbars">
-${rows.map(([n, v, c, k]) => `<span class="cl">${n}</span><div class="ct"><div class="cf" style="width:${Math.max(1, (v / M) * 100).toFixed(1)}%;background:${c}" title="${n} ${sgn(v)}%"></div><div class="cm" style="left:${((P / M) * 100).toFixed(1)}%"></div></div><span class="cv">${sgn(v)}%</span>`).join('\n')}
-</div>
-<p class="note">${qn(t0)} → ${qn(t1)}, 같은 분기끼리 비교. 세로 점선은 같은 기간 물가 누적 상승률(${sgn(P)}%)의 위치. 물가 감안 = (1+소득 증가율) ÷ (1+물가 상승률) − 1</p>`;
+<div class="ck"><span>하위 20% 근로·사업·재산소득</span><b>${sgn(low.market)}%</b><em>물가 감안 ${sgn(real(low.market))}%</em></div>
+<div class="ck p"><span>하위 20% 전체 소득 (공적이전 포함)</span><b>${sgn(low.total)}%</b><em>물가 감안 ${sgn(real(low.total))}%</em></div>
+</div>` : '';
+      const bars = `<div class="sleg"><span><i style="background:var(--b)"></i>근로·사업·재산소득</span><span><i style="background:var(--a)"></i>공적이전소득</span><span><i style="background:var(--prev)"></i>사적이전·비경상소득</span><span><i class="dl"></i>물가 누적 ${sgn(P)}%</span></div>
+<div class="sbars">
+${groups.map(([n, g]) => `<span class="cl">${n}</span><div class="ct">${seg(g.cMkt, 'var(--b)', '근로·사업·재산')}${seg(g.cPub, 'var(--a)', '공적이전')}${seg(g.cOth, 'var(--prev)', '사적이전·비경상')}<div class="cm" style="left:${pct(P)}"></div></div><span class="cv">${sgn(g.total)}%</span>
+<span></span><span class="sd">근로·사업·재산 ${sgn(g.cMkt)}%p · 공적이전 ${sgn(g.cPub)}%p · 기타 ${sgn(g.cOth)}%p</span><span></span>`).join('\n')}
+</div>`;
+      const sum = low ? `<p class="sum">${qn(t0)} 이후 하위 20% 가구의 근로·사업·재산소득은 ${sgn(low.market)}%로 같은 기간 물가 누적 상승률(${sgn(P)}%)${low.market < P ? '보다 낮았고' : '보다 높았고'}, 전체 소득 증가분 중 ${low.pubShare != null ? Math.round(low.pubShare) : '-'}%는 공적이전소득 증가분입니다.</p>` : '';
+      blocks['cum'] = `${cards}
+${bars}
+${sum}
+<p class="note">${qn(t0)} → ${qn(t1)}, 같은 분기끼리 비교. 기준을 ${BASE_Y}년으로 둔 것은 2020년에 긴급재난지원금 등 일시 지원이 있었기 때문. 막대 길이는 전체 소득 증가율이고, 색은 소득원별 기여분(증가액 ÷ 기준 시점 전체 소득). 공적이전소득에는 공적연금·기초연금·각종 수당이 포함되며, 분위는 시점마다 새로 나눈 가구 집단. 물가 감안 = (1+소득 증가율) ÷ (1+물가 상승률) − 1</p>`;
     }
   }
   const kn = Object.keys(d.kosis || {}).length;
