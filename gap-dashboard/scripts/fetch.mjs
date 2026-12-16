@@ -52,15 +52,23 @@ async function kosis() {
       const found = await getJson(sUrl);
       if (!Array.isArray(found) || !found.length) throw new Error('통계표 검색 결과 없음');
       const tbl = found.find((r) => (r.TBL_NM || '').replace(/\s/g, '') === t.search.replace(/\s/g, '')) || found[0];
-      const dUrl = `https://kosis.kr/openapi/Param/statisticsParameterData.do?method=getList&apiKey=${encodeURIComponent(KOSIS_KEY)}&orgId=${tbl.ORG_ID}&tblId=${tbl.TBL_ID}&itmId=ALL&objL1=ALL&objL2=ALL&objL3=&prdSe=${t.prdSe}&newEstPrdCnt=${t.n}&format=json&jsonVD=Y`;
-      const rows = await getJson(dUrl);
-      if (!Array.isArray(rows)) throw new Error(rows?.errMsg || '응답 형식 이상');
+      let rows = null, lastErr = '';
+      for (let depth = 2; depth <= 4 && !Array.isArray(rows); depth++) {
+        const objs = Array.from({ length: depth }, (_, i) => `&objL${i + 1}=ALL`).join('');
+        const dUrl = `https://kosis.kr/openapi/Param/statisticsParameterData.do?method=getList&apiKey=${encodeURIComponent(KOSIS_KEY)}&orgId=${tbl.ORG_ID}&tblId=${tbl.TBL_ID}&itmId=ALL${objs}&prdSe=${t.prdSe}&newEstPrdCnt=${t.n}&format=json&jsonVD=Y`;
+        const got = await getJson(dUrl);
+        if (Array.isArray(got)) rows = got; else lastErr = got?.errMsg || '응답 형식 이상';
+      }
+      if (!Array.isArray(rows)) throw new Error(lastErr);
+      const clean = (x) => String(x || '').replace(/[\s\u3000_]/g, '');
       result[id] = {
         table: tbl.TBL_NM, tblId: tbl.TBL_ID,
-        rows: rows.map((r) => ({ c1: r.C1_NM, c2: r.C2_NM || '', item: r.ITM_NM, unit: r.UNIT_NM, t: r.PRD_DE, v: Number(r.DT) }))
-          .filter((r) => Number.isFinite(r.v)),
+        rows: rows.map((r) => ({ c1: clean(r.C1_NM), c2: clean(r.C2_NM), c3: clean(r.C3_NM), item: clean(r.ITM_NM), unit: r.UNIT_NM, t: r.PRD_DE, v: Number(r.DT) }))
+          .filter((r) => Number.isFinite(r.v) && t.keepItem.test(r.item) && (t.keepC2.test(r.c2) || id !== 'household'))
+          .slice(0, 3000),
       };
       log.push(`KOSIS ${id}: ${tbl.TBL_NM}(${tbl.TBL_ID}) ${result[id].rows.length}건`);
+      log.push(`  구조 예: ${[...new Set(rows.slice(0, 400).map((r) => [r.C1_NM, r.C2_NM, r.ITM_NM].map(clean).join('/')))].slice(0, 6).join(', ')}`);
     } catch (e) {
       log.push(`KOSIS ${id}: 실패(${e.message}) — 이전 값 유지`);
       if (prev.kosis?.[id]) result[id] = prev.kosis[id];
