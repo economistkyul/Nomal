@@ -77,6 +77,7 @@ async function kosis() {
           .slice(0, 3000),
       };
       log.push(`KOSIS ${id}: ${tbl.TBL_NM}(${tbl.TBL_ID}) ${result[id].rows.length}건`);
+      log.push(`  항목 목록: ${[...new Set(rows.map((r) => clean(r.C2_NM)))].join(',')}`);
       log.push(`  구조 예: ${[...new Set(rows.slice(0, 400).map((r) => [r.C1_NM, r.C2_NM, r.ITM_NM].map(clean).join('/')))].slice(0, 6).join(', ')}`);
     } catch (e) {
       log.push(`KOSIS ${id}: 실패(${e.message}) — 이전 값 유지`);
