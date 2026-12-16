@@ -191,7 +191,9 @@ ${lineChart({ series: [{ data: y, color: 'var(--b)', label: '물가', tip: (v) =
       const M0 = mk(base4), M1 = mk(last4);
       const m = (M1 / M0 - 1) * 100;
       const pubW = g4('공적이전소득', last4) - g4('공적이전소득', base4);
-      return { m, gap: m - P, shortW: M0 * P / 100 - (M1 - M0), pubW, pubPct: (pubW / M0) * 100 };
+      const pc = (k) => { const a = g4(k, base4), b2 = g4(k, last4); return a && b2 ? (b2 / a - 1) * 100 : null; };
+      return { m, gap: m - P, shortW: M0 * P / 100 - (M1 - M0), pubW, pubPct: (pubW / M0) * 100,
+        work: pc('근로소득'), biz: pc('사업소득'), sz0: g4('가구원수', base4), sz1: g4('가구원수', last4) };
     };
     const groups = [['하위 20%', '1분위'], ['2분위', '2분위'], ['3분위', '3분위'], ['4분위', '4분위'], ['상위 20%', '5분위']]
       .map(([n, c]) => [n, calc(c)]).filter((x) => x[1]);
@@ -222,6 +224,15 @@ ${box(0, g.m, 'gm', `근로·사업·재산 ${sgn(g.m)}%`)}
 <div class="gbars">
 ${rows}
 </div>
+${(() => {
+  // 근로·사업·재산소득 증가율이 가장 높은 분위의 특징을 원자료로 한 줄 설명
+  const top = groups.reduce((a, b2) => (b2[1].m > a[1].m ? b2 : a));
+  const [tn, tg] = top;
+  const minPub = groups.reduce((a, b2) => (b2[1].pubW < a[1].pubW ? b2 : a))[0] === tn;
+  const dz = groups.map(([, g]) => (g.sz1 != null && g.sz0 != null ? g.sz1 - g.sz0 : 0));
+  const maxDrop = tg.sz1 != null && tg.sz0 != null && Math.min(...dz) === tg.sz1 - tg.sz0;
+  return `<p class="note"><b>${tn}</b>: 근로소득 ${sgn(tg.work)}%, 사업소득 ${sgn(tg.biz)}%로 근로·사업·재산소득이 분위 중 가장 많이 늘었고${minPub ? `, 공적이전소득 증가액(월 ${man(tg.pubW)})은 가장 작았음` : ''}${tg.sz0 != null ? `. 가구원 수는 ${tg.sz0.toFixed(2)}명 → ${tg.sz1.toFixed(2)}명${maxDrop ? '으로 감소 폭이 가장 큼' : ''}` : ''}. 취업 인원 등 원인은 이 통계표로 확인되지 않으며, 분위는 시점마다 다시 나눈 가구 집단이라 표본·구성 변화의 영향이 있을 수 있음</p>`;
+})()}
 <p class="sum">최근 4분기(${per(last4)}) 평균을 3년 전 4분기(${per(base4)}) 평균과 비교하면, 하위 20% 가구의 근로·사업·재산소득은 ${sgn(low.m)}%로 물가 누적 상승률(${sgn(P)}%)${low.gap < 0 ? `보다 ${Math.abs(low.gap).toFixed(1)}%p 낮았고, 물가만큼 늘었을 때보다 가구당 월 ${man(low.shortW)} 적습니다` : `보다 ${low.gap.toFixed(1)}%p 높았습니다`}. 같은 기간 공적이전소득은 월 ${man(low.pubW)} ${low.pubW >= 0 ? '늘었습니다' : '줄었습니다'}.</p>
 <p class="note">최근 4분기 평균과 3년 전 4분기 평균 비교(한 분기 표본 변동과 계절 영향 완화, 가구당 월평균, 명목). 물가도 같은 12개월씩 평균. 막대 비율은 기준 시점 근로·사업·재산소득 대비. 빗금은 공적이전소득 증가분을 같은 기준으로 환산한 것. 공적이전소득에는 공적연금·기초연금·각종 수당이 함께 들어 있으며, 이 통계표에는 세부 항목이 따로 공표되지 않음. 분위는 시점마다 새로 나눈 가구 집단</p>`;
     }
