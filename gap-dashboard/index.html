@@ -151,6 +151,12 @@ svg .lbl{fill:var(--fg);font-weight:700}
 .gv{font-weight:800;font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
 .gv.n{color:#d64541}
 .sleg i.gg,.sleg i.gp{display:inline-block}
+.dir{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:-4px 0 8px}
+.dir b{font-size:12px;font-weight:800;padding:1px 7px;border-radius:999px}
+.dir.w b{color:#fff;background:#d64541}
+.dir.g b{color:#fff;background:#2e9d5b}
+.dir span{font-size:11px;color:var(--muted)}
+.qv{display:block;font-size:11px;color:var(--muted);font-weight:400}
 </style>
 </head>
 <body>
@@ -463,20 +469,20 @@ svg .lbl{fill:var(--fg);font-weight:700}
 <div class="sec">
 <h2>3. 소득분위별로 나눠 보면</h2>
 <!--AUTO:kosis-quint-->
-<p class="sub">2026년 3분기, 가구당 월평균 금액의 전년동기 대비 증감률(%)</p>
-<div class="three"><div class="qp"><h3>소득</h3><p class="cap">축 ±10%</p><div class="dvs"><span class="lb">1분위 (하위)</span><div class="ng"><span class="val">−2.7%</span><div class="bar fb" style="width:27.0%" title="1분위 −2.7%"></div></div><div class="ps"></div>
-<span class="lb">2분위</span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:16.8%" title="2분위 +1.7%"></div><span class="val">+1.7%</span></div>
-<span class="lb">3분위</span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:5.2%" title="3분위 +0.5%"></div><span class="val">+0.5%</span></div>
-<span class="lb">4분위</span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:2.9%" title="4분위 +0.3%"></div><span class="val">+0.3%</span></div>
-<span class="lb">5분위 (상위)</span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:14.0%" title="5분위 +1.4%"></div><span class="val">+1.4%</span></div></div></div><div class="qp"><h3>처분가능소득</h3><p class="cap">축 ±10%</p><div class="dvs"><span class="lb">1분위 (하위)</span><div class="ng"><span class="val">−5.4%</span><div class="bar fb" style="width:54.3%" title="1분위 −5.4%"></div></div><div class="ps"></div>
-<span class="lb">2분위</span><div class="ng"><span class="val">−1.1%</span><div class="bar fb" style="width:11.3%" title="2분위 −1.1%"></div></div><div class="ps"></div>
-<span class="lb">3분위</span><div class="ng"><span class="val">−2.2%</span><div class="bar fb" style="width:21.6%" title="3분위 −2.2%"></div></div><div class="ps"></div>
-<span class="lb">4분위</span><div class="ng"><span class="val">−2.3%</span><div class="bar fb" style="width:23.4%" title="4분위 −2.3%"></div></div><div class="ps"></div>
-<span class="lb">5분위 (상위)</span><div class="ng"><span class="val">−0.7%</span><div class="bar fb" style="width:7.4%" title="5분위 −0.7%"></div></div><div class="ps"></div></div></div><div class="qp"><h3>이자비용</h3><p class="cap">축 ±25%</p><div class="dvs"><span class="lb">1분위 (하위)</span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:84.5%" title="1분위 +21.1%"></div><span class="val">+21.1%</span></div>
-<span class="lb">2분위</span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:73.9%" title="2분위 +18.5%"></div><span class="val">+18.5%</span></div>
-<span class="lb">3분위</span><div class="ng"><span class="val">−14.9%</span><div class="bar fb" style="width:59.5%" title="3분위 −14.9%"></div></div><div class="ps"></div>
-<span class="lb">4분위</span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:37.8%" title="4분위 +9.5%"></div><span class="val">+9.5%</span></div>
-<span class="lb">5분위 (상위)</span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:87.9%" title="5분위 +22.0%"></div><span class="val">+22.0%</span></div></div></div></div>
+<p class="sub">최근 4분기(25.4Q~26.3Q) 평균을 그 1년 전 4분기 평균과 비교한 증감률(%), 가구당 월평균. 작은 글씨는 2026년 3분기 한 분기의 전년동기비</p>
+<div class="three"><div class="qp"><h3>소득</h3><p class="cap">축 ±5%</p><div class="dvs"><span class="lb">1분위 (하위)<span class="qv">최신 분기 −2.7%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:57.5%" title="1분위 +2.9%"></div><span class="val">+2.9%</span></div>
+<span class="lb">2분위<span class="qv">최신 분기 +1.7%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:51.5%" title="2분위 +2.6%"></div><span class="val">+2.6%</span></div>
+<span class="lb">3분위<span class="qv">최신 분기 +0.5%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:43.9%" title="3분위 +2.2%"></div><span class="val">+2.2%</span></div>
+<span class="lb">4분위<span class="qv">최신 분기 +0.3%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:37.8%" title="4분위 +1.9%"></div><span class="val">+1.9%</span></div>
+<span class="lb">5분위 (상위)<span class="qv">최신 분기 +1.4%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:76.7%" title="5분위 +3.8%"></div><span class="val">+3.8%</span></div></div></div><div class="qp"><h3>처분가능소득</h3><p class="cap">축 ±5%</p><div class="dvs"><span class="lb">1분위 (하위)<span class="qv">최신 분기 −5.4%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:28.1%" title="1분위 +1.4%"></div><span class="val">+1.4%</span></div>
+<span class="lb">2분위<span class="qv">최신 분기 −1.1%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:31.3%" title="2분위 +1.6%"></div><span class="val">+1.6%</span></div>
+<span class="lb">3분위<span class="qv">최신 분기 −2.2%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:39.8%" title="3분위 +2.0%"></div><span class="val">+2.0%</span></div>
+<span class="lb">4분위<span class="qv">최신 분기 −2.3%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:26.3%" title="4분위 +1.3%"></div><span class="val">+1.3%</span></div>
+<span class="lb">5분위 (상위)<span class="qv">최신 분기 −0.7%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:68.1%" title="5분위 +3.4%"></div><span class="val">+3.4%</span></div></div></div><div class="qp"><h3>이자비용</h3><p class="cap">축 ±25%</p><div class="dvs"><span class="lb">1분위 (하위)<span class="qv">최신 분기 +21.1%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:88.5%" title="1분위 +22.1%"></div><span class="val">+22.1%</span></div>
+<span class="lb">2분위<span class="qv">최신 분기 +18.5%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:53.5%" title="2분위 +13.4%"></div><span class="val">+13.4%</span></div>
+<span class="lb">3분위<span class="qv">최신 분기 −14.9%</span></span><div class="ng"><span class="val">−4.6%</span><div class="bar fb" style="width:18.5%" title="3분위 −4.6%"></div></div><div class="ps"></div>
+<span class="lb">4분위<span class="qv">최신 분기 +9.5%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:33.7%" title="4분위 +8.4%"></div><span class="val">+8.4%</span></div>
+<span class="lb">5분위 (상위)<span class="qv">최신 분기 +22.0%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:65.3%" title="5분위 +16.3%"></div><span class="val">+16.3%</span></div></div></div></div>
 <!--/AUTO:kosis-quint-->
 <div class="src">자료: 국가데이터처 KOSIS 「가계동향조사: 소득5분위별 가구당 가계수지(전국, 1인 이상)」 Open API 원자료. 증감률은 원자료로 계산</div>
 </div>
@@ -493,27 +499,27 @@ svg .lbl{fill:var(--fg);font-weight:700}
 <div class="pr"><span>1년 전</span><div class="tk"><div class="f fp" style="width:76.2%"></div></div><span class="n o">4.57%</span></div>
 <div class="pr"><span>지금</span><div class="tk"><div class="f fb" style="width:94.8%"></div></div><span class="n">5.69%</span></div>
 <div class="chg">+1.12%p · 신규 주담대 평균 4.98%</div></div>
-<div class="tile"><h3>은행 원화대출 연체율</h3><div class="when">2025.8 → 2026.8</div>
+<div class="tile"><h3>은행 원화대출 연체율</h3><div class="when">2025.8 → 2026.8</div><div class="dir w"><b>▲ 악화</b><span>높을수록 제때 못 갚는 대출이 많음</span></div>
 <div class="pr"><span>1년 전</span><div class="tk"><div class="f fp" style="width:76.3%"></div></div><span class="n o">0.61%</span></div>
 <div class="pr"><span>지금</span><div class="tk"><div class="f fb" style="width:86.3%"></div></div><span class="n">0.69%</span></div>
 <div class="chg">+0.08%p · 개인사업자 0.86%</div></div>
-<div class="tile"><h3>개인사업자대출 부실채권비율</h3><div class="when">2025.9말 → 2026.9말</div>
+<div class="tile"><h3>개인사업자대출 부실채권비율</h3><div class="when">2025.9말 → 2026.9말</div><div class="dir w"><b>▲ 악화</b><span>높을수록 회수가 어려운 대출이 많음</span></div>
 <div class="pr"><span>1년 전</span><div class="tk"><div class="f fp" style="width:76.3%"></div></div><span class="n o">0.61%</span></div>
 <div class="pr"><span>지금</span><div class="tk"><div class="f fb" style="width:90%"></div></div><span class="n">0.72%</span></div>
 <div class="chg">+0.11%p · 2014년 이후 최고</div></div>
-<div class="tile"><h3>적자가구 비율 (전체)</h3><div class="when">2025 3분기 → 2026 3분기</div>
+<div class="tile"><h3>적자가구 비율 (전체)</h3><div class="when">2025 3분기 → 2026 3분기</div><div class="dir w"><b>▲ 악화</b><span>높을수록 소득보다 지출이 많은 가구가 많음</span></div>
 <div class="pr"><span>1년 전</span><div class="tk"><div class="f fp" style="width:73%"></div></div><span class="n o">21.9%</span></div>
 <div class="pr"><span>지금</span><div class="tk"><div class="f fb" style="width:80%"></div></div><span class="n">24.0%</span></div>
 <div class="chg">+2.1%p</div></div>
-<div class="tile"><h3>적자가구 비율 (하위 20%)</h3><div class="when">2025 3분기 → 2026 3분기</div>
+<div class="tile"><h3>적자가구 비율 (하위 20%)</h3><div class="when">2025 3분기 → 2026 3분기</div><div class="dir w"><b>▲ 악화</b><span>높을수록 소득보다 지출이 많은 가구가 많음</span></div>
 <div class="pr"><span>1년 전</span><div class="tk"><div class="f fp" style="width:87.7%"></div></div><span class="n o">52.6%</span></div>
 <div class="pr"><span>지금</span><div class="tk"><div class="f fb" style="width:94.3%"></div></div><span class="n">56.6%</span></div>
 <div class="chg">+4.0%p</div></div>
-<div class="tile"><h3>소득 5분위 배율</h3><div class="when">2025 3분기 → 2026 3분기</div>
+<div class="tile"><h3>소득 5분위 배율</h3><div class="when">2025 3분기 → 2026 3분기</div><div class="dir w"><b>▲ 분배 악화</b><span>상위 20% 소득 ÷ 하위 20% 소득, 높을수록 격차가 큼</span></div>
 <div class="pr"><span>1년 전</span><div class="tk"><div class="f fp" style="width:84.5%"></div></div><span class="n o">5.07배</span></div>
 <div class="pr"><span>지금</span><div class="tk"><div class="f fb" style="width:89.8%"></div></div><span class="n">5.39배</span></div>
 <div class="chg">+0.32배p</div></div>
-<div class="tile"><h3>청년(15~29세) 고용률</h3><div class="when">2025.10 → 2026.10</div>
+<div class="tile"><h3>청년(15~29세) 고용률</h3><div class="when">2025.10 → 2026.10</div><div class="dir w"><b>▼ 악화</b><span>높을수록 일하는 청년이 많음</span></div>
 <div class="pr"><span>1년 전</span><div class="tk"><div class="f fp" style="width:89.2%"></div></div><span class="n o">44.6%</span></div>
 <div class="pr"><span>지금</span><div class="tk"><div class="f fb" style="width:85.8%"></div></div><span class="n">42.9%</span></div>
 <div class="chg">−1.7%p · 30개월 연속 하락</div></div>
