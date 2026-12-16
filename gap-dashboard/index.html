@@ -19,7 +19,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Ap
 <h1 style="margin:6px 0 10px;font-size:28px;line-height:1.3">국가 경제지표와 가계 지표 현황</h1>
 <p style="margin:0;color:var(--muted);font-size:15px">2026년 반도체 수출 증가기에 국가 단위 지표와 가계 단위 지표가 각각 어떻게 움직였는지, 한국은행 원자료와 OECD 비교, 국내외 연구를 함께 보여 줍니다.</p>
 <div style="font-size:12px;color:var(--muted);margin-top:6px"><!--AUTO:stamp-->
-원자료 자동 갱신: 2026.12.16 (한국은행 ECOS 공개 예시 키, 최근 10건)
+원자료 자동 갱신: 2026.12.16 (한국은행 ECOS, 국가데이터처 KOSIS)
 <!--/AUTO:stamp--></div>
 <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted)"><span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--a);vertical-align:-1px;margin-right:6px"></span>국가·기업 지표</span><span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--b);vertical-align:-1px;margin-right:6px"></span>가계 지표</span><span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--prev);vertical-align:-1px;margin-right:6px"></span>1년 전 값</span></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px">
@@ -42,7 +42,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Ap
 <!--AUTO:kpi-rate-->
 <div style="font-size:13px;color:var(--muted)">한국은행 기준금리</div>
 <div style="font-size:36px;font-weight:800;line-height:1.15">3.25%</div>
-<div style="font-size:13px;color:var(--muted)">2026.11 기준 · 2026.2보다 +0.75%p</div>
+<div style="font-size:13px;color:var(--muted)">2026.11 기준 · 2025.12보다 +0.75%p</div>
 <!--/AUTO:kpi-rate-->
 </div>
 </div>
@@ -112,49 +112,53 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Ap
 <div class="two">
 <div class="ch">
 <!--AUTO:ecos-gdp-->
-<h3>실질GDP와 민간소비, 누적 흐름 (2024년 1분기=100)</h3>
+<h3>실질GDP와 민간소비, 누적 흐름 (2023년 4분기=100)</h3>
 <p class="cap">계절조정 전기 대비 증가율을 이어 붙인 지수</p>
 <svg viewBox="0 0 640 250" width="100%" role="img" aria-label="실질GDP와 민간소비 누적 지수">
 <line class="ax" x1="44" x2="536" y1="216.0" y2="216.0"/><text x="38" y="220.0" text-anchor="end">99</text>
-<line class="ax" x1="44" x2="536" y1="187.4" y2="187.4"/><text x="38" y="191.4" text-anchor="end">100</text>
-<line class="ax" x1="44" x2="536" y1="158.9" y2="158.9"/><text x="38" y="162.9" text-anchor="end">101</text>
-<line class="ax" x1="44" x2="536" y1="130.3" y2="130.3"/><text x="38" y="134.3" text-anchor="end">102</text>
-<line class="ax" x1="44" x2="536" y1="101.7" y2="101.7"/><text x="38" y="105.7" text-anchor="end">103</text>
-<line class="ax" x1="44" x2="536" y1="73.1" y2="73.1"/><text x="38" y="77.1" text-anchor="end">104</text>
-<line class="ax" x1="44" x2="536" y1="44.6" y2="44.6"/><text x="38" y="48.6" text-anchor="end">105</text>
-<line class="ax" x1="44" x2="536" y1="16.0" y2="16.0"/><text x="38" y="20.0" text-anchor="end">106</text>
-<text x="44.0" y="240" text-anchor="middle">24.1Q</text>
-<text x="142.4" y="240" text-anchor="middle">24.3Q</text>
-<text x="240.8" y="240" text-anchor="middle">25.1Q</text>
-<text x="339.2" y="240" text-anchor="middle">25.3Q</text>
-<text x="437.6" y="240" text-anchor="middle">26.1Q</text>
+<line class="ax" x1="44" x2="536" y1="191.0" y2="191.0"/><text x="38" y="195.0" text-anchor="end">100</text>
+<line class="ax" x1="44" x2="536" y1="166.0" y2="166.0"/><text x="38" y="170.0" text-anchor="end">101</text>
+<line class="ax" x1="44" x2="536" y1="141.0" y2="141.0"/><text x="38" y="145.0" text-anchor="end">102</text>
+<line class="ax" x1="44" x2="536" y1="116.0" y2="116.0"/><text x="38" y="120.0" text-anchor="end">103</text>
+<line class="ax" x1="44" x2="536" y1="91.0" y2="91.0"/><text x="38" y="95.0" text-anchor="end">104</text>
+<line class="ax" x1="44" x2="536" y1="66.0" y2="66.0"/><text x="38" y="70.0" text-anchor="end">105</text>
+<line class="ax" x1="44" x2="536" y1="41.0" y2="41.0"/><text x="38" y="45.0" text-anchor="end">106</text>
+<line class="ax" x1="44" x2="536" y1="16.0" y2="16.0"/><text x="38" y="20.0" text-anchor="end">107</text>
+<text x="44.0" y="240" text-anchor="middle">23.4Q</text>
+<text x="133.5" y="240" text-anchor="middle">24.2Q</text>
+<text x="222.9" y="240" text-anchor="middle">24.4Q</text>
+<text x="312.4" y="240" text-anchor="middle">25.2Q</text>
+<text x="401.8" y="240" text-anchor="middle">25.4Q</text>
+<text x="491.3" y="240" text-anchor="middle">26.2Q</text>
 <text x="536.0" y="240" text-anchor="middle">26.3Q</text>
-<polyline points="44.0,187.4 93.2,193.1 142.4,190.3 191.6,184.6 240.8,190.3 290.0,173.1 339.2,133.1 388.4,136.0 437.6,84.6 486.8,64.6 536.0,33.1" fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linejoin="round"/>
-<circle cx="44.0" cy="187.4" r="3.5" fill="var(--a)"><title>2024년 1분기 실질GDP 100</title></circle>
-<circle cx="93.2" cy="193.1" r="3.5" fill="var(--a)"><title>2024년 2분기 실질GDP 99.8</title></circle>
-<circle cx="142.4" cy="190.3" r="3.5" fill="var(--a)"><title>2024년 3분기 실질GDP 99.9</title></circle>
-<circle cx="191.6" cy="184.6" r="3.5" fill="var(--a)"><title>2024년 4분기 실질GDP 100.1</title></circle>
-<circle cx="240.8" cy="190.3" r="3.5" fill="var(--a)"><title>2025년 1분기 실질GDP 99.9</title></circle>
-<circle cx="290.0" cy="173.1" r="3.5" fill="var(--a)"><title>2025년 2분기 실질GDP 100.5</title></circle>
-<circle cx="339.2" cy="133.1" r="3.5" fill="var(--a)"><title>2025년 3분기 실질GDP 101.9</title></circle>
-<circle cx="388.4" cy="136.0" r="3.5" fill="var(--a)"><title>2025년 4분기 실질GDP 101.8</title></circle>
-<circle cx="437.6" cy="84.6" r="3.5" fill="var(--a)"><title>2026년 1분기 실질GDP 103.6</title></circle>
-<circle cx="486.8" cy="64.6" r="3.5" fill="var(--a)"><title>2026년 2분기 실질GDP 104.3</title></circle>
-<circle cx="536.0" cy="33.1" r="3.5" fill="var(--a)"><title>2026년 3분기 실질GDP 105.4</title></circle>
-<polyline points="44.0,187.4 93.2,187.4 142.4,178.9 191.6,178.9 240.8,173.1 290.0,153.1 339.2,121.7 388.4,110.3 437.6,93.1 486.8,78.9 536.0,87.4" fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linejoin="round"/>
-<circle cx="44.0" cy="187.4" r="3.5" fill="var(--b)"><title>2024년 1분기 민간소비 100</title></circle>
-<circle cx="93.2" cy="187.4" r="3.5" fill="var(--b)"><title>2024년 2분기 민간소비 100</title></circle>
-<circle cx="142.4" cy="178.9" r="3.5" fill="var(--b)"><title>2024년 3분기 민간소비 100.3</title></circle>
-<circle cx="191.6" cy="178.9" r="3.5" fill="var(--b)"><title>2024년 4분기 민간소비 100.3</title></circle>
-<circle cx="240.8" cy="173.1" r="3.5" fill="var(--b)"><title>2025년 1분기 민간소비 100.5</title></circle>
-<circle cx="290.0" cy="153.1" r="3.5" fill="var(--b)"><title>2025년 2분기 민간소비 101.2</title></circle>
-<circle cx="339.2" cy="121.7" r="3.5" fill="var(--b)"><title>2025년 3분기 민간소비 102.3</title></circle>
-<circle cx="388.4" cy="110.3" r="3.5" fill="var(--b)"><title>2025년 4분기 민간소비 102.7</title></circle>
-<circle cx="437.6" cy="93.1" r="3.5" fill="var(--b)"><title>2026년 1분기 민간소비 103.3</title></circle>
-<circle cx="486.8" cy="78.9" r="3.5" fill="var(--b)"><title>2026년 2분기 민간소비 103.8</title></circle>
-<circle cx="536.0" cy="87.4" r="3.5" fill="var(--b)"><title>2026년 3분기 민간소비 103.5</title></circle>
-<text class="lbl" x="544.0" y="37.1">실질GDP 105.4</text>
-<text class="lbl" x="544.0" y="91.4">민간소비 103.5</text>
+<polyline points="44.0,191.0 88.7,166.0 133.5,171.0 178.2,168.5 222.9,163.5 267.6,168.5 312.4,153.5 357.1,118.5 401.8,121.0 446.5,73.5 491.3,58.5 536.0,28.5" fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="44.0" cy="191.0" r="3.5" fill="var(--a)"><title>2023년 4분기 실질GDP 100</title></circle>
+<circle cx="88.7" cy="166.0" r="3.5" fill="var(--a)"><title>2024년 1분기 실질GDP 101</title></circle>
+<circle cx="133.5" cy="171.0" r="3.5" fill="var(--a)"><title>2024년 2분기 실질GDP 100.8</title></circle>
+<circle cx="178.2" cy="168.5" r="3.5" fill="var(--a)"><title>2024년 3분기 실질GDP 100.9</title></circle>
+<circle cx="222.9" cy="163.5" r="3.5" fill="var(--a)"><title>2024년 4분기 실질GDP 101.1</title></circle>
+<circle cx="267.6" cy="168.5" r="3.5" fill="var(--a)"><title>2025년 1분기 실질GDP 100.9</title></circle>
+<circle cx="312.4" cy="153.5" r="3.5" fill="var(--a)"><title>2025년 2분기 실질GDP 101.5</title></circle>
+<circle cx="357.1" cy="118.5" r="3.5" fill="var(--a)"><title>2025년 3분기 실질GDP 102.9</title></circle>
+<circle cx="401.8" cy="121.0" r="3.5" fill="var(--a)"><title>2025년 4분기 실질GDP 102.8</title></circle>
+<circle cx="446.5" cy="73.5" r="3.5" fill="var(--a)"><title>2026년 1분기 실질GDP 104.7</title></circle>
+<circle cx="491.3" cy="58.5" r="3.5" fill="var(--a)"><title>2026년 2분기 실질GDP 105.3</title></circle>
+<circle cx="536.0" cy="28.5" r="3.5" fill="var(--a)"><title>2026년 3분기 실질GDP 106.5</title></circle>
+<polyline points="44.0,191.0 88.7,171.0 133.5,171.0 178.2,163.5 222.9,163.5 267.6,158.5 312.4,141.0 357.1,113.5 401.8,103.5 446.5,86.0 491.3,76.0 536.0,81.0" fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="44.0" cy="191.0" r="3.5" fill="var(--b)"><title>2023년 4분기 민간소비 100</title></circle>
+<circle cx="88.7" cy="171.0" r="3.5" fill="var(--b)"><title>2024년 1분기 민간소비 100.8</title></circle>
+<circle cx="133.5" cy="171.0" r="3.5" fill="var(--b)"><title>2024년 2분기 민간소비 100.8</title></circle>
+<circle cx="178.2" cy="163.5" r="3.5" fill="var(--b)"><title>2024년 3분기 민간소비 101.1</title></circle>
+<circle cx="222.9" cy="163.5" r="3.5" fill="var(--b)"><title>2024년 4분기 민간소비 101.1</title></circle>
+<circle cx="267.6" cy="158.5" r="3.5" fill="var(--b)"><title>2025년 1분기 민간소비 101.3</title></circle>
+<circle cx="312.4" cy="141.0" r="3.5" fill="var(--b)"><title>2025년 2분기 민간소비 102</title></circle>
+<circle cx="357.1" cy="113.5" r="3.5" fill="var(--b)"><title>2025년 3분기 민간소비 103.1</title></circle>
+<circle cx="401.8" cy="103.5" r="3.5" fill="var(--b)"><title>2025년 4분기 민간소비 103.5</title></circle>
+<circle cx="446.5" cy="86.0" r="3.5" fill="var(--b)"><title>2026년 1분기 민간소비 104.2</title></circle>
+<circle cx="491.3" cy="76.0" r="3.5" fill="var(--b)"><title>2026년 2분기 민간소비 104.6</title></circle>
+<circle cx="536.0" cy="81.0" r="3.5" fill="var(--b)"><title>2026년 3분기 민간소비 104.4</title></circle>
+<text class="lbl" x="544.0" y="32.5">실질GDP 106.5</text>
+<text class="lbl" x="544.0" y="85.0">민간소비 104.4</text>
 </svg>
 <div class="big"><div><b>+3.4%</b>실질GDP, 최근 4개 분기 누적</div><div><b>+1.2%</b>민간소비, 같은 기간</div></div>
 <p class="note">2026년 3분기 전기 대비: 실질GDP +1.1%, 민간소비 −0.2%</p>
@@ -170,38 +174,41 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Ap
 <line class="ax" x1="44" x2="536" y1="116.0" y2="116.0"/><text x="38" y="120.0" text-anchor="end">4%</text>
 <line class="ax" x1="44" x2="536" y1="66.0" y2="66.0"/><text x="38" y="70.0" text-anchor="end">5%</text>
 <line class="ax" x1="44" x2="536" y1="16.0" y2="16.0"/><text x="38" y="20.0" text-anchor="end">6%</text>
-<text x="44.0" y="240" text-anchor="middle">1월</text>
-<text x="142.4" y="240" text-anchor="middle">3월</text>
-<text x="240.8" y="240" text-anchor="middle">5월</text>
-<text x="339.2" y="240" text-anchor="middle">7월</text>
-<text x="437.6" y="240" text-anchor="middle">9월</text>
+<text x="44.0" y="240" text-anchor="middle">11월</text>
+<text x="167.0" y="240" text-anchor="middle">2월</text>
+<text x="290.0" y="240" text-anchor="middle">5월</text>
+<text x="413.0" y="240" text-anchor="middle">8월</text>
 <text x="536.0" y="240" text-anchor="middle">11월</text>
-<polyline points="93.2,191.0 142.4,191.0 142.4,191.0 191.6,191.0 191.6,191.0 240.8,191.0 240.8,191.0 290.0,191.0 290.0,191.0 339.2,191.0 339.2,178.5 388.4,178.5 388.4,166.0 437.6,166.0 437.6,166.0 486.8,166.0 486.8,166.0 536.0,166.0 536.0,153.5" fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linejoin="round"/>
-<circle cx="93.2" cy="191.0" r="3.5" fill="var(--a)"><title>2026.2 기준 2.5%</title></circle>
-<circle cx="142.4" cy="191.0" r="3.5" fill="var(--a)"><title>2026.3 기준 2.5%</title></circle>
-<circle cx="191.6" cy="191.0" r="3.5" fill="var(--a)"><title>2026.4 기준 2.5%</title></circle>
-<circle cx="240.8" cy="191.0" r="3.5" fill="var(--a)"><title>2026.5 기준 2.5%</title></circle>
-<circle cx="290.0" cy="191.0" r="3.5" fill="var(--a)"><title>2026.6 기준 2.5%</title></circle>
-<circle cx="339.2" cy="178.5" r="3.5" fill="var(--a)"><title>2026.7 기준 2.75%</title></circle>
-<circle cx="388.4" cy="166.0" r="3.5" fill="var(--a)"><title>2026.8 기준 3%</title></circle>
-<circle cx="437.6" cy="166.0" r="3.5" fill="var(--a)"><title>2026.9 기준 3%</title></circle>
-<circle cx="486.8" cy="166.0" r="3.5" fill="var(--a)"><title>2026.10 기준 3%</title></circle>
+<polyline points="85.0,191.0 126.0,191.0 126.0,191.0 167.0,191.0 167.0,191.0 208.0,191.0 208.0,191.0 249.0,191.0 249.0,191.0 290.0,191.0 290.0,191.0 331.0,191.0 331.0,191.0 372.0,191.0 372.0,178.5 413.0,178.5 413.0,166.0 454.0,166.0 454.0,166.0 495.0,166.0 495.0,166.0 536.0,166.0 536.0,153.5" fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="85.0" cy="191.0" r="3.5" fill="var(--a)"><title>2025.12 기준 2.5%</title></circle>
+<circle cx="126.0" cy="191.0" r="3.5" fill="var(--a)"><title>2026.1 기준 2.5%</title></circle>
+<circle cx="167.0" cy="191.0" r="3.5" fill="var(--a)"><title>2026.2 기준 2.5%</title></circle>
+<circle cx="208.0" cy="191.0" r="3.5" fill="var(--a)"><title>2026.3 기준 2.5%</title></circle>
+<circle cx="249.0" cy="191.0" r="3.5" fill="var(--a)"><title>2026.4 기준 2.5%</title></circle>
+<circle cx="290.0" cy="191.0" r="3.5" fill="var(--a)"><title>2026.5 기준 2.5%</title></circle>
+<circle cx="331.0" cy="191.0" r="3.5" fill="var(--a)"><title>2026.6 기준 2.5%</title></circle>
+<circle cx="372.0" cy="178.5" r="3.5" fill="var(--a)"><title>2026.7 기준 2.75%</title></circle>
+<circle cx="413.0" cy="166.0" r="3.5" fill="var(--a)"><title>2026.8 기준 3%</title></circle>
+<circle cx="454.0" cy="166.0" r="3.5" fill="var(--a)"><title>2026.9 기준 3%</title></circle>
+<circle cx="495.0" cy="166.0" r="3.5" fill="var(--a)"><title>2026.10 기준 3%</title></circle>
 <circle cx="536.0" cy="153.5" r="3.5" fill="var(--a)"><title>2026.11 기준 3.25%</title></circle>
-<polyline points="44.0,101.5 93.2,100.0 142.4,99.0 191.6,100.5 240.8,100.0 290.0,98.0 339.2,92.0 388.4,83.0 437.6,72.0 486.8,67.0" fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linejoin="round"/>
-<circle cx="44.0" cy="101.5" r="3.5" fill="var(--b)"><title>2026.1 주담대 4.29%</title></circle>
-<circle cx="93.2" cy="100.0" r="3.5" fill="var(--b)"><title>2026.2 주담대 4.32%</title></circle>
-<circle cx="142.4" cy="99.0" r="3.5" fill="var(--b)"><title>2026.3 주담대 4.34%</title></circle>
-<circle cx="191.6" cy="100.5" r="3.5" fill="var(--b)"><title>2026.4 주담대 4.31%</title></circle>
-<circle cx="240.8" cy="100.0" r="3.5" fill="var(--b)"><title>2026.5 주담대 4.32%</title></circle>
-<circle cx="290.0" cy="98.0" r="3.5" fill="var(--b)"><title>2026.6 주담대 4.36%</title></circle>
-<circle cx="339.2" cy="92.0" r="3.5" fill="var(--b)"><title>2026.7 주담대 4.48%</title></circle>
-<circle cx="388.4" cy="83.0" r="3.5" fill="var(--b)"><title>2026.8 주담대 4.66%</title></circle>
-<circle cx="437.6" cy="72.0" r="3.5" fill="var(--b)"><title>2026.9 주담대 4.88%</title></circle>
-<circle cx="486.8" cy="67.0" r="3.5" fill="var(--b)"><title>2026.10 주담대 4.98%</title></circle>
-<text class="lbl" x="494.8" y="71.0">주담대 4.98%</text>
+<polyline points="44.0,107.5 85.0,104.5 126.0,101.5 167.0,100.0 208.0,99.0 249.0,100.5 290.0,100.0 331.0,98.0 372.0,92.0 413.0,83.0 454.0,72.0 495.0,67.0" fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="44.0" cy="107.5" r="3.5" fill="var(--b)"><title>2025.11 주담대 4.17%</title></circle>
+<circle cx="85.0" cy="104.5" r="3.5" fill="var(--b)"><title>2025.12 주담대 4.23%</title></circle>
+<circle cx="126.0" cy="101.5" r="3.5" fill="var(--b)"><title>2026.1 주담대 4.29%</title></circle>
+<circle cx="167.0" cy="100.0" r="3.5" fill="var(--b)"><title>2026.2 주담대 4.32%</title></circle>
+<circle cx="208.0" cy="99.0" r="3.5" fill="var(--b)"><title>2026.3 주담대 4.34%</title></circle>
+<circle cx="249.0" cy="100.5" r="3.5" fill="var(--b)"><title>2026.4 주담대 4.31%</title></circle>
+<circle cx="290.0" cy="100.0" r="3.5" fill="var(--b)"><title>2026.5 주담대 4.32%</title></circle>
+<circle cx="331.0" cy="98.0" r="3.5" fill="var(--b)"><title>2026.6 주담대 4.36%</title></circle>
+<circle cx="372.0" cy="92.0" r="3.5" fill="var(--b)"><title>2026.7 주담대 4.48%</title></circle>
+<circle cx="413.0" cy="83.0" r="3.5" fill="var(--b)"><title>2026.8 주담대 4.66%</title></circle>
+<circle cx="454.0" cy="72.0" r="3.5" fill="var(--b)"><title>2026.9 주담대 4.88%</title></circle>
+<circle cx="495.0" cy="67.0" r="3.5" fill="var(--b)"><title>2026.10 주담대 4.98%</title></circle>
+<text class="lbl" x="503.0" y="71.0">주담대 4.98%</text>
 <text class="lbl" x="544.0" y="157.5">기준 3.25%</text>
 </svg>
-<div class="big"><div><b>+0.75%p</b>기준금리, 2026.2~2026.11</div><div><b>+0.69%p</b>신규 주담대, 2026.1~2026.10</div></div>
+<div class="big"><div><b>+0.75%p</b>기준금리, 2025.12~2026.11</div><div><b>+0.81%p</b>신규 주담대, 2025.11~2026.10</div></div>
 <!--/AUTO:ecos-rate-->
 </div>
 </div>
@@ -298,23 +305,26 @@ svg .lbl{fill:var(--fg);font-weight:700}
 <line class="ax" x1="44" x2="536" y1="116.0" y2="116.0"/><text x="38" y="120.0" text-anchor="end">105</text>
 <line class="ax" x1="44" x2="536" y1="66.0" y2="66.0"/><text x="38" y="70.0" text-anchor="end">110</text>
 <line class="ax" x1="44" x2="536" y1="16.0" y2="16.0"/><text x="38" y="20.0" text-anchor="end">115</text>
-<text x="44.0" y="240" text-anchor="middle">2월</text>
-<text x="153.3" y="240" text-anchor="middle">4월</text>
-<text x="262.7" y="240" text-anchor="middle">6월</text>
-<text x="372.0" y="240" text-anchor="middle">8월</text>
-<text x="481.3" y="240" text-anchor="middle">10월</text>
+<text x="44.0" y="240" text-anchor="middle">12월</text>
+<text x="133.5" y="240" text-anchor="middle">2월</text>
+<text x="222.9" y="240" text-anchor="middle">4월</text>
+<text x="312.4" y="240" text-anchor="middle">6월</text>
+<text x="401.8" y="240" text-anchor="middle">8월</text>
+<text x="491.3" y="240" text-anchor="middle">10월</text>
 <text x="536.0" y="240" text-anchor="middle">11월</text>
 <line x1="44" x2="536" y1="166.0" y2="166.0" stroke="var(--muted)" stroke-dasharray="4 4"/>
-<polyline points="44.0,45.0 98.7,96.0 153.3,174.0 208.0,105.0 262.7,100.0 317.3,98.0 372.0,121.0 426.7,100.0 481.3,112.0 536.0,135.0" fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linejoin="round"/>
-<circle cx="44.0" cy="45.0" r="3.5" fill="var(--b)"><title>2026.2 CCSI 112.1</title></circle>
-<circle cx="98.7" cy="96.0" r="3.5" fill="var(--b)"><title>2026.3 CCSI 107</title></circle>
-<circle cx="153.3" cy="174.0" r="3.5" fill="var(--b)"><title>2026.4 CCSI 99.2</title></circle>
-<circle cx="208.0" cy="105.0" r="3.5" fill="var(--b)"><title>2026.5 CCSI 106.1</title></circle>
-<circle cx="262.7" cy="100.0" r="3.5" fill="var(--b)"><title>2026.6 CCSI 106.6</title></circle>
-<circle cx="317.3" cy="98.0" r="3.5" fill="var(--b)"><title>2026.7 CCSI 106.8</title></circle>
-<circle cx="372.0" cy="121.0" r="3.5" fill="var(--b)"><title>2026.8 CCSI 104.5</title></circle>
-<circle cx="426.7" cy="100.0" r="3.5" fill="var(--b)"><title>2026.9 CCSI 106.6</title></circle>
-<circle cx="481.3" cy="112.0" r="3.5" fill="var(--b)"><title>2026.10 CCSI 105.4</title></circle>
+<polyline points="44.0,68.0 88.7,58.0 133.5,45.0 178.2,96.0 222.9,174.0 267.6,105.0 312.4,100.0 357.1,98.0 401.8,121.0 446.5,100.0 491.3,112.0 536.0,135.0" fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="44.0" cy="68.0" r="3.5" fill="var(--b)"><title>2025.12 CCSI 109.8</title></circle>
+<circle cx="88.7" cy="58.0" r="3.5" fill="var(--b)"><title>2026.1 CCSI 110.8</title></circle>
+<circle cx="133.5" cy="45.0" r="3.5" fill="var(--b)"><title>2026.2 CCSI 112.1</title></circle>
+<circle cx="178.2" cy="96.0" r="3.5" fill="var(--b)"><title>2026.3 CCSI 107</title></circle>
+<circle cx="222.9" cy="174.0" r="3.5" fill="var(--b)"><title>2026.4 CCSI 99.2</title></circle>
+<circle cx="267.6" cy="105.0" r="3.5" fill="var(--b)"><title>2026.5 CCSI 106.1</title></circle>
+<circle cx="312.4" cy="100.0" r="3.5" fill="var(--b)"><title>2026.6 CCSI 106.6</title></circle>
+<circle cx="357.1" cy="98.0" r="3.5" fill="var(--b)"><title>2026.7 CCSI 106.8</title></circle>
+<circle cx="401.8" cy="121.0" r="3.5" fill="var(--b)"><title>2026.8 CCSI 104.5</title></circle>
+<circle cx="446.5" cy="100.0" r="3.5" fill="var(--b)"><title>2026.9 CCSI 106.6</title></circle>
+<circle cx="491.3" cy="112.0" r="3.5" fill="var(--b)"><title>2026.10 CCSI 105.4</title></circle>
 <circle cx="536.0" cy="135.0" r="3.5" fill="var(--b)"><title>2026.11 CCSI 103.1</title></circle>
 <text class="lbl" x="544.0" y="139.0">CCSI 103.1</text>
 </svg>
@@ -347,14 +357,34 @@ svg .lbl{fill:var(--fg);font-weight:700}
 <div class="ch">
 <!--AUTO:cpi-->
 <h3>소비자물가 상승률 추이 (%)</h3>
-<p class="cap">전년동월비</p>
-<svg viewBox="0 0 600 230" width="100%" role="img" aria-label="7월 2.8, 8월 3.1, 9월 2.9, 10월 2.8, 11월 2.7">
-<line class="ax" x1="40" y1="190" x2="580" y2="190"/><line class="ax" x1="40" y1="137" x2="580" y2="137"/><line class="ax" x1="40" y1="83" x2="580" y2="83"/>
-<text x="4" y="194">2.0</text><text x="4" y="141">2.5</text><text x="4" y="87">3.0</text>
-<polyline points="60,105 180,73 300,94 420,105 540,115" fill="none" stroke="var(--b)" stroke-width="2"/>
-<circle cx="60" cy="105" r="5" fill="var(--b)"><title>7월 2.8%</title></circle><circle cx="180" cy="73" r="5" fill="var(--b)"><title>8월 3.1%</title></circle><circle cx="300" cy="94" r="5" fill="var(--b)"><title>9월 2.9%</title></circle><circle cx="420" cy="105" r="5" fill="var(--b)"><title>10월 2.8%</title></circle><circle cx="540" cy="115" r="5" fill="var(--b)"><title>11월 2.7%</title></circle>
-<text class="lbl" x="168" y="62">3.1</text><text class="lbl" x="530" y="140">2.7</text>
-<text x="50" y="215">7월</text><text x="170" y="215">8월</text><text x="290" y="215">9월</text><text x="410" y="215">10월</text><text x="530" y="215">11월</text>
+<p class="cap">전년동월비, 소비자물가지수(2020=100)로 계산</p>
+<svg viewBox="0 0 640 250" width="100%" role="img" aria-label="소비자물가 상승률 월별">
+<line class="ax" x1="44" x2="536" y1="216.0" y2="216.0"/><text x="38" y="220.0" text-anchor="end">1.5</text>
+<line class="ax" x1="44" x2="536" y1="166.0" y2="166.0"/><text x="38" y="170.0" text-anchor="end">2.0</text>
+<line class="ax" x1="44" x2="536" y1="116.0" y2="116.0"/><text x="38" y="120.0" text-anchor="end">2.5</text>
+<line class="ax" x1="44" x2="536" y1="66.0" y2="66.0"/><text x="38" y="70.0" text-anchor="end">3.0</text>
+<line class="ax" x1="44" x2="536" y1="16.0" y2="16.0"/><text x="38" y="20.0" text-anchor="end">3.5</text>
+<text x="44.0" y="240" text-anchor="middle">12월</text>
+<text x="133.5" y="240" text-anchor="middle">2월</text>
+<text x="222.9" y="240" text-anchor="middle">4월</text>
+<text x="312.4" y="240" text-anchor="middle">6월</text>
+<text x="401.8" y="240" text-anchor="middle">8월</text>
+<text x="491.3" y="240" text-anchor="middle">10월</text>
+<text x="536.0" y="240" text-anchor="middle">11월</text>
+<polyline points="44.0,136.0 88.7,166.0 133.5,166.0 178.2,146.0 222.9,106.0 267.6,56.0 312.4,46.0 357.1,86.0 401.8,56.0 446.5,76.0 491.3,86.0 536.0,96.0" fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="44.0" cy="136.0" r="3.5" fill="var(--b)"><title>2025.12 물가 2.3%</title></circle>
+<circle cx="88.7" cy="166.0" r="3.5" fill="var(--b)"><title>2026.1 물가 2.0%</title></circle>
+<circle cx="133.5" cy="166.0" r="3.5" fill="var(--b)"><title>2026.2 물가 2.0%</title></circle>
+<circle cx="178.2" cy="146.0" r="3.5" fill="var(--b)"><title>2026.3 물가 2.2%</title></circle>
+<circle cx="222.9" cy="106.0" r="3.5" fill="var(--b)"><title>2026.4 물가 2.6%</title></circle>
+<circle cx="267.6" cy="56.0" r="3.5" fill="var(--b)"><title>2026.5 물가 3.1%</title></circle>
+<circle cx="312.4" cy="46.0" r="3.5" fill="var(--b)"><title>2026.6 물가 3.2%</title></circle>
+<circle cx="357.1" cy="86.0" r="3.5" fill="var(--b)"><title>2026.7 물가 2.8%</title></circle>
+<circle cx="401.8" cy="56.0" r="3.5" fill="var(--b)"><title>2026.8 물가 3.1%</title></circle>
+<circle cx="446.5" cy="76.0" r="3.5" fill="var(--b)"><title>2026.9 물가 2.9%</title></circle>
+<circle cx="491.3" cy="86.0" r="3.5" fill="var(--b)"><title>2026.10 물가 2.8%</title></circle>
+<circle cx="536.0" cy="96.0" r="3.5" fill="var(--b)"><title>2026.11 물가 2.7%</title></circle>
+<text class="lbl" x="544.0" y="100.0">물가 2.7%</text>
 </svg>
 <!--/AUTO:cpi-->
 </div>
