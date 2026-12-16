@@ -17,7 +17,7 @@ const lab = (t) => {
 };
 const ym = (t) => (/^\d{6}$/.test(t) ? `${t.slice(0, 4)}.${Number(t.slice(4))}` : /^\d{4}Q\d$/.test(t) ? `${t.slice(0, 4)}년 ${t.slice(5)}분기` : t);
 
-export function lineChart({ series, w = 640, h = 250, lo, hi, ticks, fmt = (v) => v, aria, step = [] }) {
+export function lineChart({ series, w = 640, h = 250, lo, hi, ticks, fmt = (v) => v, aria, fillBetween = false }) {
   // series: [{data:[{t,v}], color:'var(--a)', label:'...', step:false}]
   const l = 44, r = 104, t = 16, b = 34;
   const labels = [...new Set(series.flatMap((se) => se.data.map((d) => d.t)))].sort();
@@ -29,6 +29,12 @@ export function lineChart({ series, w = 640, h = 250, lo, hi, ticks, fmt = (v) =
   labels.forEach((tt, i) => {
     if (i % Math.max(1, Math.ceil(N / 6)) === 0 || i === N - 1) s.push(`<text x="${X(i).toFixed(1)}" y="${h - 10}" text-anchor="middle">${lab(tt)}</text>`);
   });
+  if (fillBetween && series.length >= 2) {
+    const A = series[0].data.filter((d) => labels.includes(d.t)), B = series[1].data.filter((d) => labels.includes(d.t));
+    const pa = A.map((d) => `${X(labels.indexOf(d.t)).toFixed(1)},${Y(d.v).toFixed(1)}`);
+    const pb = B.slice().reverse().map((d) => `${X(labels.indexOf(d.t)).toFixed(1)},${Y(d.v).toFixed(1)}`);
+    s.push(`<polygon points="${pa.concat(pb).join(' ')}" fill="var(--a)" opacity=".12"/>`);
+  }
   const ends = [];
   for (const se of series) {
     const idx = (tt) => labels.indexOf(tt);
@@ -81,7 +87,7 @@ export function render(d) {
     const k4 = (arr) => (arr.slice(-4).reduce((p, x) => p * (1 + x.v / 100), 1) - 1) * 100;
     blocks['ecos-gdp'] = `<h3>실질GDP와 민간소비, 누적 흐름 (${ym(base)}=100)</h3>
 <p class="cap">계절조정 전기 대비 증가율을 이어 붙인 지수</p>
-${lineChart({ series: [{ data: gi, color: 'var(--a)', label: '실질GDP' }, { data: ci, color: 'var(--b)', label: '민간소비' }], ...R, aria: '실질GDP와 민간소비 누적 지수' })}
+${lineChart({ series: [{ data: gi, color: 'var(--a)', label: '실질GDP' }, { data: ci, color: 'var(--b)', label: '민간소비' }], ...R, fillBetween: true, aria: '실질GDP와 민간소비 누적 지수' })}
 <div class="big"><div><b>${sgn(k4(g))}%</b>실질GDP, 최근 4개 분기 누적</div><div><b>${sgn(k4(c))}%</b>민간소비, 같은 기간</div></div>
 <p class="note">${ym(g.at(-1).t)} 전기 대비: 실질GDP ${sgn(g.at(-1).v)}%, 민간소비 ${sgn(c.at(-1).v)}%</p>`;
   }
@@ -110,6 +116,37 @@ ${lineChart({ series: [{ data: E.ccsi.data, color: 'var(--b)', label: 'CCSI', re
       blocks['cpi'] = `<h3>소비자물가 상승률 추이 (%)</h3>
 <p class="cap">전년동월비, 소비자물가지수(2020=100)로 계산</p>
 ${lineChart({ series: [{ data: y, color: 'var(--b)', label: '물가', tip: (v) => v.toFixed(1) + '%' }], ...R, fmt: (v) => v.toFixed(1), aria: '소비자물가 상승률 월별' })}`;
+    }
+  }
+  const H = d.kosis?.household?.rows;
+  if (H && H.length) {
+    const ts = [...new Set(H.map((r) => r.t))].sort();
+    const t1 = ts.at(-1), t0 = String(Number(t1.slice(0, 4)) - 1) + t1.slice(4);
+    const get = (c1, c2, t) => H.find((r) => r.c1 === c1 && r.c2 === c2 && r.t === t)?.v;
+    const ch = (c1, c2) => { const a = get(c1, c2, t0), b = get(c1, c2, t1); return a && b ? (b / a - 1) * 100 : null; };
+    const qn = `${t1.slice(0, 4)}년 ${Number(t1.slice(4))}분기`;
+    if (ts.includes(t0)) {
+      const hero = [
+        ['처분가능소득', ch('전체평균', '처분가능소득'), '가구 평균'],
+        ['하위 20% 소득', ch('1분위', '소득'), '1분위 가구'],
+        ['이자비용', ch('전체평균', '이자비용'), '가구 평균'],
+        ['흑자액', ch('전체평균', '흑자액'), '소득 − 지출, 가구 평균'],
+      ].filter((x) => x[1] != null);
+      blocks['hero-hh'] = hero.map(([n, v, sub]) => `<div class="hn"><span class="hl">${n}</span><b>${sgn(v)}%</b><span class="hs">${sub}</span></div>`).join('\n')
+        + `\n<p class="hsrc">국가데이터처 KOSIS 「가계동향조사」 ${qn}, 전년동기비</p>`;
+      const Q = ['1분위', '2분위', '3분위', '4분위', '5분위'];
+      const rowsFor = (c2) => Q.map((q) => [q, ch(q, c2)]).filter((x) => x[1] != null);
+      const scale = (c2s) => Math.max(5, Math.ceil(Math.max(...c2s.flatMap((c) => rowsFor(c).map((x) => Math.abs(x[1])))) / 5) * 5);
+      const bar = (q, v, M) => {
+        const w = (Math.abs(v) / M) * 100;
+        return `<span class="lb">${q === '1분위' ? '1분위 (하위)' : q === '5분위' ? '5분위 (상위)' : q}</span>`
+          + (v < 0 ? `<div class="ng"><span class="val">${sgn(v)}%</span><div class="bar fb" style="width:${w.toFixed(1)}%" title="${q} ${sgn(v)}%"></div></div><div class="ps"></div>`
+                   : `<div class="ng"></div><div class="ps"><div class="bar fb" style="width:${w.toFixed(1)}%" title="${q} ${sgn(v)}%"></div><span class="val">${sgn(v)}%</span></div>`);
+      };
+      const M1 = scale(['소득', '처분가능소득']), M2 = scale(['이자비용']);
+      const panel = (title, c2, M) => `<div class="qp"><h3>${title}</h3><p class="cap">축 ±${M}%</p><div class="dvs">${rowsFor(c2).map(([q, v]) => bar(q, v, M)).join('\n')}</div></div>`;
+      blocks['kosis-quint'] = `<p class="sub">${qn}, 가구당 월평균 금액의 전년동기 대비 증감률(%)</p>
+<div class="three">${panel('소득', '소득', M1)}${panel('처분가능소득', '처분가능소득', M1)}${panel('이자비용', '이자비용', M2)}</div>`;
     }
   }
   const kn = Object.keys(d.kosis || {}).length;

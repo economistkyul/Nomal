@@ -31,3 +31,12 @@ test('그리기와 끼워 넣기', () => {
   assert.match(html, /원자료 자동 갱신/);
   assert.doesNotMatch(html, /old/);
 });
+test('KOSIS 분위별 계산', () => {
+  const rows = [];
+  for (const [c1, a, b] of [['전체평균', 100, 98.3], ['1분위', 100, 97.3], ['2분위', 100, 101], ['3분위', 100, 100], ['4분위', 100, 100], ['5분위', 100, 101.4]])
+    for (const c2 of ['소득', '처분가능소득', '이자비용', '흑자액']) rows.push({ c1, c2, item: '전체가구', t: '202503', v: a }, { c1, c2, item: '전체가구', t: '202603', v: b });
+  const b = render({ fetchedAt: '2026-12-16T00:00:00Z', ecos: {}, kosis: { household: { rows } } });
+  assert.match(b['hero-hh'], /−2\.7%/);
+  assert.match(b['kosis-quint'], /2026년 3분기/);
+  assert.match(b['kosis-quint'], /5분위 \(상위\)/);
+});

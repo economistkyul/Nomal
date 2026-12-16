@@ -15,9 +15,4 @@ export const KOSIS_TABLES = {
     keepItem: /^전체가구$/,
     keepC2: /^(소득|근로소득|사업소득|이전소득|처분가능소득|비소비지출|이자비용|소비지출|흑자액|흑자율|평균소비성향)$/,
   },
-  employment: {
-    search: '연령별 경제활동인구', prdSe: 'M', n: 13,
-    keepItem: /고용률|취업자/,
-    keepC2: /.*/,
-  },
 };
