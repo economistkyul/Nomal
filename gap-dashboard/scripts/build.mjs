@@ -170,24 +170,27 @@ ${lineChart({ series: [{ data: y, color: 'var(--b)', label: '물가', tip: (v) =
   if (E.cpi && H && H.length) {
     const ts = [...new Set(H.map((r) => r.t))].sort();
     const t1 = ts.at(-1);
-    const q = Number(t1.slice(4));
-    const BASE_Y = Number(t1.slice(0, 4)) - 3;
-    const t0 = `${BASE_Y}${String(q).padStart(2, '0')}`;
-    const qAvg = (y, qq) => {
+    const shift = (t, k) => { const n = Number(t.slice(0, 4)) * 4 + Number(t.slice(4)) - 1 + k; return `${Math.floor(n / 4)}${String((n % 4) + 1).padStart(2, '0')}`; };
+    const last4 = [-3, -2, -1, 0].map((k) => shift(t1, k));
+    const base4 = last4.map((t) => shift(t, -12));
+    const t0 = base4[0];
+    const qAvg = (t) => {
+      const y = t.slice(0, 4), qq = Number(t.slice(4));
       const ms = [1, 2, 3].map((k) => `${y}${String((qq - 1) * 3 + k).padStart(2, '0')}`);
       const vs = ms.map((m) => E.cpi.data.find((d2) => d2.t === m)?.v).filter((v) => v != null);
       return vs.length === 3 ? vs.reduce((x, y2) => x + y2, 0) / 3 : null;
     };
-    const p0 = qAvg(BASE_Y, q), p1 = qAvg(Number(t1.slice(0, 4)), q);
+    const mean = (arr) => (arr.every((v) => v != null) ? arr.reduce((x, y2) => x + y2, 0) / arr.length : null);
+    const p0 = mean(base4.map(qAvg)), p1 = mean(last4.map(qAvg));
     const get = (c1, c2, t) => H.find((r) => r.c1 === c1 && r.c2 === c2 && r.t === t)?.v;
     const P = p0 && p1 ? (p1 / p0 - 1) * 100 : null;
     const calc = (c1) => {
-      const g = (k, t) => get(c1, k, t);
-      if (['근로소득', '사업소득', '재산소득', '공적이전소득'].some((k) => g(k, t0) == null || g(k, t1) == null)) return null;
-      const mk = (t) => g('근로소득', t) + g('사업소득', t) + g('재산소득', t);
-      const M0 = mk(t0), M1 = mk(t1);
+      const g4 = (k, list) => mean(list.map((t) => get(c1, k, t)));
+      if (['근로소득', '사업소득', '재산소득', '공적이전소득'].some((k) => g4(k, base4) == null || g4(k, last4) == null)) return null;
+      const mk = (list) => g4('근로소득', list) + g4('사업소득', list) + g4('재산소득', list);
+      const M0 = mk(base4), M1 = mk(last4);
       const m = (M1 / M0 - 1) * 100;
-      const pubW = g('공적이전소득', t1) - g('공적이전소득', t0);
+      const pubW = g4('공적이전소득', last4) - g4('공적이전소득', base4);
       return { m, gap: m - P, shortW: M0 * P / 100 - (M1 - M0), pubW, pubPct: (pubW / M0) * 100 };
     };
     const groups = [['하위 20%', '1분위'], ['2분위', '2분위'], ['3분위', '3분위'], ['4분위', '4분위'], ['상위 20%', '5분위']]
@@ -196,6 +199,8 @@ ${lineChart({ series: [{ data: y, color: 'var(--b)', label: '물가', tip: (v) =
     if (P != null && low) {
       const man = (w) => `${(Math.abs(w) / 10000).toFixed(1)}만원`;
       const qn = (t) => `${t.slice(0, 4)}년 ${Number(t.slice(4))}분기`;
+      const qs = (t) => `${t.slice(2, 4)}.${Number(t.slice(4))}Q`;
+      const per = (l) => `${qs(l[0])}~${qs(l[3])}`;
       const lo = Math.floor(Math.min(0, ...groups.map(([, g]) => g.m)) / 5) * 5 - 5;
       const hi = Math.ceil(Math.max(P, ...groups.map(([, g]) => g.m + Math.max(0, g.pubPct))) / 5) * 5 + 5;
       const X = (v) => ((v - lo) / (hi - lo)) * 100;
@@ -208,7 +213,7 @@ ${box(0, g.m, 'gm', `근로·사업·재산 ${sgn(g.m)}%`)}
 <span class="gv${g.gap < 0 ? ' n' : ''}">${sgn(g.gap)}%p</span>
 <span></span><span class="sd">근로·사업·재산 ${sgn(g.m)}% · ${g.gap < 0 ? `물가만큼 늘었을 때보다 월 ${man(g.shortW)} 적음` : `물가보다 월 ${man(g.shortW)} 더 늘어남`} · 공적이전 월 ${g.pubW >= 0 ? '+' : '−'}${man(g.pubW)}</span><span></span>`).join('\n');
       blocks['cum'] = `<div class="cumk">
-<div class="ck x"><span>소비자물가 누적 (3년)</span><b>${sgn(P)}%</b><em>${qn(t0)} → ${qn(t1)}</em></div>
+<div class="ck x"><span>소비자물가 누적 (3년)</span><b>${sgn(P)}%</b><em>${per(base4)} 평균 → ${per(last4)} 평균</em></div>
 <div class="ck"><span>하위 20% 근로·사업·재산소득</span><b>${sgn(low.m)}%</b><em>물가와 차이 ${sgn(low.gap)}%p</em></div>
 <div class="ck g"><span>물가만큼 늘었을 때와 차이 (하위 20%)</span><b>${low.shortW > 0 ? '−' : '+'}${man(low.shortW)}</b><em>가구당 한 달</em></div>
 <div class="ck f"><span>같은 기간 공적이전소득 증가 (하위 20%)</span><b>${low.pubW >= 0 ? '+' : '−'}${man(low.pubW)}</b><em>가구당 한 달</em></div>
@@ -217,8 +222,8 @@ ${box(0, g.m, 'gm', `근로·사업·재산 ${sgn(g.m)}%`)}
 <div class="gbars">
 ${rows}
 </div>
-<p class="sum">${qn(t0)} 이후 3년간 하위 20% 가구의 근로·사업·재산소득은 ${sgn(low.m)}%로 물가 누적 상승률(${sgn(P)}%)${low.gap < 0 ? `보다 ${Math.abs(low.gap).toFixed(1)}%p 낮았고, 물가만큼 늘었을 때보다 가구당 월 ${man(low.shortW)} 적습니다` : `보다 ${low.gap.toFixed(1)}%p 높았습니다`}. 같은 기간 공적이전소득은 월 ${man(low.pubW)} ${low.pubW >= 0 ? '늘었습니다' : '줄었습니다'}.</p>
-<p class="note">같은 분기끼리 비교(가구당 월평균, 명목). 막대 비율은 기준 시점 근로·사업·재산소득 대비. 빗금은 공적이전소득 증가분을 같은 기준으로 환산한 것. 공적이전소득에는 공적연금·기초연금·각종 수당이 함께 들어 있으며, 이 통계표에는 세부 항목이 따로 공표되지 않음. 분위는 시점마다 새로 나눈 가구 집단</p>`;
+<p class="sum">최근 4분기(${per(last4)}) 평균을 3년 전 4분기(${per(base4)}) 평균과 비교하면, 하위 20% 가구의 근로·사업·재산소득은 ${sgn(low.m)}%로 물가 누적 상승률(${sgn(P)}%)${low.gap < 0 ? `보다 ${Math.abs(low.gap).toFixed(1)}%p 낮았고, 물가만큼 늘었을 때보다 가구당 월 ${man(low.shortW)} 적습니다` : `보다 ${low.gap.toFixed(1)}%p 높았습니다`}. 같은 기간 공적이전소득은 월 ${man(low.pubW)} ${low.pubW >= 0 ? '늘었습니다' : '줄었습니다'}.</p>
+<p class="note">최근 4분기 평균과 3년 전 4분기 평균 비교(한 분기 표본 변동과 계절 영향 완화, 가구당 월평균, 명목). 물가도 같은 12개월씩 평균. 막대 비율은 기준 시점 근로·사업·재산소득 대비. 빗금은 공적이전소득 증가분을 같은 기준으로 환산한 것. 공적이전소득에는 공적연금·기초연금·각종 수당이 함께 들어 있으며, 이 통계표에는 세부 항목이 따로 공표되지 않음. 분위는 시점마다 새로 나눈 가구 집단</p>`;
     }
   }
   const kn = Object.keys(d.kosis || {}).length;

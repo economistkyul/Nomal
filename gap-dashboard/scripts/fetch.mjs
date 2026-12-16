@@ -61,10 +61,12 @@ async function kosis() {
           rows = got;
           // 누적 비교의 기준 시점(예: 2020년 각 분기)을 따로 받아 붙인다
           if (t.baseYear) {
-            const bUrl = dUrl.replace(`&newEstPrdCnt=${t.n}`, `&startPrdDe=${t.baseYear}01&endPrdDe=${t.baseYear}04`);
+            // 최신 연도 Y 기준 Y-4년~Y-3년 전 분기를 받는다(3년 전 4분기 평균 비교용)
+            const Y = Math.max(...got.map((r) => Number(String(r.PRD_DE).slice(0, 4))).filter(Number.isFinite));
+            const bUrl = dUrl.replace(`&newEstPrdCnt=${t.n}`, `&startPrdDe=${Y - 4}01&endPrdDe=${Y - 3}04`);
             const base = await getJson(bUrl);
             if (Array.isArray(base)) rows = rows.concat(base);
-            else log.push(`KOSIS ${id}: 기준연도 ${t.baseYear} 받기 실패(${base?.errMsg || '응답 형식 이상'})`);
+            else log.push(`KOSIS ${id}: 기준 연도 받기 실패(${base?.errMsg || '응답 형식 이상'})`);
           }
         } else lastErr = got?.errMsg || '응답 형식 이상';
       }
