@@ -12,47 +12,54 @@ const sgn = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + f1(Math.abs(x));
 const sgn2 = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + (Math.round(Math.abs(x) * 100) / 100).toFixed(2);
 const lab = (t) => {
   if (/^\d{4}Q\d$/.test(t)) return `${t.slice(2, 4)}.${t.slice(5)}Q`;
-  if (/^\d{6}$/.test(t)) return `${Number(t.slice(4))}월`;
+  if (/^\d{6}$/.test(t)) return `${t.slice(2, 4)}.${Number(t.slice(4))}`;
   return t;
 };
 const ym = (t) => (/^\d{6}$/.test(t) ? `${t.slice(0, 4)}.${Number(t.slice(4))}` : /^\d{4}Q\d$/.test(t) ? `${t.slice(0, 4)}년 ${t.slice(5)}분기` : t);
 
-export function lineChart({ series, w = 640, h = 250, lo, hi, ticks, fmt = (v) => v, aria, fillBetween = false }) {
-  // series: [{data:[{t,v}], color:'var(--a)', label:'...', step:false}]
-  const l = 44, r = 104, t = 16, b = 34;
+export function lineChart({ series, w = 600, h = 320, lo, hi, ticks, fmt = (v) => v, aria, fillBetween = false }) {
+  // 휴대폰에서도 읽히도록 글자·선을 크게, 마지막 값은 선 끝에 큰 숫자로
+  const l = 52, r = 150, t = 24, b = 40;
   const labels = [...new Set(series.flatMap((se) => se.data.map((d) => d.t)))].sort();
   const N = labels.length;
   const X = (i) => l + (N > 1 ? (i * (w - l - r)) / (N - 1) : 0);
   const Y = (v) => t + ((hi - v) * (h - t - b)) / (hi - lo);
-  const s = [`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${aria}">`];
-  for (const v of ticks) s.push(`<line class="ax" x1="${l}" x2="${w - r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text x="${l - 6}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${fmt(v)}</text>`);
+  const s = [`<svg class="lc" viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${aria}">`];
+  for (const v of ticks) s.push(`<line class="ax" x1="${l}" x2="${w - r + 10}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text x="${l - 8}" y="${(Y(v) + 6).toFixed(1)}" text-anchor="end">${fmt(v)}</text>`);
+  const every = Math.max(1, Math.ceil((N - 1) / 3));
   labels.forEach((tt, i) => {
-    if (i % Math.max(1, Math.ceil(N / 6)) === 0 || i === N - 1) s.push(`<text x="${X(i).toFixed(1)}" y="${h - 10}" text-anchor="middle">${lab(tt)}</text>`);
+    if ((i % every === 0 && N - 1 - i >= every / 2) || i === N - 1) s.push(`<text x="${X(i).toFixed(1)}" y="${h - 10}" text-anchor="middle">${lab(tt)}</text>`);
   });
   if (fillBetween && series.length >= 2) {
-    const A = series[0].data.filter((d) => labels.includes(d.t)), B = series[1].data.filter((d) => labels.includes(d.t));
+    const A = series[0].data, B = series[1].data;
     const pa = A.map((d) => `${X(labels.indexOf(d.t)).toFixed(1)},${Y(d.v).toFixed(1)}`);
     const pb = B.slice().reverse().map((d) => `${X(labels.indexOf(d.t)).toFixed(1)},${Y(d.v).toFixed(1)}`);
-    s.push(`<polygon points="${pa.concat(pb).join(' ')}" fill="var(--a)" opacity=".12"/>`);
+    s.push(`<polygon points="${pa.concat(pb).join(' ')}" fill="var(--a)" opacity=".13"/>`);
   }
   const ends = [];
   for (const se of series) {
     const idx = (tt) => labels.indexOf(tt);
+    if (se.ref != null) s.push(`<line x1="${l}" x2="${w - r + 10}" y1="${Y(se.ref).toFixed(1)}" y2="${Y(se.ref).toFixed(1)}" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="6 5" opacity=".5"/><text x="${l + 4}" y="${(Y(se.ref) - 8).toFixed(1)}">${se.refLabel || se.ref}</text>`);
     const pts = [];
     se.data.forEach((d, k) => {
-      const i = idx(d.t); if (i < 0) return;
+      const i = idx(d.t);
       if (se.step && k > 0) pts.push(`${X(i).toFixed(1)},${Y(se.data[k - 1].v).toFixed(1)}`);
       pts.push(`${X(i).toFixed(1)},${Y(d.v).toFixed(1)}`);
     });
-    if (se.ref != null) s.push(`<line x1="${l}" x2="${w - r}" y1="${Y(se.ref).toFixed(1)}" y2="${Y(se.ref).toFixed(1)}" stroke="var(--muted)" stroke-dasharray="4 4"/>`);
-    s.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${se.color}" stroke-width="2.5" stroke-linejoin="round"/>`);
-    se.data.forEach((d) => { const i = idx(d.t); if (i >= 0) s.push(`<circle cx="${X(i).toFixed(1)}" cy="${Y(d.v).toFixed(1)}" r="3.5" fill="${se.color}"><title>${ym(d.t)} ${se.label} ${se.tip ? se.tip(d.v) : d.v}</title></circle>`); });
+    s.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${se.color}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`);
+    se.data.forEach((d, k) => {
+      const i = idx(d.t), last = k === se.data.length - 1;
+      s.push(`<circle cx="${X(i).toFixed(1)}" cy="${Y(d.v).toFixed(1)}" r="${last ? 8 : 9}" fill="${last ? se.color : 'transparent'}"${last ? ' stroke="var(--card)" stroke-width="3"' : ''}><title>${ym(d.t)} ${se.label} ${se.tip ? se.tip(d.v) : d.v}</title></circle>`);
+    });
     const last = se.data.at(-1);
-    ends.push({ x: X(idx(last.t)) + 8, y: Y(last.v) + 4, txt: `${se.label} ${se.tip ? se.tip(last.v) : last.v}` });
+    ends.push({ x: X(idx(last.t)) + 16, y: Y(last.v), v: se.tip ? se.tip(last.v) : String(last.v), name: se.label, color: se.color });
   }
   ends.sort((a, b2) => a.y - b2.y);
-  for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 15) ends[k].y = ends[k - 1].y + 15;
-  for (const e of ends) s.push(`<text class="lbl" x="${e.x.toFixed(1)}" y="${e.y.toFixed(1)}">${e.txt}</text>`);
+  for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 48) ends[k].y = ends[k - 1].y + 48;
+  for (const e of ends) {
+    s.push(`<text class="ev" x="${e.x.toFixed(1)}" y="${(e.y + 4).toFixed(1)}">${e.v}</text>`);
+    s.push(`<text class="en" x="${e.x.toFixed(1)}" y="${(e.y + 24).toFixed(1)}"><tspan fill="${e.color}">●</tspan> ${e.name}</text>`);
+  }
   s.push('</svg>');
   return s.join('\n');
 }
@@ -97,7 +104,7 @@ ${lineChart({ series: [{ data: gi, color: 'var(--a)', label: '실질GDP' }, { da
     const pct = (v) => `${v}%`;
     blocks['ecos-rate'] = `<h3>기준금리와 신규 주택담보대출 금리</h3>
 <p class="cap">월별, 예금은행 신규취급액 가중평균. 주담대는 공표 시차로 한두 달 늦습니다</p>
-${lineChart({ series: [{ data: E.base.data, color: 'var(--a)', label: '기준', step: true, tip: pct }, { data: E.mort.data, color: 'var(--b)', label: '주담대', tip: pct }], ...R, fmt: (v) => v + '%', aria: '기준금리와 신규 주담대 금리' })}
+${lineChart({ series: [{ data: E.base.data, color: 'var(--a)', label: '기준금리', step: true, tip: pct }, { data: E.mort.data, color: 'var(--b)', label: '주담대', tip: pct }], ...R, fmt: (v) => v + '%', aria: '기준금리와 신규 주담대 금리' })}
 <div class="big"><div><b>${sgn2(b1.v - b0.v)}%p</b>기준금리, ${ym(b0.t)}~${ym(b1.t)}</div><div><b>${sgn2(m1.v - m0.v)}%p</b>신규 주담대, ${ym(m0.t)}~${ym(m1.t)}</div></div>`;
     blocks['kpi-rate'] = `<div style="font-size:13px;color:var(--muted)">한국은행 기준금리</div>
 <div style="font-size:36px;font-weight:800;line-height:1.15">${b1.v.toFixed(2)}%</div>
@@ -107,7 +114,7 @@ ${lineChart({ series: [{ data: E.base.data, color: 'var(--a)', label: '기준', 
     const R = rangeOf([E.ccsi.data, [{ v: 100 }]], 2, 5);
     blocks['ccsi'] = `<h3>소비자심리지수 (CCSI)</h3>
 <p class="cap">월별. 점선 100보다 크면 과거 평균보다 낙관적</p>
-${lineChart({ series: [{ data: E.ccsi.data, color: 'var(--b)', label: 'CCSI', ref: 100 }], ...R, aria: '소비자심리지수 월별' })}`;
+${lineChart({ series: [{ data: E.ccsi.data, color: 'var(--b)', label: '심리지수', ref: 100, refLabel: '100 = 과거 평균' }], ...R, aria: '소비자심리지수 월별' })}`;
   }
   if (E.cpi) {
     const y = yoy(E.cpi.data).slice(-12);
