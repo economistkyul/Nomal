@@ -5,14 +5,14 @@ export const ECOS_SERIES = {
   base: { stat: '722Y001', cycle: 'M', item: '0101000',    name: '한국은행 기준금리', unit: '%', n: 12 },
   mort: { stat: '121Y006', cycle: 'M', item: 'BECBLA0302', name: '주택담보대출 금리(신규취급)', unit: '%', n: 12 },
   ccsi: { stat: '511Y002', cycle: 'M', item: 'FME', item2: '99988', name: '소비자심리지수', unit: '', n: 12 },
-  cpi:  { stat: '901Y009', cycle: 'M', item: '0',          name: '소비자물가지수(2020=100)', unit: '', n: 84 },
+  cpi:  { stat: '901Y009', cycle: 'M', item: '0',          name: '소비자물가지수(2020=100)', unit: '', n: 96 },
 };
 
 // KOSIS는 통계표 이름으로 검색해 표 ID를 찾고, 행 이름으로 값을 고른다(코드가 바뀌어도 견디도록).
 export const KOSIS_TABLES = {
   household: {
-    search: '소득5분위별 가구당 가계수지 (전국,1인이상)', prdSe: 'Q', n: 9, baseYear: '2020',
+    search: '소득5분위별 가구당 가계수지 (전국,1인이상)', prdSe: 'Q', n: 9, baseYear: '2019',
     keepItem: /^전체가구$/,
-    keepC2: /^(소득|근로소득|사업소득|이전소득|처분가능소득|비소비지출|이자비용|소비지출|흑자액|흑자율|평균소비성향)$/,
+    keepC2: /^(소득|경상소득|비경상소득|근로소득|사업소득|재산소득|이전소득|공적이전소득|사적이전소득|처분가능소득|비소비지출|이자비용|소비지출|흑자액|흑자율|평균소비성향)$/,
   },
 };
