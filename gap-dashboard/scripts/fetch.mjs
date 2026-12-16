@@ -57,7 +57,16 @@ async function kosis() {
         const objs = Array.from({ length: depth }, (_, i) => `&objL${i + 1}=ALL`).join('');
         const dUrl = `https://kosis.kr/openapi/Param/statisticsParameterData.do?method=getList&apiKey=${encodeURIComponent(KOSIS_KEY)}&orgId=${tbl.ORG_ID}&tblId=${tbl.TBL_ID}&itmId=ALL${objs}&prdSe=${t.prdSe}&newEstPrdCnt=${t.n}&format=json&jsonVD=Y`;
         const got = await getJson(dUrl);
-        if (Array.isArray(got)) rows = got; else lastErr = got?.errMsg || '응답 형식 이상';
+        if (Array.isArray(got)) {
+          rows = got;
+          // 누적 비교의 기준 시점(예: 2020년 각 분기)을 따로 받아 붙인다
+          if (t.baseYear) {
+            const bUrl = dUrl.replace(`&newEstPrdCnt=${t.n}`, `&startPrdDe=${t.baseYear}01&endPrdDe=${t.baseYear}04`);
+            const base = await getJson(bUrl);
+            if (Array.isArray(base)) rows = rows.concat(base);
+            else log.push(`KOSIS ${id}: 기준연도 ${t.baseYear} 받기 실패(${base?.errMsg || '응답 형식 이상'})`);
+          }
+        } else lastErr = got?.errMsg || '응답 형식 이상';
       }
       if (!Array.isArray(rows)) throw new Error(lastErr);
       const clean = (x) => String(x || '').replace(/[\s\u3000_]/g, '');
