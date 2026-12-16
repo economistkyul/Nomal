@@ -156,6 +156,44 @@ ${lineChart({ series: [{ data: y, color: 'var(--b)', label: '물가', tip: (v) =
 <div class="three">${panel('소득', '소득', M1)}${panel('처분가능소득', '처분가능소득', M1)}${panel('이자비용', '이자비용', M2)}</div>`;
     }
   }
+
+  // 누적 물가와 가계 소득: 2020년 같은 분기 → 최신 분기
+  if (E.cpi && H && H.length) {
+    const ts = [...new Set(H.map((r) => r.t))].sort();
+    const t1 = ts.at(-1);
+    const q = Number(t1.slice(4));
+    const t0 = `2020${String(q).padStart(2, '0')}`;
+    const qAvg = (y, qq) => {
+      const ms = [1, 2, 3].map((k) => `${y}${String((qq - 1) * 3 + k).padStart(2, '0')}`);
+      const vs = ms.map((m) => E.cpi.data.find((d) => d.t === m)?.v).filter((v) => v != null);
+      return vs.length === 3 ? vs.reduce((a, b2) => a + b2, 0) / 3 : null;
+    };
+    const p0 = qAvg(2020, q), p1 = qAvg(Number(t1.slice(0, 4)), q);
+    const get = (c1, c2, t) => H.find((r) => r.c1 === c1 && r.c2 === c2 && r.t === t)?.v;
+    const inc = (c1) => { const a = get(c1, '소득', t0), b2 = get(c1, '소득', t1); return a && b2 ? (b2 / a - 1) * 100 : null; };
+    if (p0 && p1 && inc('전체평균') != null) {
+      const P = (p1 / p0 - 1) * 100;
+      const rows = [
+        ['소비자물가', P, 'var(--fg)', '물가'],
+        ['가구 평균 소득', inc('전체평균'), 'var(--b)', '명목'],
+        ['하위 20% 소득', inc('1분위'), 'var(--b)', '명목'],
+        ['상위 20% 소득', inc('5분위'), 'var(--b)', '명목'],
+      ].filter((x) => x[1] != null);
+      const M = Math.ceil(Math.max(...rows.map((x) => x[1])) / 5) * 5 + 5;
+      const real = (v) => ((1 + v / 100) / (1 + P / 100) - 1) * 100;
+      const yrs = Number(t1.slice(0, 4)) - 2020;
+      const qn = (t) => `${t.slice(0, 4)}년 ${Number(t.slice(4))}분기`;
+      blocks['cum'] = `<div class="cumk">
+<div class="ck x"><span>소비자물가 누적</span><b>${sgn(P)}%</b><em>${yrs}년간</em></div>
+<div class="ck"><span>가구 평균 소득 누적 (명목)</span><b>${sgn(inc('전체평균'))}%</b><em>물가 감안 ${sgn(real(inc('전체평균')))}%</em></div>
+${inc('1분위') != null ? `<div class="ck"><span>하위 20% 소득 누적 (명목)</span><b>${sgn(inc('1분위'))}%</b><em>물가 감안 ${sgn(real(inc('1분위')))}%</em></div>` : ''}
+</div>
+<div class="cbars">
+${rows.map(([n, v, c, k]) => `<span class="cl">${n}</span><div class="ct"><div class="cf" style="width:${Math.max(1, (v / M) * 100).toFixed(1)}%;background:${c}" title="${n} ${sgn(v)}%"></div><div class="cm" style="left:${((P / M) * 100).toFixed(1)}%"></div></div><span class="cv">${sgn(v)}%</span>`).join('\n')}
+</div>
+<p class="note">${qn(t0)} → ${qn(t1)}, 같은 분기끼리 비교. 세로 점선은 같은 기간 물가 누적 상승률(${sgn(P)}%)의 위치. 물가 감안 = (1+소득 증가율) ÷ (1+물가 상승률) − 1</p>`;
+    }
+  }
   const kn = Object.keys(d.kosis || {}).length;
   blocks['stamp'] = `원자료 자동 갱신: ${date} (한국은행 ECOS${d.ecosKeyType === 'sample' ? ' 공개 예시 키, 최근 10건' : ''}${kn ? ', 국가데이터처 KOSIS' : ''})`;
   return blocks;

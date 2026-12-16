@@ -115,6 +115,18 @@ svg .lbl{fill:var(--fg);font-weight:700}
 .meth{font-size:13.5px}.meth dt{font-weight:700;margin-top:10px}.meth dd{margin:2px 0 0;color:var(--muted)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.cumk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.ck{border:1px solid var(--line);border-left:6px solid var(--b);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column}
+.ck.x{border-left-color:var(--fg)}
+.ck span{font-size:13px;color:var(--muted)}
+.ck b{font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ck em{font-style:normal;font-size:13px;font-weight:700}
+.cbars{display:grid;grid-template-columns:130px 1fr 72px;gap:10px 10px;align-items:center;font-size:14px}
+.ct{position:relative;background:var(--track);height:26px;border-radius:6px}
+.cf{height:100%;border-radius:6px}
+.cm{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--fg)}
+.cv{font-weight:800;font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.cbars{grid-template-columns:96px 1fr 60px}.ck b{font-size:36px}}
 </style>
 </head>
 <body>
@@ -171,6 +183,15 @@ svg .lbl{fill:var(--fg);font-weight:700}
 </header>
 
 <main class="wrap">
+<div class="sec">
+<h2>2020년 이후 누적으로 보면: 물가와 가계 소득</h2>
+<p class="sub">해마다의 물가 상승률이 쌓인 결과와 같은 기간 가계 소득의 누적 변화</p>
+<!--AUTO:cum-->
+<p class="note">원자료 자동 갱신 전</p>
+<!--/AUTO:cum-->
+<div class="src">자료: 한국은행 ECOS 「소비자물가지수」(901Y009, 분기 평균으로 계산), 국가데이터처 KOSIS 「가계동향조사: 소득5분위별 가구당 가계수지(전국, 1인 이상)」. 매주 자동 갱신</div>
+</div>
+
 <div class="sec">
 <h2>1. 같은 기간 증감률 한 줄로 보기</h2>
 <p class="sub">2026년 3분기(국세는 1~10월 누계) 전년동기 대비 증감률(%). 가운데 선이 0%</p>
