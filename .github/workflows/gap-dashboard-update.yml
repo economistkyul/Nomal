@@ -1,0 +1,46 @@
+name: 경제지표 대시보드 원자료 갱신
+
+on:
+  schedule:
+    # 매주 월요일 08:13 (한국시간)
+    - cron: '13 23 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gap-dashboard-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: gap-dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 시험
+        run: node --test scripts/build.test.mjs
+      - name: 원자료 받기 (한국은행 ECOS, 국가데이터처 KOSIS)
+        env:
+          # 인증키는 저장소 Settings > Secrets의 값만 쓴다. 코드와 로그에는 남지 않는다.
+          ECOS_KEY: ${{ secrets.ECOS_KEY }}
+          KOSIS_KEY: ${{ secrets.KOSIS_KEY }}
+        run: node scripts/fetch.mjs
+      - name: 화면 다시 그리기
+        run: node scripts/build.mjs
+      - name: 바뀐 자료 올리기
+        run: |
+          git config user.name "gap-dashboard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json index.html
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git commit -m "경제지표 대시보드 원자료 갱신 ($(date -u +%Y-%m-%d))"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          exit 1

@@ -1,0 +1,134 @@
+// data/latest.json을 읽어 index.html의 자동 갱신 구역(<!--AUTO:이름--> ... <!--/AUTO:이름-->)을 다시 그린다.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { yoy } from './lib.mjs';
+
+const dir = path.dirname(fileURLToPath(import.meta.url));
+const root = path.join(dir, '..');
+
+const f1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
+const sgn = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + f1(Math.abs(x));
+const sgn2 = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + (Math.round(Math.abs(x) * 100) / 100).toFixed(2);
+const lab = (t) => {
+  if (/^\d{4}Q\d$/.test(t)) return `${t.slice(2, 4)}.${t.slice(5)}Q`;
+  if (/^\d{6}$/.test(t)) return `${Number(t.slice(4))}월`;
+  return t;
+};
+const ym = (t) => (/^\d{6}$/.test(t) ? `${t.slice(0, 4)}.${Number(t.slice(4))}` : /^\d{4}Q\d$/.test(t) ? `${t.slice(0, 4)}년 ${t.slice(5)}분기` : t);
+
+export function lineChart({ series, w = 640, h = 250, lo, hi, ticks, fmt = (v) => v, aria, step = [] }) {
+  // series: [{data:[{t,v}], color:'var(--a)', label:'...', step:false}]
+  const l = 44, r = 104, t = 16, b = 34;
+  const labels = [...new Set(series.flatMap((se) => se.data.map((d) => d.t)))].sort();
+  const N = labels.length;
+  const X = (i) => l + (N > 1 ? (i * (w - l - r)) / (N - 1) : 0);
+  const Y = (v) => t + ((hi - v) * (h - t - b)) / (hi - lo);
+  const s = [`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${aria}">`];
+  for (const v of ticks) s.push(`<line class="ax" x1="${l}" x2="${w - r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text x="${l - 6}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${fmt(v)}</text>`);
+  labels.forEach((tt, i) => {
+    if (i % Math.max(1, Math.ceil(N / 6)) === 0 || i === N - 1) s.push(`<text x="${X(i).toFixed(1)}" y="${h - 10}" text-anchor="middle">${lab(tt)}</text>`);
+  });
+  const ends = [];
+  for (const se of series) {
+    const idx = (tt) => labels.indexOf(tt);
+    const pts = [];
+    se.data.forEach((d, k) => {
+      const i = idx(d.t); if (i < 0) return;
+      if (se.step && k > 0) pts.push(`${X(i).toFixed(1)},${Y(se.data[k - 1].v).toFixed(1)}`);
+      pts.push(`${X(i).toFixed(1)},${Y(d.v).toFixed(1)}`);
+    });
+    if (se.ref != null) s.push(`<line x1="${l}" x2="${w - r}" y1="${Y(se.ref).toFixed(1)}" y2="${Y(se.ref).toFixed(1)}" stroke="var(--muted)" stroke-dasharray="4 4"/>`);
+    s.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${se.color}" stroke-width="2.5" stroke-linejoin="round"/>`);
+    se.data.forEach((d) => { const i = idx(d.t); if (i >= 0) s.push(`<circle cx="${X(i).toFixed(1)}" cy="${Y(d.v).toFixed(1)}" r="3.5" fill="${se.color}"><title>${ym(d.t)} ${se.label} ${se.tip ? se.tip(d.v) : d.v}</title></circle>`); });
+    const last = se.data.at(-1);
+    ends.push({ x: X(idx(last.t)) + 8, y: Y(last.v) + 4, txt: `${se.label} ${se.tip ? se.tip(last.v) : last.v}` });
+  }
+  ends.sort((a, b2) => a.y - b2.y);
+  for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 15) ends[k].y = ends[k - 1].y + 15;
+  for (const e of ends) s.push(`<text class="lbl" x="${e.x.toFixed(1)}" y="${e.y.toFixed(1)}">${e.txt}</text>`);
+  s.push('</svg>');
+  return s.join('\n');
+}
+
+function cum(data) {
+  // 전기비(%)를 이어 붙인 지수. 첫 기간 직전=100
+  let x = 100; const out = [{ t: 'base', v: 100 }];
+  for (const d of data) { x *= 1 + d.v / 100; out.push({ t: d.t, v: Math.round(x * 10) / 10 }); }
+  return out;
+}
+function prevQ(t) { const y = +t.slice(0, 4), q = +t.slice(5); return q === 1 ? `${y - 1}Q4` : `${y}Q${q - 1}`; }
+const rangeOf = (arrs, pad, stepv) => {
+  const vs = arrs.flat().map((d) => d.v);
+  const lo = Math.floor((Math.min(...vs) - pad) / stepv) * stepv;
+  const hi = Math.ceil((Math.max(...vs) + pad) / stepv) * stepv;
+  const ticks = []; for (let v = lo; v <= hi + 1e-9; v += stepv) ticks.push(Math.round(v * 100) / 100);
+  return { lo, hi, ticks };
+};
+
+export function render(d) {
+  const E = d.ecos || {};
+  const blocks = {};
+  const date = d.fetchedAt.slice(0, 10).replace(/-/g, '.');
+
+  if (E.gdp && E.cons) {
+    const n = Math.min(E.gdp.data.length, E.cons.data.length);
+    const g = E.gdp.data.slice(-n), c = E.cons.data.slice(-n);
+    const base = prevQ(g[0].t);
+    const gi = cum(g).map((x, i) => (i ? x : { t: base, v: 100 }));
+    const ci = cum(c).map((x, i) => (i ? x : { t: base, v: 100 }));
+    const R = rangeOf([gi, ci], 0.3, 1);
+    const k4 = (arr) => (arr.slice(-4).reduce((p, x) => p * (1 + x.v / 100), 1) - 1) * 100;
+    blocks['ecos-gdp'] = `<h3>실질GDP와 민간소비, 누적 흐름 (${ym(base)}=100)</h3>
+<p class="cap">계절조정 전기 대비 증가율을 이어 붙인 지수</p>
+${lineChart({ series: [{ data: gi, color: 'var(--a)', label: '실질GDP' }, { data: ci, color: 'var(--b)', label: '민간소비' }], ...R, aria: '실질GDP와 민간소비 누적 지수' })}
+<div class="big"><div><b>${sgn(k4(g))}%</b>실질GDP, 최근 4개 분기 누적</div><div><b>${sgn(k4(c))}%</b>민간소비, 같은 기간</div></div>
+<p class="note">${ym(g.at(-1).t)} 전기 대비: 실질GDP ${sgn(g.at(-1).v)}%, 민간소비 ${sgn(c.at(-1).v)}%</p>`;
+  }
+  if (E.base && E.mort) {
+    const R = rangeOf([E.base.data, E.mort.data], 0.3, 1);
+    const b0 = E.base.data[0], b1 = E.base.data.at(-1), m0 = E.mort.data[0], m1 = E.mort.data.at(-1);
+    const pct = (v) => `${v}%`;
+    blocks['ecos-rate'] = `<h3>기준금리와 신규 주택담보대출 금리</h3>
+<p class="cap">월별, 예금은행 신규취급액 가중평균. 주담대는 공표 시차로 한두 달 늦습니다</p>
+${lineChart({ series: [{ data: E.base.data, color: 'var(--a)', label: '기준', step: true, tip: pct }, { data: E.mort.data, color: 'var(--b)', label: '주담대', tip: pct }], ...R, fmt: (v) => v + '%', aria: '기준금리와 신규 주담대 금리' })}
+<div class="big"><div><b>${sgn2(b1.v - b0.v)}%p</b>기준금리, ${ym(b0.t)}~${ym(b1.t)}</div><div><b>${sgn2(m1.v - m0.v)}%p</b>신규 주담대, ${ym(m0.t)}~${ym(m1.t)}</div></div>`;
+    blocks['kpi-rate'] = `<div style="font-size:13px;color:var(--muted)">한국은행 기준금리</div>
+<div style="font-size:36px;font-weight:800;line-height:1.15">${b1.v.toFixed(2)}%</div>
+<div style="font-size:13px;color:var(--muted)">${ym(b1.t)} 기준 · ${ym(b0.t)}보다 ${sgn2(b1.v - b0.v)}%p</div>`;
+  }
+  if (E.ccsi) {
+    const R = rangeOf([E.ccsi.data, [{ v: 100 }]], 2, 5);
+    blocks['ccsi'] = `<h3>소비자심리지수 (CCSI)</h3>
+<p class="cap">월별. 점선 100보다 크면 과거 평균보다 낙관적</p>
+${lineChart({ series: [{ data: E.ccsi.data, color: 'var(--b)', label: 'CCSI', ref: 100 }], ...R, aria: '소비자심리지수 월별' })}`;
+  }
+  if (E.cpi) {
+    const y = yoy(E.cpi.data).slice(-12);
+    if (y.length >= 6) {
+      const R = rangeOf([y], 0.3, 0.5);
+      blocks['cpi'] = `<h3>소비자물가 상승률 추이 (%)</h3>
+<p class="cap">전년동월비, 소비자물가지수(2020=100)로 계산</p>
+${lineChart({ series: [{ data: y, color: 'var(--b)', label: '물가', tip: (v) => v.toFixed(1) + '%' }], ...R, fmt: (v) => v.toFixed(1), aria: '소비자물가 상승률 월별' })}`;
+    }
+  }
+  const kn = Object.keys(d.kosis || {}).length;
+  blocks['stamp'] = `원자료 자동 갱신: ${date} (한국은행 ECOS${d.ecosKeyType === 'sample' ? ' 공개 예시 키, 최근 10건' : ''}${kn ? ', 국가데이터처 KOSIS' : ''})`;
+  return blocks;
+}
+
+export function apply(html, blocks) {
+  for (const [k, v] of Object.entries(blocks)) {
+    const re = new RegExp(`(<!--AUTO:${k}-->)[\\s\\S]*?(<!--/AUTO:${k}-->)`);
+    if (re.test(html)) html = html.replace(re, `$1\n${v}\n$2`);
+  }
+  return html;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const d = JSON.parse(fs.readFileSync(path.join(root, 'data', 'latest.json'), 'utf8'));
+  const p = path.join(root, 'index.html');
+  const html = apply(fs.readFileSync(p, 'utf8'), render(d));
+  fs.writeFileSync(p, html);
+  console.log('index.html 갱신');
+}

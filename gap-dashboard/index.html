@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국가 경제지표와 가계 지표 현황</title>
+<style>
+:root{--bg:#f6f5f1;--fg:#191919;--muted:#666666;--card:#ffffff;--line:#e3e1da;--track:#efede7;--a:#257de0;--b:#f47230;--prev:#bdbab2;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#131315;--fg:#efefef;--muted:#9c9c9c;--card:#1c1c1f;--line:#303036;--track:#28282d;--a:#338ced;--b:#e76624;--prev:#55555c;}}
+:root[data-theme="dark"]{--bg:#131315;--fg:#efefef;--muted:#9c9c9c;--card:#1c1c1f;--line:#303036;--track:#28282d;--a:#338ced;--b:#e76624;--prev:#55555c;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6;overflow-x:hidden}
+</style>
+</head>
+<body>
+<header>
+<div style="max-width:1080px;margin:0 auto;padding:36px 16px 12px">
+<div style="font-size:13px;color:var(--muted);letter-spacing:.04em">현황 대시보드 · 2026년 12월 16일 기준</div>
+<h1 style="margin:6px 0 10px;font-size:28px;line-height:1.3">국가 경제지표와 가계 지표 현황</h1>
+<p style="margin:0;color:var(--muted);font-size:15px">2026년 반도체 수출 증가기에 국가 단위 지표와 가계 단위 지표가 각각 어떻게 움직였는지, 한국은행 원자료와 OECD 비교, 국내외 연구를 함께 보여 줍니다.</p>
+<div style="font-size:12px;color:var(--muted);margin-top:6px"><!--AUTO:stamp-->
+원자료 자동 갱신: 2026.12.16 (한국은행 ECOS 공개 예시 키, 최근 10건)
+<!--/AUTO:stamp--></div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted)"><span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--a);vertical-align:-1px;margin-right:6px"></span>국가·기업 지표</span><span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--b);vertical-align:-1px;margin-right:6px"></span>가계 지표</span><span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--prev);vertical-align:-1px;margin-right:6px"></span>1년 전 값</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px">
+<div style="background:var(--card);border:1px solid var(--line);border-top:4px solid var(--a);border-radius:14px;padding:16px">
+<div style="font-size:13px;color:var(--muted)">실질GDP 증가율 (3분기, 전년동기비)</div>
+<div style="font-size:36px;font-weight:800;line-height:1.15">+3.5%</div>
+<div style="font-size:13px;color:var(--muted)">한국은행, 2026.12. 잠정치</div>
+</div>
+<div style="background:var(--card);border:1px solid var(--line);border-top:4px solid var(--b);border-radius:14px;padding:16px">
+<div style="font-size:13px;color:var(--muted)">가구 실질소득 증감률 (3분기, 전년동기비)</div>
+<div style="font-size:36px;font-weight:800;line-height:1.15">−2.1%</div>
+<div style="font-size:13px;color:var(--muted)">국가데이터처, 2026.11.</div>
+</div>
+<div style="background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:14px;padding:16px">
+<div style="font-size:13px;color:var(--muted)">두 증가율의 차이 (3분기)</div>
+<div style="font-size:36px;font-weight:800;line-height:1.15">5.6%p</div>
+<div style="font-size:13px;color:var(--muted)">실질GDP 증가율 − 가구 실질소득 증감률</div>
+</div>
+<div style="background:var(--card);border:1px solid var(--line);border-top:4px solid var(--b);border-radius:14px;padding:16px">
+<!--AUTO:kpi-rate-->
+<div style="font-size:13px;color:var(--muted)">한국은행 기준금리</div>
+<div style="font-size:36px;font-weight:800;line-height:1.15">3.25%</div>
+<div style="font-size:13px;color:var(--muted)">2026.11 기준 · 2026.2보다 +0.75%p</div>
+<!--/AUTO:kpi-rate-->
+</div>
+</div>
+</div>
+</header>
+
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:12px 16px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}
+.sec h2{margin:0 0 4px;font-size:20px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.src{font-size:12px;color:var(--muted);margin-top:12px}
+.note{font-size:12px;color:var(--muted)}
+.dvg{display:grid;grid-template-columns:150px 15fr 35fr;align-items:center;row-gap:6px;font-size:13px}
+.dvg .lb{padding-right:10px;text-align:right;line-height:1.25}
+.dvg .ng{display:flex;justify-content:flex-end;align-items:center;height:22px;border-right:1px solid var(--muted)}
+.dvg .ps{display:flex;justify-content:flex-start;align-items:center;height:22px}
+.dvg .bar{height:16px}
+.dvg .ng .bar{border-radius:4px 0 0 4px}
+.dvg .ps .bar{border-radius:0 4px 4px 0}
+.dvg .val{font-weight:700;font-size:12.5px;padding:0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dvg .grp{grid-column:1/-1;font-size:12px;color:var(--muted);font-weight:700;margin-top:8px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.fa{background:var(--a)}.fb{background:var(--b)}
+.axis{display:grid;grid-template-columns:150px 15fr 35fr;font-size:11px;color:var(--muted);margin-top:4px}
+.axis span:nth-child(2){text-align:left}
+@media (max-width:560px){.dvg,.axis{grid-template-columns:110px 15fr 35fr}}
+</style>
+<section class="wrap">
+<div class="sec">
+<h2>1. 같은 기간, 국가 지표와 가계 지표의 증감률</h2>
+<p class="sub">2026년 3분기(국세는 1~10월 누계) 전년동기 대비 증감률(%). 가운데 선이 0%</p>
+<div class="dvg">
+<div class="grp">국가·기업</div>
+<span class="lb">국세수입 (1~10월)</span><div class="ng"></div><div class="ps"><div class="bar fa" style="width:87.7%" title="국세수입 +30.7% (432.2조원, 전년 330.7조원)"></div><span class="val">+30.7%</span></div>
+<span class="lb">명목GDP</span><div class="ng"></div><div class="ps"><div class="bar fa" style="width:84.9%" title="명목GDP +29.7%"></div><span class="val">+29.7%</span></div>
+<span class="lb">실질GDP</span><div class="ng"></div><div class="ps"><div class="bar fa" style="width:10%" title="실질GDP +3.5%"></div><span class="val">+3.5%</span></div>
+<div class="grp">가계</div>
+<span class="lb">이자비용</span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:31.4%" title="가계 이자비용 +11.0%"></div><span class="val">+11.0%</span></div>
+<span class="lb">상위 20% 소득</span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:4%" title="5분위 소득 +1.4%"></div><span class="val">+1.4%</span></div>
+<span class="lb">가구 소득(명목)</span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:2.3%" title="가구 월평균 소득 +0.8%"></div><span class="val">+0.8%</span></div>
+<span class="lb">사업소득</span><div class="ng"><span class="val">−1.4%</span><div class="bar fb" style="width:9.3%" title="사업소득 −1.4%"></div></div><div class="ps"></div>
+<span class="lb">처분가능소득</span><div class="ng"><span class="val">−1.7%</span><div class="bar fb" style="width:11.3%" title="처분가능소득 −1.7%"></div></div><div class="ps"></div>
+<span class="lb">가구 실질소득</span><div class="ng"><span class="val">−2.1%</span><div class="bar fb" style="width:14%" title="실질소득 −2.1%"></div></div><div class="ps"></div>
+<span class="lb">하위 20% 소득</span><div class="ng"><span class="val">−2.7%</span><div class="bar fb" style="width:18%" title="1분위 소득 −2.7%"></div></div><div class="ps"></div>
+<span class="lb">하위 20% 처분가능소득</span><div class="ng"><span class="val">−5.4%</span><div class="bar fb" style="width:36%" title="1분위 처분가능소득 −5.4%"></div></div><div class="ps"></div>
+<span class="lb">가계 흑자액</span><div class="ng"><span class="val">−11.2%</span><div class="bar fb" style="width:74.7%" title="흑자액 −11.2%"></div></div><div class="ps"></div>
+</div>
+<div class="axis"><span></span><span style="text-align:left">−15%</span><span style="display:flex;justify-content:space-between"><span>0%</span><span>+35%</span></span></div>
+<p class="note" style="margin-top:10px">축 밖의 값: 11월 반도체 수출 +264.9%(630억달러, 수출의 51.8%), 삼성전자·SK하이닉스 3분기 영업이익 합계 190.8조원(전년동기의 약 7~9배)</p>
+<div class="src">자료: 한국은행 「국민소득(잠정)」(2026.12.), 국가데이터처 「가계동향조사」(2026.11.), 재정경제부 「국세수입 현황」(2026.11.), 산업통상부 「수출입동향」(2026.12.), 각 사 3분기 실적. 국세 증가율은 증가액(101.5조원)으로 계산</div>
+</div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.ch{min-width:0}
+.ch h3{margin:0;font-size:15px}
+.cap{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.big{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 2px}
+.big div{font-size:13px;color:var(--muted)}
+.big b{display:block;font-size:26px;color:var(--fg);line-height:1.2}
+</style>
+<section class="wrap">
+<div class="sec">
+<h2>2. 한국은행 원자료로 본 성장과 소비</h2>
+<p class="sub">한국은행 경제통계시스템(ECOS) Open API에서 자동으로 받은 값입니다. 받은 날짜는 맨 위에 표시</p>
+<div class="two">
+<div class="ch">
+<!--AUTO:ecos-gdp-->
+<h3>실질GDP와 민간소비, 누적 흐름 (2024년 1분기=100)</h3>
+<p class="cap">계절조정 전기 대비 증가율을 이어 붙인 지수</p>
+<svg viewBox="0 0 640 250" width="100%" role="img" aria-label="실질GDP와 민간소비 누적 지수">
+<line class="ax" x1="44" x2="536" y1="216.0" y2="216.0"/><text x="38" y="220.0" text-anchor="end">99</text>
+<line class="ax" x1="44" x2="536" y1="187.4" y2="187.4"/><text x="38" y="191.4" text-anchor="end">100</text>
+<line class="ax" x1="44" x2="536" y1="158.9" y2="158.9"/><text x="38" y="162.9" text-anchor="end">101</text>
+<line class="ax" x1="44" x2="536" y1="130.3" y2="130.3"/><text x="38" y="134.3" text-anchor="end">102</text>
+<line class="ax" x1="44" x2="536" y1="101.7" y2="101.7"/><text x="38" y="105.7" text-anchor="end">103</text>
+<line class="ax" x1="44" x2="536" y1="73.1" y2="73.1"/><text x="38" y="77.1" text-anchor="end">104</text>
+<line class="ax" x1="44" x2="536" y1="44.6" y2="44.6"/><text x="38" y="48.6" text-anchor="end">105</text>
+<line class="ax" x1="44" x2="536" y1="16.0" y2="16.0"/><text x="38" y="20.0" text-anchor="end">106</text>
+<text x="44.0" y="240" text-anchor="middle">24.1Q</text>
+<text x="142.4" y="240" text-anchor="middle">24.3Q</text>
+<text x="240.8" y="240" text-anchor="middle">25.1Q</text>
+<text x="339.2" y="240" text-anchor="middle">25.3Q</text>
+<text x="437.6" y="240" text-anchor="middle">26.1Q</text>
+<text x="536.0" y="240" text-anchor="middle">26.3Q</text>
+<polyline points="44.0,187.4 93.2,193.1 142.4,190.3 191.6,184.6 240.8,190.3 290.0,173.1 339.2,133.1 388.4,136.0 437.6,84.6 486.8,64.6 536.0,33.1" fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="44.0" cy="187.4" r="3.5" fill="var(--a)"><title>2024년 1분기 실질GDP 100</title></circle>
+<circle cx="93.2" cy="193.1" r="3.5" fill="var(--a)"><title>2024년 2분기 실질GDP 99.8</title></circle>
+<circle cx="142.4" cy="190.3" r="3.5" fill="var(--a)"><title>2024년 3분기 실질GDP 99.9</title></circle>
+<circle cx="191.6" cy="184.6" r="3.5" fill="var(--a)"><title>2024년 4분기 실질GDP 100.1</title></circle>
+<circle cx="240.8" cy="190.3" r="3.5" fill="var(--a)"><title>2025년 1분기 실질GDP 99.9</title></circle>
+<circle cx="290.0" cy="173.1" r="3.5" fill="var(--a)"><title>2025년 2분기 실질GDP 100.5</title></circle>
+<circle cx="339.2" cy="133.1" r="3.5" fill="var(--a)"><title>2025년 3분기 실질GDP 101.9</title></circle>
+<circle cx="388.4" cy="136.0" r="3.5" fill="var(--a)"><title>2025년 4분기 실질GDP 101.8</title></circle>
+<circle cx="437.6" cy="84.6" r="3.5" fill="var(--a)"><title>2026년 1분기 실질GDP 103.6</title></circle>
+<circle cx="486.8" cy="64.6" r="3.5" fill="var(--a)"><title>2026년 2분기 실질GDP 104.3</title></circle>
+<circle cx="536.0" cy="33.1" r="3.5" fill="var(--a)"><title>2026년 3분기 실질GDP 105.4</title></circle>
+<polyline points="44.0,187.4 93.2,187.4 142.4,178.9 191.6,178.9 240.8,173.1 290.0,153.1 339.2,121.7 388.4,110.3 437.6,93.1 486.8,78.9 536.0,87.4" fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="44.0" cy="187.4" r="3.5" fill="var(--b)"><title>2024년 1분기 민간소비 100</title></circle>
+<circle cx="93.2" cy="187.4" r="3.5" fill="var(--b)"><title>2024년 2분기 민간소비 100</title></circle>
+<circle cx="142.4" cy="178.9" r="3.5" fill="var(--b)"><title>2024년 3분기 민간소비 100.3</title></circle>
+<circle cx="191.6" cy="178.9" r="3.5" fill="var(--b)"><title>2024년 4분기 민간소비 100.3</title></circle>
+<circle cx="240.8" cy="173.1" r="3.5" fill="var(--b)"><title>2025년 1분기 민간소비 100.5</title></circle>
+<circle cx="290.0" cy="153.1" r="3.5" fill="var(--b)"><title>2025년 2분기 민간소비 101.2</title></circle>
+<circle cx="339.2" cy="121.7" r="3.5" fill="var(--b)"><title>2025년 3분기 민간소비 102.3</title></circle>
+<circle cx="388.4" cy="110.3" r="3.5" fill="var(--b)"><title>2025년 4분기 민간소비 102.7</title></circle>
+<circle cx="437.6" cy="93.1" r="3.5" fill="var(--b)"><title>2026년 1분기 민간소비 103.3</title></circle>
+<circle cx="486.8" cy="78.9" r="3.5" fill="var(--b)"><title>2026년 2분기 민간소비 103.8</title></circle>
+<circle cx="536.0" cy="87.4" r="3.5" fill="var(--b)"><title>2026년 3분기 민간소비 103.5</title></circle>
+<text class="lbl" x="544.0" y="37.1">실질GDP 105.4</text>
+<text class="lbl" x="544.0" y="91.4">민간소비 103.5</text>
+</svg>
+<div class="big"><div><b>+3.4%</b>실질GDP, 최근 4개 분기 누적</div><div><b>+1.2%</b>민간소비, 같은 기간</div></div>
+<p class="note">2026년 3분기 전기 대비: 실질GDP +1.1%, 민간소비 −0.2%</p>
+<!--/AUTO:ecos-gdp-->
+</div>
+<div class="ch">
+<!--AUTO:ecos-rate-->
+<h3>기준금리와 신규 주택담보대출 금리</h3>
+<p class="cap">월별, 예금은행 신규취급액 가중평균. 주담대는 공표 시차로 한두 달 늦습니다</p>
+<svg viewBox="0 0 640 250" width="100%" role="img" aria-label="기준금리와 신규 주담대 금리">
+<line class="ax" x1="44" x2="536" y1="216.0" y2="216.0"/><text x="38" y="220.0" text-anchor="end">2%</text>
+<line class="ax" x1="44" x2="536" y1="166.0" y2="166.0"/><text x="38" y="170.0" text-anchor="end">3%</text>
+<line class="ax" x1="44" x2="536" y1="116.0" y2="116.0"/><text x="38" y="120.0" text-anchor="end">4%</text>
+<line class="ax" x1="44" x2="536" y1="66.0" y2="66.0"/><text x="38" y="70.0" text-anchor="end">5%</text>
+<line class="ax" x1="44" x2="536" y1="16.0" y2="16.0"/><text x="38" y="20.0" text-anchor="end">6%</text>
+<text x="44.0" y="240" text-anchor="middle">1월</text>
+<text x="142.4" y="240" text-anchor="middle">3월</text>
+<text x="240.8" y="240" text-anchor="middle">5월</text>
+<text x="339.2" y="240" text-anchor="middle">7월</text>
+<text x="437.6" y="240" text-anchor="middle">9월</text>
+<text x="536.0" y="240" text-anchor="middle">11월</text>
+<polyline points="93.2,191.0 142.4,191.0 142.4,191.0 191.6,191.0 191.6,191.0 240.8,191.0 240.8,191.0 290.0,191.0 290.0,191.0 339.2,191.0 339.2,178.5 388.4,178.5 388.4,166.0 437.6,166.0 437.6,166.0 486.8,166.0 486.8,166.0 536.0,166.0 536.0,153.5" fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="93.2" cy="191.0" r="3.5" fill="var(--a)"><title>2026.2 기준 2.5%</title></circle>
+<circle cx="142.4" cy="191.0" r="3.5" fill="var(--a)"><title>2026.3 기준 2.5%</title></circle>
+<circle cx="191.6" cy="191.0" r="3.5" fill="var(--a)"><title>2026.4 기준 2.5%</title></circle>
+<circle cx="240.8" cy="191.0" r="3.5" fill="var(--a)"><title>2026.5 기준 2.5%</title></circle>
+<circle cx="290.0" cy="191.0" r="3.5" fill="var(--a)"><title>2026.6 기준 2.5%</title></circle>
+<circle cx="339.2" cy="178.5" r="3.5" fill="var(--a)"><title>2026.7 기준 2.75%</title></circle>
+<circle cx="388.4" cy="166.0" r="3.5" fill="var(--a)"><title>2026.8 기준 3%</title></circle>
+<circle cx="437.6" cy="166.0" r="3.5" fill="var(--a)"><title>2026.9 기준 3%</title></circle>
+<circle cx="486.8" cy="166.0" r="3.5" fill="var(--a)"><title>2026.10 기준 3%</title></circle>
+<circle cx="536.0" cy="153.5" r="3.5" fill="var(--a)"><title>2026.11 기준 3.25%</title></circle>
+<polyline points="44.0,101.5 93.2,100.0 142.4,99.0 191.6,100.5 240.8,100.0 290.0,98.0 339.2,92.0 388.4,83.0 437.6,72.0 486.8,67.0" fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="44.0" cy="101.5" r="3.5" fill="var(--b)"><title>2026.1 주담대 4.29%</title></circle>
+<circle cx="93.2" cy="100.0" r="3.5" fill="var(--b)"><title>2026.2 주담대 4.32%</title></circle>
+<circle cx="142.4" cy="99.0" r="3.5" fill="var(--b)"><title>2026.3 주담대 4.34%</title></circle>
+<circle cx="191.6" cy="100.5" r="3.5" fill="var(--b)"><title>2026.4 주담대 4.31%</title></circle>
+<circle cx="240.8" cy="100.0" r="3.5" fill="var(--b)"><title>2026.5 주담대 4.32%</title></circle>
+<circle cx="290.0" cy="98.0" r="3.5" fill="var(--b)"><title>2026.6 주담대 4.36%</title></circle>
+<circle cx="339.2" cy="92.0" r="3.5" fill="var(--b)"><title>2026.7 주담대 4.48%</title></circle>
+<circle cx="388.4" cy="83.0" r="3.5" fill="var(--b)"><title>2026.8 주담대 4.66%</title></circle>
+<circle cx="437.6" cy="72.0" r="3.5" fill="var(--b)"><title>2026.9 주담대 4.88%</title></circle>
+<circle cx="486.8" cy="67.0" r="3.5" fill="var(--b)"><title>2026.10 주담대 4.98%</title></circle>
+<text class="lbl" x="494.8" y="71.0">주담대 4.98%</text>
+<text class="lbl" x="544.0" y="157.5">기준 3.25%</text>
+</svg>
+<div class="big"><div><b>+0.75%p</b>기준금리, 2026.2~2026.11</div><div><b>+0.69%p</b>신규 주담대, 2026.1~2026.10</div></div>
+<!--/AUTO:ecos-rate-->
+</div>
+</div>
+<div class="src">자료: 한국은행 ECOS 「국내총생산에 대한 지출(계절조정, 전기비)」(200Y102), 「한국은행 기준금리」(722Y001), 「예금은행 가중평균금리: 대출 신규취급액」(121Y006). 누적 지수는 공표된 전기 대비 증가율로 계산</div>
+</div>
+</section>
+<style>
+.mult{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile h3{margin:0;font-size:14px}
+.tile .when{font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.pr{display:grid;grid-template-columns:44px 1fr 56px;align-items:center;gap:6px;font-size:12px;margin:4px 0}
+.pr .tk{background:var(--track);height:14px;border-radius:4px;overflow:hidden}
+.pr .f{height:100%;border-radius:0 4px 4px 0}
+.fp{background:var(--prev)}
+.pr .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.pr .n.o{font-weight:400;color:var(--muted)}
+.chg{font-size:12px;margin-top:6px;color:var(--fg)}
+</style>
+<section class="wrap">
+<div class="sec">
+<h2>3. 가계 지표: 1년 전과 지금</h2>
+<p class="sub">회색은 1년 전, 주황은 최근값. 막대는 모두 0에서 시작합니다</p>
+<div class="mult">
+<div class="tile"><h3>기준금리</h3><div class="when">2025.11 → 2026.11</div>
+<div class="pr"><span>1년 전</span><div class="tk"><div class="f fp" style="width:71.4%"></div></div><span class="n o">2.50%</span></div>
+<div class="pr"><span>지금</span><div class="tk"><div class="f fb" style="width:92.9%"></div></div><span class="n">3.25%</span></div>
+<div class="chg">+0.75%p</div></div>
+<div class="tile"><h3>마이너스통장 평균금리 (5대 은행)</h3><div class="when">2025.10 → 2026.10</div>
+<div class="pr"><span>1년 전</span><div class="tk"><div class="f fp" style="width:76.2%"></div></div><span class="n o">4.57%</span></div>
+<div class="pr"><span>지금</span><div class="tk"><div class="f fb" style="width:94.8%"></div></div><span class="n">5.69%</span></div>
+<div class="chg">+1.12%p · 신규 주담대 평균 4.98%</div></div>
+<div class="tile"><h3>은행 원화대출 연체율</h3><div class="when">2025.8 → 2026.8</div>
+<div class="pr"><span>1년 전</span><div class="tk"><div class="f fp" style="width:76.3%"></div></div><span class="n o">0.61%</span></div>
+<div class="pr"><span>지금</span><div class="tk"><div class="f fb" style="width:86.3%"></div></div><span class="n">0.69%</span></div>
+<div class="chg">+0.08%p · 개인사업자 0.86%</div></div>
+<div class="tile"><h3>개인사업자대출 부실채권비율</h3><div class="when">2025.9말 → 2026.9말</div>
+<div class="pr"><span>1년 전</span><div class="tk"><div class="f fp" style="width:76.3%"></div></div><span class="n o">0.61%</span></div>
+<div class="pr"><span>지금</span><div class="tk"><div class="f fb" style="width:90%"></div></div><span class="n">0.72%</span></div>
+<div class="chg">+0.11%p · 2014년 이후 최고</div></div>
+<div class="tile"><h3>적자가구 비율 (전체)</h3><div class="when">2025 3분기 → 2026 3분기</div>
+<div class="pr"><span>1년 전</span><div class="tk"><div class="f fp" style="width:73%"></div></div><span class="n o">21.9%</span></div>
+<div class="pr"><span>지금</span><div class="tk"><div class="f fb" style="width:80%"></div></div><span class="n">24.0%</span></div>
+<div class="chg">+2.1%p</div></div>
+<div class="tile"><h3>적자가구 비율 (하위 20%)</h3><div class="when">2025 3분기 → 2026 3분기</div>
+<div class="pr"><span>1년 전</span><div class="tk"><div class="f fp" style="width:87.7%"></div></div><span class="n o">52.6%</span></div>
+<div class="pr"><span>지금</span><div class="tk"><div class="f fb" style="width:94.3%"></div></div><span class="n">56.6%</span></div>
+<div class="chg">+4.0%p</div></div>
+<div class="tile"><h3>소득 5분위 배율</h3><div class="when">2025 3분기 → 2026 3분기</div>
+<div class="pr"><span>1년 전</span><div class="tk"><div class="f fp" style="width:84.5%"></div></div><span class="n o">5.07배</span></div>
+<div class="pr"><span>지금</span><div class="tk"><div class="f fb" style="width:89.8%"></div></div><span class="n">5.39배</span></div>
+<div class="chg">+0.32배p</div></div>
+<div class="tile"><h3>청년(15~29세) 고용률</h3><div class="when">2025.10 → 2026.10</div>
+<div class="pr"><span>1년 전</span><div class="tk"><div class="f fp" style="width:89.2%"></div></div><span class="n o">44.6%</span></div>
+<div class="pr"><span>지금</span><div class="tk"><div class="f fb" style="width:85.8%"></div></div><span class="n">42.9%</span></div>
+<div class="chg">−1.7%p · 30개월 연속 하락</div></div>
+</div>
+<div class="src">자료: 한국은행 「통화정책방향」·「예금은행 가중평균금리」, 금융감독원 「국내은행 원화대출 연체율」(2026.10.)·「국내은행 부실채권 현황」(2026.11.), 국가데이터처 「가계동향조사」(2026.11.)·「고용동향」(2026.11.). 1년 전 청년 고용률은 발표된 하락폭으로 계산</div>
+</div>
+</section>
+
+<style>
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.ch{border:1px solid var(--line);border-radius:12px;padding:14px}
+.ch h3{margin:0 0 2px;font-size:15px}
+.ch .cap{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.row{display:grid;grid-template-columns:92px 1fr 64px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.tr{background:var(--track);border-radius:4px;height:16px;overflow:hidden}
+.bar2{height:100%;border-radius:0 4px 4px 0}
+.v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.dv{display:grid;grid-template-columns:92px 1fr 1fr 58px;gap:0;align-items:center;margin:6px 0;font-size:13px}
+.dv .l{display:flex;justify-content:flex-end;border-right:1px solid var(--muted);height:16px}
+.dv .r{display:flex;justify-content:flex-start;height:16px}
+.dv .l .bar2{border-radius:4px 0 0 4px}
+.dv .lb{padding-right:8px}
+.dv .v{padding-left:8px}
+svg text{fill:var(--muted);font-size:12px}
+svg .ax{stroke:var(--line)}
+svg .lbl{fill:var(--fg);font-weight:700}
+</style>
+<section class="wrap">
+<div class="sec">
+<h2>4. 가계 체감·채무 지표</h2>
+<p class="sub">소비자 심리와 채무조정·폐업 관련 지표</p>
+<div class="charts">
+
+<div class="ch">
+<!--AUTO:ccsi-->
+<h3>소비자심리지수 (CCSI)</h3>
+<p class="cap">월별. 점선 100보다 크면 과거 평균보다 낙관적</p>
+<svg viewBox="0 0 640 250" width="100%" role="img" aria-label="소비자심리지수 월별">
+<line class="ax" x1="44" x2="536" y1="216.0" y2="216.0"/><text x="38" y="220.0" text-anchor="end">95</text>
+<line class="ax" x1="44" x2="536" y1="166.0" y2="166.0"/><text x="38" y="170.0" text-anchor="end">100</text>
+<line class="ax" x1="44" x2="536" y1="116.0" y2="116.0"/><text x="38" y="120.0" text-anchor="end">105</text>
+<line class="ax" x1="44" x2="536" y1="66.0" y2="66.0"/><text x="38" y="70.0" text-anchor="end">110</text>
+<line class="ax" x1="44" x2="536" y1="16.0" y2="16.0"/><text x="38" y="20.0" text-anchor="end">115</text>
+<text x="44.0" y="240" text-anchor="middle">2월</text>
+<text x="153.3" y="240" text-anchor="middle">4월</text>
+<text x="262.7" y="240" text-anchor="middle">6월</text>
+<text x="372.0" y="240" text-anchor="middle">8월</text>
+<text x="481.3" y="240" text-anchor="middle">10월</text>
+<text x="536.0" y="240" text-anchor="middle">11월</text>
+<line x1="44" x2="536" y1="166.0" y2="166.0" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<polyline points="44.0,45.0 98.7,96.0 153.3,174.0 208.0,105.0 262.7,100.0 317.3,98.0 372.0,121.0 426.7,100.0 481.3,112.0 536.0,135.0" fill="none" stroke="var(--b)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="44.0" cy="45.0" r="3.5" fill="var(--b)"><title>2026.2 CCSI 112.1</title></circle>
+<circle cx="98.7" cy="96.0" r="3.5" fill="var(--b)"><title>2026.3 CCSI 107</title></circle>
+<circle cx="153.3" cy="174.0" r="3.5" fill="var(--b)"><title>2026.4 CCSI 99.2</title></circle>
+<circle cx="208.0" cy="105.0" r="3.5" fill="var(--b)"><title>2026.5 CCSI 106.1</title></circle>
+<circle cx="262.7" cy="100.0" r="3.5" fill="var(--b)"><title>2026.6 CCSI 106.6</title></circle>
+<circle cx="317.3" cy="98.0" r="3.5" fill="var(--b)"><title>2026.7 CCSI 106.8</title></circle>
+<circle cx="372.0" cy="121.0" r="3.5" fill="var(--b)"><title>2026.8 CCSI 104.5</title></circle>
+<circle cx="426.7" cy="100.0" r="3.5" fill="var(--b)"><title>2026.9 CCSI 106.6</title></circle>
+<circle cx="481.3" cy="112.0" r="3.5" fill="var(--b)"><title>2026.10 CCSI 105.4</title></circle>
+<circle cx="536.0" cy="135.0" r="3.5" fill="var(--b)"><title>2026.11 CCSI 103.1</title></circle>
+<text class="lbl" x="544.0" y="139.0">CCSI 103.1</text>
+</svg>
+<!--/AUTO:ccsi-->
+</div>
+
+<div class="ch">
+<h3>채무조정·폐업 관련 지표 증가율 (전년동기비)</h3>
+<p class="cap">2026년 1~7월(공제금은 상반기)</p>
+<div class="row"><span>폐업공제금<br><span class="note">9,667억원</span></span><div class="tr"><div class="bar2 fb" style="width:79%"></div></div><span class="v">+15.8%</span></div>
+<div class="row"><span>법인파산<br><span class="note">1,500건</span></span><div class="tr"><div class="bar2 fb" style="width:78.5%"></div></div><span class="v">+15.7%</span></div>
+<div class="row"><span>개인회생<br><span class="note">96,734건</span></span><div class="tr"><div class="bar2 fb" style="width:61%"></div></div><span class="v">+12.2%</span></div>
+<div class="row"><span>개인파산<br><span class="note">25,896건</span></span><div class="tr"><div class="bar2 fb" style="width:45%"></div></div><span class="v">+9.0%</span></div>
+<div class="note">축 최대 20%. 폐업공제금은 중소기업중앙회 노란우산 지급액</div>
+</div>
+
+<div class="ch">
+<h3>11월 품목별 물가 상승률 (%)</h3>
+<p class="cap">전년동월비. 전체 소비자물가 2.7%</p>
+<div class="dv"><span class="lb">석유류</span><div class="l"></div><div class="r"><div class="bar2 fb" style="width:92.5%"></div></div><span class="v">11.1</span></div>
+<div class="dv"><span class="lb">내구재</span><div class="l"></div><div class="r"><div class="bar2 fb" style="width:44.2%"></div></div><span class="v">5.3</span></div>
+<div class="dv"><span class="lb">가공식품</span><div class="l"></div><div class="r"><div class="bar2 fb" style="width:26.7%"></div></div><span class="v">3.2</span></div>
+<div class="dv"><span class="lb">외식</span><div class="l"></div><div class="r"><div class="bar2 fb" style="width:25%"></div></div><span class="v">3.0</span></div>
+<div class="dv"><span class="lb">근원물가</span><div class="l"></div><div class="r"><div class="bar2 fb" style="width:24.2%"></div></div><span class="v">2.9</span></div>
+<div class="dv"><span class="lb">생활물가</span><div class="l"></div><div class="r"><div class="bar2 fb" style="width:19.2%"></div></div><span class="v">2.3</span></div>
+<div class="dv"><span class="lb">신선식품</span><div class="l"><div class="bar2 fb" style="width:61.7%"></div></div><div class="r"></div><span class="v">−7.4</span></div>
+<div class="note">축 ±12%</div>
+</div>
+
+<div class="ch">
+<!--AUTO:cpi-->
+<h3>소비자물가 상승률 추이 (%)</h3>
+<p class="cap">전년동월비</p>
+<svg viewBox="0 0 600 230" width="100%" role="img" aria-label="7월 2.8, 8월 3.1, 9월 2.9, 10월 2.8, 11월 2.7">
+<line class="ax" x1="40" y1="190" x2="580" y2="190"/><line class="ax" x1="40" y1="137" x2="580" y2="137"/><line class="ax" x1="40" y1="83" x2="580" y2="83"/>
+<text x="4" y="194">2.0</text><text x="4" y="141">2.5</text><text x="4" y="87">3.0</text>
+<polyline points="60,105 180,73 300,94 420,105 540,115" fill="none" stroke="var(--b)" stroke-width="2"/>
+<circle cx="60" cy="105" r="5" fill="var(--b)"><title>7월 2.8%</title></circle><circle cx="180" cy="73" r="5" fill="var(--b)"><title>8월 3.1%</title></circle><circle cx="300" cy="94" r="5" fill="var(--b)"><title>9월 2.9%</title></circle><circle cx="420" cy="105" r="5" fill="var(--b)"><title>10월 2.8%</title></circle><circle cx="540" cy="115" r="5" fill="var(--b)"><title>11월 2.7%</title></circle>
+<text class="lbl" x="168" y="62">3.1</text><text class="lbl" x="530" y="140">2.7</text>
+<text x="50" y="215">7월</text><text x="170" y="215">8월</text><text x="290" y="215">9월</text><text x="410" y="215">10월</text><text x="530" y="215">11월</text>
+</svg>
+<!--/AUTO:cpi-->
+</div>
+</div>
+<div class="src">자료: 한국은행 ECOS 「소비자동향조사」(511Y002)·「소비자물가지수」(901Y009), 한국은행 「소비자동향조사」(2026.11.), 법원통계월보(2026.7. 보도), 중소기업중앙회(2026.8. 보도), 국가데이터처 「소비자물가동향」(2026.12.)</div>
+</div>
+</section>
+
+<style>
+.stack{display:flex;height:34px;border-radius:6px;overflow:hidden;gap:2px;margin:6px 0}
+.stack div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+.cap2{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+</style>
+<section class="wrap">
+<div class="sec">
+<h2>5. 분위·연령·업종·자산별 분포</h2>
+<p class="sub">같은 기간 지표를 집단별로 나눠 본 값</p>
+<div class="charts">
+
+<div class="ch">
+<h3>소득분위별 소득 증감률 (3분기, 전년동기비)</h3>
+<p class="cap">가구 월평균 소득 기준. 축 ±10%</p>
+<div class="dv"><span class="lb">1분위(하위)</span><div class="l"><div class="bar2 fb" style="width:27%"></div></div><div class="r"></div><span class="v">−2.7%</span></div>
+<div class="dv"><span class="lb">2분위</span><div class="l"></div><div class="r"><div class="bar2 fb" style="width:17%"></div></div><span class="v">+1.7%</span></div>
+<div class="dv"><span class="lb">3분위</span><div class="l"></div><div class="r"><div class="bar2 fb" style="width:5%"></div></div><span class="v">+0.5%</span></div>
+<div class="dv"><span class="lb">4분위</span><div class="l"></div><div class="r"><div class="bar2 fb" style="width:3%"></div></div><span class="v">+0.3%</span></div>
+<div class="dv"><span class="lb">5분위(상위)</span><div class="l"></div><div class="r"><div class="bar2 fb" style="width:14%"></div></div><span class="v">+1.4%</span></div>
+<div style="height:8px"></div>
+<div class="dv"><span class="lb">1분위 근로소득</span><div class="l"><div class="bar2 fb" style="width:92%"></div></div><div class="r"></div><span class="v">−9.2%</span></div>
+<div class="dv"><span class="lb">5분위 근로소득</span><div class="l"></div><div class="r"><div class="bar2 fb" style="width:49%"></div></div><span class="v">+4.9%</span></div>
+<div class="note">1분위 근로소득 감소에는 근로자 가구 비중 감소와 무직 가구 증가가 영향을 준 것으로 발표됨</div>
+</div>
+
+<div class="ch">
+<h3>연령·업종별 취업자 증감 (10월, 전년동월비)</h3>
+<p class="cap">전체 취업자 +13.9만명. 축 ±25만명</p>
+<div class="dv"><span class="lb">20대</span><div class="l"><div class="bar2 fb" style="width:81%"></div></div><div class="r"></div><span class="v">−20.3만</span></div>
+<div class="dv"><span class="lb">30대</span><div class="l"></div><div class="r"><div class="bar2 fb" style="width:51%"></div></div><span class="v">+12.8만</span></div>
+<div class="dv"><span class="lb">60대 이상</span><div class="l"></div><div class="r"><div class="bar2 fb" style="width:78%"></div></div><span class="v">+19.6만</span></div>
+<div style="height:8px"></div>
+<div class="dv"><span class="lb">제조업</span><div class="l"><div class="bar2 fb" style="width:3%"></div></div><div class="r"></div><span class="v">−0.7만</span></div>
+<div class="dv"><span class="lb">건설업</span><div class="l"><div class="bar2 fb" style="width:17%"></div></div><div class="r"></div><span class="v">−4.2만</span></div>
+<div class="dv"><span class="lb">숙박·음식</span><div class="l"><div class="bar2 fb" style="width:55%"></div></div><div class="r"></div><span class="v">−13.7만</span></div>
+<div class="dv"><span class="lb">보건·복지</span><div class="l"></div><div class="r"><div class="bar2 fb" style="width:100%"></div></div><span class="v">+24.9만</span></div>
+<div class="note">숙박·음식 감소는 전년 소비쿠폰에 따른 기저효과가 있는 것으로 발표됨</div>
+</div>
+
+<div class="ch">
+<h3>개인 주식 보유액 분포 (2025년 말)</h3>
+<p class="cap">위: 투자자 수 비중 / 아래: 보유 주식 금액 비중</p>
+<div class="note">투자자 수 (1,446.6만명)</div>
+<div class="stack"><div class="fb" style="width:60.4%">1천만원 미만 60.4%</div><div class="fp" style="width:39.6%;color:var(--fg)">그 외 39.6%</div></div>
+<div class="note" style="margin-top:8px">보유 금액 (1,014.4조원)</div>
+<div class="stack"><div class="fb" style="width:6%;min-width:28px">1.9%</div><div class="fp" style="width:34.3%;color:var(--fg)">중간 38.4%</div><div class="fa" style="width:59.7%">5억원 이상 59.7%</div></div>
+<div class="note">5억원 이상 보유자(상위 1%대) 비중: 2021년 말 54.9% → 2025년 말 59.7%. 1.9% 막대는 읽기 위해 최소 폭으로 표시. 12월 결산 상장법인 기준, ETF 제외</div>
+</div>
+
+<div class="ch">
+<h3>반도체 2사 3분기 영업이익 (조원)</h3>
+<p class="cap">2026년 3분기, 연결 기준</p>
+<div class="row"><span>삼성전자</span><div class="tr"><div class="bar2 fa" style="width:56%"></div></div><span class="v">107.4</span></div>
+<div class="row"><span>SK하이닉스</span><div class="tr"><div class="bar2 fa" style="width:44%"></div></div><span class="v">83.3</span></div>
+<div class="note">삼성전자 중 반도체(DS) 부문 106.5조원, 가전·스마트폰(DX) 부문 −0.8조원</div>
+</div>
+</div>
+<div class="src">자료: 국가데이터처 「가계동향조사」(2026.11.)·「고용동향」(2026.11.), 한국예탁결제원 국회 제출자료(2026.6. 보도), 각 사 3분기 실적 발표</div>
+</div>
+</section>
+
+<style>
+.dvs{display:grid;grid-template-columns:110px 1fr 1fr;align-items:center;row-gap:6px;font-size:13px}
+.dvs .lb{padding-right:10px;text-align:right}
+.dvs .ng{display:flex;justify-content:flex-end;align-items:center;height:22px;border-right:1px solid var(--muted)}
+.dvs .ps{display:flex;align-items:center;height:22px}
+.dvs .bar{height:16px}
+.dvs .val{font-weight:700;font-size:12.5px;padding:0 6px;white-space:nowrap}
+.pair{display:grid;grid-template-columns:90px 1fr 1fr;gap:6px 10px;font-size:13px;align-items:center}
+.pair .h{font-size:12px;color:var(--muted);font-weight:700}
+.kbox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:13.5px}
+</style>
+<section class="wrap">
+<div class="sec">
+<h2>6. 국가 간 비교: OECD 가계소득 지표</h2>
+<p class="sub">OECD 「Growth and economic well-being」 분기 발표. 1인당 실질 가계 총처분가능소득, 전기 대비 증감률</p>
+<div class="two">
+<div class="ch">
+<h3>2026년 1분기 주요국 가계 실질소득 (1인당, 전기비)</h3>
+<p class="cap">발표에서 수치가 확인된 국가만 표시. 축 ±1%</p>
+<div class="dvs">
+<span class="lb">이탈리아</span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:80.0%" title="이탈리아 +0.8%"></div><span class="val">+0.8%</span></div>
+<span class="lb">캐나다</span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:20.0%" title="캐나다 +0.2%"></div><span class="val">+0.2%</span></div>
+<span class="lb">독일</span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:20.0%" title="독일 +0.2%"></div><span class="val">+0.2%</span></div>
+<span class="lb">미국</span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:20.0%" title="미국 +0.2%"></div><span class="val">+0.2%</span></div>
+<span class="lb" style="font-weight:700">OECD 전체</span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:20.0%" title="OECD 전체 +0.2%"></div><span class="val">+0.2%</span></div>
+<span class="lb">프랑스</span><div class="ng"><span class="val">-0.1%</span><div class="bar fb" style="width:10.0%" title="프랑스 -0.1%"></div></div><div class="ps"></div>
+<span class="lb">영국</span><div class="ng"><span class="val">-0.8%</span><div class="bar fb" style="width:80.0%" title="영국 -0.8%"></div></div><div class="ps"></div>
+</div>
+<p class="note">한국·일본은 확인한 발표문과 보도에 국가별 수치가 없어 표시하지 않았습니다.</p>
+</div>
+<div class="ch">
+<h3>OECD 전체: GDP와 가계소득 (1인당, 실질, 전기비)</h3>
+<p class="cap">같은 분기에 두 지표가 다른 방향으로 움직이기도 합니다</p>
+<div class="pair">
+<span class="h">분기</span><span class="h">실질GDP</span><span class="h">가계 실질소득</span>
+<span>2025 4분기</span><span style="color:var(--a);font-weight:700">+0.2%</span><span style="font-weight:700">+0.6%</span>
+<span>2026 1분기</span><span style="color:var(--a);font-weight:700">+0.3%</span><span style="font-weight:700">+0.2%</span>
+<span>2026 2분기</span><span class="note">확인 못함</span><span style="font-weight:700">−0.1%</span>
+</div>
+<div class="kbox"><b>한국 참고</b> · 2026년 3분기 실질GDP 전년동기비 +3.5%, 가계동향조사 가구 실질소득 −2.1%. 한국 수치는 표본조사 기준의 가구당·전년동기비라 OECD(국민계정 기준, 1인당, 전기비)와 직접 비교되지 않습니다.</div>
+</div>
+</div>
+<div class="src">자료: OECD 「Growth and economic well-being」 2026년 1분기(2026.8.)·2분기 발표, 국가별 수치는 Euronews 보도(2026.8.)로 확인. 한국: 한국은행 「국민소득(잠정)」(2026.12.), 국가데이터처 「가계동향조사」(2026.11.)</div>
+</div>
+</section>
+<style>
+.lit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-left:4px solid var(--a);border-radius:10px;padding:12px 14px;font-size:13.5px}
+.card .who{font-size:12px;color:var(--muted);margin-bottom:4px}
+.card b{display:block;margin-bottom:4px}
+.card .link{font-size:12px;color:var(--muted);margin-top:6px}
+</style>
+<section class="wrap">
+<div class="sec">
+<h2>7. 연구 문헌이 다루는 연결 고리</h2>
+<p class="sub">위 지표들과 관련된 주요 기관 연구의 내용 요약. 직접 읽은 자료만 실었습니다</p>
+<div class="lit">
+<div class="card"><div class="who">OECD 경제국 워킹페이퍼, 2017 (Schwellnus 외)</div><b>생산성과 중위임금의 분리</b>지난 20여 년간 대부분 OECD 국가에서 노동생산성 증가와 실질 중위임금 증가가 분리되었다고 분석. 노동소득분배율 하락(약 3분의 2 국가)과 평균 대비 중위임금 비율 하락(2개국 외 전부)이 함께 작용.<div class="link">→ 1·5번: 국가 총량과 중간·하위 가구 지표의 차이</div></div>
+<div class="card"><div class="who">국제결제은행(BIS) 연차보고서, 2021, 2장</div><b>통화정책의 분배 효과</b>금리 변화는 채무자와 채권자 사이에 이자소득을 재분배하고, 저소득층은 차입 제약 때문에 금리 인하의 혜택을 덜 받을 수 있으며, 실업은 저숙련 노동자에게 더 크고 길게 영향을 준다고 정리.<div class="link">→ 2·3번: 금리, 이자비용, 연체율</div></div>
+<div class="card"><div class="who">IMF 한국 연례협의(Article IV) 보도자료, 2025.11.</div><b>내수 약화와 반도체 위험</b>2025년 성장률 0.9%, 2026년 1.8% 전망(당시). 내수 증가율이 2023년 1.4%에서 2025년 0.1%로 낮아졌고, 반도체 부문 둔화를 하방 위험으로, 대·중소기업 생산성 격차를 구조 과제로 언급.<div class="link">→ 2번: 성장과 민간소비의 흐름</div></div>
+<div class="card" style="border-left-color:var(--prev)"><div class="who">한국은행 보고서, 2026.10. (연합뉴스 보도로 확인)</div><b>반도체 호황의 소비 파급 경로</b>상반기 성장률 3.8%에 비해 민간소비 2.6%로 상대적으로 완만하다고 평가. 성과급, 배당, 세수 증가에 따른 이전지출, 원화 강세에 따른 구매력 등 네 경로로 2027년에 소비 회복이 넓어질 것으로 전망하고, 가계부채·주택경기·주가 조정을 위험 요인으로 제시.<div class="link">→ 2·5번: 기업 이익과 가계 소득 사이의 시차</div></div>
+</div>
+<div class="src">자료: OECD Economics Department Working Papers No. 1373 「Decoupling of wages from productivity: Macro-level facts」(2017), BIS 「Annual Economic Report 2021」 Ch. II 「The distributional footprint of monetary policy」, IMF 보도자료 25/385(2025.11.21.), The Korea Times·연합뉴스(2026.10.22.). 회색 테두리는 원문 대신 보도로 확인한 자료</div>
+</div>
+</section>
+<style>
+.meth{font-size:13.5px}
+.meth dt{font-weight:700;margin-top:10px}
+.meth dd{margin:2px 0 0;color:var(--muted)}
+</style>
+<section class="wrap">
+<div class="sec">
+<h2>8. 데이터 연결과 유의사항</h2>
+<dl class="meth">
+<dt>원자료 연결</dt><dd>2번 차트는 한국은행 ECOS Open API에서 직접 받은 값입니다. 나머지 국내 수치는 각 기관 공식 발표를 보도한 기사로 확인했고, 국가데이터처 KOSIS Open API 연결 후 원자료로 바꿀 예정입니다. 인증키는 페이지에 넣지 않고, 서버 쪽에서 값을 받아 페이지에 반영하는 방식으로 갱신합니다.</dd>
+<dt>비교 방식</dt><dd>같은 기간의 국가·기업 지표와 가계 지표를 나란히 보여 주며, 단위가 다른 지표는 합산하지 않습니다. '실질GDP 증가율 − 가구 실질소득 증감률'은 두 공표 수치의 단순 차이입니다. 국가 간 비교는 OECD 국민계정 기준이라 국내 가계동향조사와 정의가 다릅니다.</dd>
+<dt>갱신 주기</dt><dd>매월: 수출입동향, 소비자물가, 고용동향, 소비자동향조사, 은행 금리·연체율 / 분기: 가계동향조사, 국민소득, OECD 가계소득 / 수시: 금융통화위원회 결정, 법원 회생·파산 통계</dd>
+<dt>해석 시 유의</dt><dd>분기 가계동향은 표본조사라 변동성이 있고, 분배 지표의 최종 판단은 연간 가계금융복지조사로 합니다. 분위별·연령별 증감에는 가구 구성 변화, 기저효과 등 여러 요인이 섞여 있습니다. 문헌 요약은 각 연구의 결론을 옮긴 것이며 한국의 현재 상황에 대한 판단이 아닙니다. 막대와 점에 마우스를 올리면 값이 보입니다.</dd>
+</dl>
+</div>
+</section>
+<footer class="wrap" style="padding-bottom:40px"><div class="note">공표 통계와 공개 연구를 모아 정리한 현황 자료입니다.</div></footer>
+</body>
+</html>
