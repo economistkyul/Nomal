@@ -137,6 +137,20 @@ svg .lbl{fill:var(--fg);font-weight:700}
 .sg:first-child{border-radius:6px 0 0 6px}
 .sd{font-size:12px;color:var(--muted);margin-bottom:10px}
 .sum{font-size:15px;font-weight:600;margin:12px 0 4px}
+.ck.g b{color:#d64541}
+.ck.g{border-left-color:#d64541}
+.ck.f{border-left-color:var(--a);opacity:.6}
+.gbars{display:grid;grid-template-columns:76px 1fr 72px;gap:4px 10px;align-items:center;font-size:14px}
+.gt{position:relative;height:28px;background:var(--track);border-radius:6px}
+.gt>div{position:absolute;top:0;bottom:0}
+.gm{background:var(--b);border-radius:3px}
+.gg{background:repeating-linear-gradient(135deg,rgba(214,69,65,.55) 0 3px,rgba(214,69,65,.18) 3px 7px)}
+.gp{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--a) 30%,transparent) 0 3px,transparent 3px 7px);top:6px!important;bottom:6px!important}
+.g0{border-left:1px solid var(--muted)}
+.gt .cm{top:-4px;bottom:-4px;border-left:2px dashed var(--fg)}
+.gv{font-weight:800;font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+.gv.n{color:#d64541}
+.sleg i.gg,.sleg i.gp{display:inline-block}
 </style>
 </head>
 <body>
@@ -194,25 +208,55 @@ svg .lbl{fill:var(--fg);font-weight:700}
 
 <main class="wrap">
 <div class="sec">
-<h2>코로나 이전부터 누적으로 보면: 물가와 가계 소득</h2>
-<p class="sub">해마다의 물가 상승률이 쌓인 결과와, 같은 기간 가계 소득 증가를 소득원별로 나눈 모습</p>
+<h2>최근 3년 누적으로 보면: 물가와 일해서 버는 소득</h2>
+<p class="sub">해마다의 물가 상승이 쌓인 결과와, 같은 기간 근로·사업·재산소득의 누적 변화. 공적이전소득은 옅게 덧댐</p>
 <!--AUTO:cum-->
 <div class="cumk">
-<div class="ck x"><span>소비자물가 누적</span><b>+20.7%</b><em>7년간</em></div>
-<div class="ck"><span>하위 20% 근로·사업·재산소득</span><b>+12.1%</b><em>물가 감안 −7.2%</em></div>
-<div class="ck p"><span>하위 20% 전체 소득 (공적이전 포함)</span><b>+36.9%</b><em>물가 감안 +13.4%</em></div>
+<div class="ck x"><span>소비자물가 누적 (3년)</span><b>+7.1%</b><em>2023년 3분기 → 2026년 3분기</em></div>
+<div class="ck"><span>하위 20% 근로·사업·재산소득</span><b>−6.4%</b><em>물가와 차이 −13.5%p</em></div>
+<div class="ck g"><span>물가만큼 늘었을 때와 차이 (하위 20%)</span><b>−5.5만원</b><em>가구당 한 달</em></div>
+<div class="ck f"><span>같은 기간 공적이전소득 증가 (하위 20%)</span><b>+16.2만원</b><em>가구당 한 달</em></div>
 </div>
-<div class="sleg"><span><i style="background:var(--b)"></i>근로·사업·재산소득</span><span><i style="background:var(--a)"></i>공적이전소득</span><span><i style="background:var(--prev)"></i>사적이전·비경상소득</span><span><i class="dl"></i>물가 누적 +20.7%</span></div>
-<div class="sbars">
-<span class="cl">하위 20%</span><div class="ct"><div class="sg" style="width:9.7%;background:var(--b)" title="근로·사업·재산 +4.4%p"></div><div class="sg" style="width:64.0%;background:var(--a)" title="공적이전 +28.8%p"></div><div class="sg" style="width:8.3%;background:var(--prev)" title="사적이전·비경상 +3.7%p"></div><div class="cm" style="left:46.1%"></div></div><span class="cv">+36.9%</span>
-<span></span><span class="sd">근로·사업·재산 +4.4%p · 공적이전 +28.8%p · 기타 +3.7%p</span><span></span>
-<span class="cl">가구 평균</span><div class="ct"><div class="sg" style="width:43.3%;background:var(--b)" title="근로·사업·재산 +19.5%p"></div><div class="sg" style="width:13.8%;background:var(--a)" title="공적이전 +6.2%p"></div><div class="sg" style="width:3.7%;background:var(--prev)" title="사적이전·비경상 +1.7%p"></div><div class="cm" style="left:46.1%"></div></div><span class="cv">+27.4%</span>
-<span></span><span class="sd">근로·사업·재산 +19.5%p · 공적이전 +6.2%p · 기타 +1.7%p</span><span></span>
-<span class="cl">상위 20%</span><div class="ct"><div class="sg" style="width:48.9%;background:var(--b)" title="근로·사업·재산 +22.0%p"></div><div class="sg" style="width:6.0%;background:var(--a)" title="공적이전 +2.7%p"></div><div class="sg" style="width:6.9%;background:var(--prev)" title="사적이전·비경상 +3.1%p"></div><div class="cm" style="left:46.1%"></div></div><span class="cv">+27.8%</span>
-<span></span><span class="sd">근로·사업·재산 +22.0%p · 공적이전 +2.7%p · 기타 +3.1%p</span><span></span>
+<div class="sleg"><span><i style="background:var(--b)"></i>근로·사업·재산소득 누적 변화</span><span><i class="gg"></i>물가 누적 상승과의 차이</span><span><i class="gp"></i>공적이전소득 증가분</span><span><i class="dl"></i>물가 누적 +7.1%</span></div>
+<div class="gbars">
+<span class="cl">하위 20%</span><div class="gt">
+<div class="gp" style="left:15.6%;width:72.6%" title="공적이전 증가 월 16.2만원"></div>
+<div class="gg" style="left:15.6%;width:24.5%" title="물가보다 −13.5%p"></div>
+<div class="gm" style="left:15.6%;width:11.6%" title="근로·사업·재산 −6.4%"></div>
+<div class="g0" style="left:27.3%"></div><div class="cm" style="left:40.2%"></div></div>
+<span class="gv n">−13.5%p</span>
+<span></span><span class="sd">근로·사업·재산 −6.4% · 물가만큼 늘었을 때보다 월 5.5만원 적음 · 공적이전 월 +16.2만원</span><span></span>
+<span class="cl">2분위</span><div class="gt">
+<div class="gp" style="left:45.8%;width:13.6%" title="공적이전 증가 월 14.7만원"></div>
+
+<div class="gm" style="left:27.3%;width:18.6%" title="근로·사업·재산 +10.2%"></div>
+<div class="g0" style="left:27.3%"></div><div class="cm" style="left:40.2%"></div></div>
+<span class="gv">+3.1%p</span>
+<span></span><span class="sd">근로·사업·재산 +10.2% · 물가보다 월 6.2만원 더 늘어남 · 공적이전 월 +14.7만원</span><span></span>
+<span class="cl">3분위</span><div class="gt">
+<div class="gp" style="left:46.7%;width:2.2%" title="공적이전 증가 월 4.2만원"></div>
+
+<div class="gm" style="left:27.3%;width:19.4%" title="근로·사업·재산 +10.7%"></div>
+<div class="g0" style="left:27.3%"></div><div class="cm" style="left:40.2%"></div></div>
+<span class="gv">+3.6%p</span>
+<span></span><span class="sd">근로·사업·재산 +10.7% · 물가보다 월 12.3만원 더 늘어남 · 공적이전 월 +4.2만원</span><span></span>
+<span class="cl">4분위</span><div class="gt">
+<div class="gp" style="left:34.4%;width:6.7%" title="공적이전 증가 월 20.1만원"></div>
+<div class="gg" style="left:34.4%;width:5.7%" title="물가보다 −3.2%p"></div>
+<div class="gm" style="left:27.3%;width:7.1%" title="근로·사업·재산 +3.9%"></div>
+<div class="g0" style="left:27.3%"></div><div class="cm" style="left:40.2%"></div></div>
+<span class="gv n">−3.2%p</span>
+<span></span><span class="sd">근로·사업·재산 +3.9% · 물가만큼 늘었을 때보다 월 17.3만원 적음 · 공적이전 월 +20.1만원</span><span></span>
+<span class="cl">상위 20%</span><div class="gt">
+<div class="gp" style="left:37.9%;width:1.7%" title="공적이전 증가 월 9.4만원"></div>
+<div class="gg" style="left:37.9%;width:2.2%" title="물가보다 −1.2%p"></div>
+<div class="gm" style="left:27.3%;width:10.7%" title="근로·사업·재산 +5.9%"></div>
+<div class="g0" style="left:27.3%"></div><div class="cm" style="left:40.2%"></div></div>
+<span class="gv n">−1.2%p</span>
+<span></span><span class="sd">근로·사업·재산 +5.9% · 물가만큼 늘었을 때보다 월 12.1만원 적음 · 공적이전 월 +9.4만원</span><span></span>
 </div>
-<p class="sum">2019년 3분기 이후 하위 20% 가구의 근로·사업·재산소득은 +12.1%로 같은 기간 물가 누적 상승률(+20.7%)보다 낮았고, 전체 소득 증가분 중 78%는 공적이전소득 증가분입니다.</p>
-<p class="note">2019년 3분기 → 2026년 3분기, 같은 분기끼리 비교. 기준을 2019년으로 둔 것은 2020년에 긴급재난지원금 등 일시 지원이 있었기 때문. 막대 길이는 전체 소득 증가율이고, 색은 소득원별 기여분(증가액 ÷ 기준 시점 전체 소득). 공적이전소득에는 공적연금·기초연금·각종 수당이 포함되며, 분위는 시점마다 새로 나눈 가구 집단. 물가 감안 = (1+소득 증가율) ÷ (1+물가 상승률) − 1</p>
+<p class="sum">2023년 3분기 이후 3년간 하위 20% 가구의 근로·사업·재산소득은 −6.4%로 물가 누적 상승률(+7.1%)보다 13.5%p 낮았고, 물가만큼 늘었을 때보다 가구당 월 5.5만원 적습니다. 같은 기간 공적이전소득은 월 16.2만원 늘었습니다.</p>
+<p class="note">같은 분기끼리 비교(가구당 월평균, 명목). 막대 비율은 기준 시점 근로·사업·재산소득 대비. 빗금은 공적이전소득 증가분을 같은 기준으로 환산한 것. 공적이전소득에는 공적연금·기초연금·각종 수당이 함께 들어 있으며, 이 통계표에는 세부 항목이 따로 공표되지 않음. 분위는 시점마다 새로 나눈 가구 집단</p>
 <!--/AUTO:cum-->
 <div class="src">자료: 한국은행 ECOS 「소비자물가지수」(901Y009, 분기 평균으로 계산), 국가데이터처 KOSIS 「가계동향조사: 소득5분위별 가구당 가계수지(전국, 1인 이상)」. 매주 자동 갱신</div>
 </div>
