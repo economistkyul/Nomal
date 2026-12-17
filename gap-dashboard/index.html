@@ -176,6 +176,13 @@ svg .lbl{fill:var(--fg);font-weight:700}
 .ctr{display:flex;flex-direction:column;margin:22px 0 10px;padding-top:14px;border-top:2px dashed var(--line)}
 .ctr b{font-size:16px}.ctr span{font-size:12px;color:var(--muted)}
 .cc.cx{background:transparent;border-style:dashed}
+.ft{display:grid;grid-template-columns:78px 1fr auto;gap:8px;align-items:center;font-size:12.5px;margin:4px 0}
+.ft b{font-variant-numeric:tabular-nums;font-size:13px}
+.ftt{position:relative;height:18px}.ftt i,.ftt em{position:absolute;left:0;height:8px;border-radius:4px}.ftt i{top:0;background:var(--prev)}.ftt em{bottom:0}
+.ftt em.a{background:var(--a)}.ftt em.b{background:var(--b)}.ftt em.w{background:#d64541}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--track);border-radius:999px;padding:3px 10px;font-size:12.5px}
+.ccn{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.ccn b.w{color:#d64541}.ccn b.a{color:var(--a)}.ccn b.b{color:var(--b)}
+
 </style>
 </head>
 <body>
@@ -226,7 +233,7 @@ svg .lbl{fill:var(--fg);font-weight:700}
 <text class="ev" x="136" y="44" text-anchor="middle">−2.1%</text><text class="en" x="136" y="68" text-anchor="middle">가구 실질소득</text>
 <text class="en" x="284" y="160" text-anchor="middle">차이 5.6%p</text>
 </svg>
-<div class="note">한국은행 「국민소득(잠정)」(2026.12.), 국가데이터처 「가계동향조사」(2026.11.). 차이는 두 공표 수치의 단순 차이</div>
+<div class="note">한국은행 국민소득(2026.12.), 국가데이터처 가계동향조사(2026.11.)</div>
 </div>
 <div class="legend"><span><i class="fa"></i>국가·기업 지표</span><span><i class="fb"></i>가계 지표</span><span><i class="fp"></i>1년 전 값·참고</span></div>
 </header>
@@ -234,7 +241,7 @@ svg .lbl{fill:var(--fg);font-weight:700}
 <main class="wrap">
 <div class="sec">
 <h2>최근 3년 누적으로 보면: 물가와 일해서 버는 소득</h2>
-<p class="sub">해마다의 물가 상승이 쌓인 결과와, 같은 기간 근로·사업·재산소득의 누적 변화. 공적이전소득은 옅게 덧댐</p>
+<p class="sub">물가 누적 vs 근로·사업·재산소득 누적. 공적이전소득은 옅게</p>
 <!--AUTO:cum-->
 <div class="cumk">
 <div class="ck x"><span>소비자물가 누적 (3년)</span><b>+7.5%</b><em>22.4Q~23.3Q 평균 → 25.4Q~26.3Q 평균</em></div>
@@ -250,41 +257,35 @@ svg .lbl{fill:var(--fg);font-weight:700}
 <div class="gm" style="left:16.2%;width:6.0%" title="근로·사업·재산 −2.7%"></div>
 <div class="g0" style="left:22.2%"></div><div class="cm" style="left:38.8%"></div></div>
 <span class="gv n">−10.2%p</span>
-<span></span><span class="sd">근로·사업·재산 −2.7% · 물가만큼 늘었을 때보다 월 4.2만원 적음 · 공적이전 월 +12.4만원</span><span></span>
 <span class="cl">2분위</span><div class="gt">
 <div class="gp" style="left:32.5%;width:19.6%" title="공적이전 증가 월 17.4만원"></div>
 <div class="gg" style="left:32.5%;width:6.3%" title="물가보다 −2.8%p"></div>
 <div class="gm" style="left:22.2%;width:10.3%" title="근로·사업·재산 +4.6%"></div>
 <div class="g0" style="left:22.2%"></div><div class="cm" style="left:38.8%"></div></div>
 <span class="gv n">−2.8%p</span>
-<span></span><span class="sd">근로·사업·재산 +4.6% · 물가만큼 늘었을 때보다 월 5.6만원 적음 · 공적이전 월 +17.4만원</span><span></span>
 <span class="cl">3분위</span><div class="gt">
 <div class="gp" style="left:42.9%;width:7.4%" title="공적이전 증가 월 11.2만원"></div>
 
 <div class="gm" style="left:22.2%;width:20.7%" title="근로·사업·재산 +9.3%"></div>
 <div class="g0" style="left:22.2%"></div><div class="cm" style="left:38.8%"></div></div>
 <span class="gv">+1.8%p</span>
-<span></span><span class="sd">근로·사업·재산 +9.3% · 물가보다 월 6.2만원 더 늘어남 · 공적이전 월 +11.2만원</span><span></span>
 <span class="cl">4분위</span><div class="gt">
 <div class="gp" style="left:37.1%;width:8.1%" title="공적이전 증가 월 19.1만원"></div>
 <div class="gg" style="left:37.1%;width:1.7%" title="물가보다 −0.8%p"></div>
 <div class="gm" style="left:22.2%;width:14.8%" title="근로·사업·재산 +6.7%"></div>
 <div class="g0" style="left:22.2%"></div><div class="cm" style="left:38.8%"></div></div>
 <span class="gv n">−0.8%p</span>
-<span></span><span class="sd">근로·사업·재산 +6.7% · 물가만큼 늘었을 때보다 월 4.1만원 적음 · 공적이전 월 +19.1만원</span><span></span>
 <span class="cl">상위 20%</span><div class="gt">
 <div class="gp" style="left:38.5%;width:4.9%" title="공적이전 증가 월 21.5만원"></div>
 <div class="gg" style="left:38.5%;width:0.3%" title="물가보다 −0.2%p"></div>
 <div class="gm" style="left:22.2%;width:16.2%" title="근로·사업·재산 +7.3%"></div>
 <div class="g0" style="left:22.2%"></div><div class="cm" style="left:38.8%"></div></div>
 <span class="gv n">−0.2%p</span>
-<span></span><span class="sd">근로·사업·재산 +7.3% · 물가만큼 늘었을 때보다 월 1.5만원 적음 · 공적이전 월 +21.5만원</span><span></span>
 </div>
-<p class="note"><b>3분위</b>: 근로소득 +8.0%, 사업소득 +11.2%로 근로·사업·재산소득이 분위 중 가장 많이 늘었고, 공적이전소득 증가액(월 11.2만원)은 가장 작았음. 가구원 수는 2.26명 → 2.08명으로 감소 폭이 가장 큼. 취업 인원 등 원인은 이 통계표로 확인되지 않으며, 분위는 시점마다 다시 나눈 가구 집단이라 표본·구성 변화의 영향이 있을 수 있음</p>
-<p class="sum">최근 4분기(25.4Q~26.3Q) 평균을 3년 전 4분기(22.4Q~23.3Q) 평균과 비교하면, 하위 20% 가구의 근로·사업·재산소득은 −2.7%로 물가 누적 상승률(+7.5%)보다 10.2%p 낮았고, 물가만큼 늘었을 때보다 가구당 월 4.2만원 적습니다. 같은 기간 공적이전소득은 월 12.4만원 늘었습니다.</p>
-<p class="note">최근 4분기 평균과 3년 전 4분기 평균 비교(한 분기 표본 변동과 계절 영향 완화, 가구당 월평균, 명목). 물가도 같은 12개월씩 평균. 막대 비율은 기준 시점 근로·사업·재산소득 대비. 빗금은 공적이전소득 증가분을 같은 기준으로 환산한 것. 공적이전소득에는 공적연금·기초연금·각종 수당이 함께 들어 있으며, 이 통계표에는 세부 항목이 따로 공표되지 않음. 분위는 시점마다 새로 나눈 가구 집단</p>
+<p class="note"><b>3분위</b>: 근로 +8.0%·사업 +11.2%로 가장 많이 늘었고, 가구원 수 2.26→2.08명(감소 폭 최대). 원인은 이 통계로 확인되지 않음</p>
+<p class="note">4분기 평균끼리 비교, 가구당 월평균(명목). 빗금은 공적이전소득 증가분</p>
 <!--/AUTO:cum-->
-<div class="src">자료: 한국은행 ECOS 「소비자물가지수」(901Y009, 분기 평균으로 계산), 국가데이터처 KOSIS 「가계동향조사: 소득5분위별 가구당 가계수지(전국, 1인 이상)」. 매주 자동 갱신</div>
+<div class="src">자료: 한국은행 ECOS 소비자물가, 국가데이터처 KOSIS 가계동향조사</div>
 </div>
 
 <div class="sec">
@@ -313,7 +314,7 @@ svg .lbl{fill:var(--fg);font-weight:700}
 
 <div class="sec">
 <h2>2. 성장과 소비, 금리와 심리</h2>
-<p class="sub">한국은행 ECOS Open API 원자료, 매주 자동 갱신. 선 끝 숫자가 최신값</p>
+<p class="sub">선 끝 숫자가 최신값</p>
 <div class="two lcg">
 <div class="ch">
 <!--AUTO:ecos-gdp-->
@@ -372,7 +373,7 @@ svg .lbl{fill:var(--fg);font-weight:700}
 <div class="ch">
 <!--AUTO:ecos-rate-->
 <h3>기준금리와 신규 주택담보대출 금리</h3>
-<p class="cap">월별, 예금은행 신규취급액 가중평균. 주담대는 공표 시차로 한두 달 늦습니다</p>
+<p class="cap">월별, 신규취급액 기준</p>
 <svg class="lc" viewBox="0 0 600 320" width="100%" role="img" aria-label="기준금리와 신규 주담대 금리">
 <line class="ax" x1="52" x2="460" y1="280.0" y2="280.0"/><text x="44" y="286.0" text-anchor="end">2%</text>
 <line class="ax" x1="52" x2="460" y1="216.0" y2="216.0"/><text x="44" y="222.0" text-anchor="end">3%</text>
@@ -483,13 +484,13 @@ svg .lbl{fill:var(--fg);font-weight:700}
 <!--/AUTO:cpi-->
 </div>
 </div>
-<div class="src">자료: 한국은행 ECOS 「국내총생산에 대한 지출(계절조정)」(200Y102), 「한국은행 기준금리」(722Y001), 「예금은행 가중평균금리」(121Y006), 「소비자동향조사」(511Y002), 「소비자물가지수」(901Y009). 누적 지수와 물가 상승률은 원자료로 계산</div>
+<div class="src">자료: 한국은행 ECOS</div>
 </div>
 
 <div class="sec">
 <h2>3. 소득분위별로 나눠 보면</h2>
 <!--AUTO:kosis-quint-->
-<p class="sub">최근 4분기(25.4Q~26.3Q) 평균을 그 1년 전 4분기 평균과 비교한 증감률(%), 가구당 월평균. 작은 글씨는 2026년 3분기 한 분기의 전년동기비</p>
+<p class="sub">최근 4분기(25.4Q~26.3Q) 평균의 1년 전 대비 증감률(%). 작은 글씨는 최신 분기</p>
 <div class="three"><div class="qp"><h3>소득</h3><p class="cap">축 ±5%</p><div class="dvs"><span class="lb">1분위 (하위)<span class="qv">최신 분기 −2.7%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:57.5%" title="1분위 +2.9%"></div><span class="val">+2.9%</span></div>
 <span class="lb">2분위<span class="qv">최신 분기 +1.7%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:51.5%" title="2분위 +2.6%"></div><span class="val">+2.6%</span></div>
 <span class="lb">3분위<span class="qv">최신 분기 +0.5%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:43.9%" title="3분위 +2.2%"></div><span class="val">+2.2%</span></div>
@@ -504,12 +505,12 @@ svg .lbl{fill:var(--fg);font-weight:700}
 <span class="lb">4분위<span class="qv">최신 분기 +9.5%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:33.7%" title="4분위 +8.4%"></div><span class="val">+8.4%</span></div>
 <span class="lb">5분위 (상위)<span class="qv">최신 분기 +22.0%</span></span><div class="ng"></div><div class="ps"><div class="bar fb" style="width:65.3%" title="5분위 +16.3%"></div><span class="val">+16.3%</span></div></div></div></div>
 <!--/AUTO:kosis-quint-->
-<div class="src">자료: 국가데이터처 KOSIS 「가계동향조사: 소득5분위별 가구당 가계수지(전국, 1인 이상)」 Open API 원자료. 증감률은 원자료로 계산</div>
+<div class="src">자료: 국가데이터처 KOSIS 가계동향조사</div>
 </div>
 
 <div class="sec">
 <h2>4. 가계 지표: 1년 전과 지금</h2>
-<p class="sub">회색은 1년 전, 주황은 최근값. 막대는 모두 0에서 시작합니다</p>
+<p class="sub">회색 1년 전, 주황 최근</p>
 <div class="mult">
 <div class="tile"><h3>기준금리</h3><div class="when">2025.11 → 2026.11</div>
 <div class="pr"><span>1년 전</span><div class="tk"><div class="f fp" style="width:71.4%"></div></div><span class="n o">2.50%</span></div>
@@ -549,7 +550,7 @@ svg .lbl{fill:var(--fg);font-weight:700}
 
 <div class="sec">
 <h2>5. 채무·물가·자산·고용</h2>
-<p class="sub">공식 발표 보도로 확인한 값</p>
+
 <div class="charts">
 <div class="ch">
 <h3>채무조정·폐업 관련 지표 증가율 (전년동기비)</h3>
@@ -579,7 +580,7 @@ svg .lbl{fill:var(--fg);font-weight:700}
 <div class="stack"><div class="fb" style="width:60.4%">1천만원 미만 60.4%</div><div class="fp" style="width:39.6%;color:var(--fg)">그 외 39.6%</div></div>
 <div class="note" style="margin-top:8px">보유 금액 (1,014.4조원)</div>
 <div class="stack"><div class="fb" style="width:6%;min-width:28px">1.9%</div><div class="fp" style="width:34.3%;color:var(--fg)">중간 38.4%</div><div class="fa" style="width:59.7%">5억원 이상 59.7%</div></div>
-<div class="note">5억원 이상 보유자(상위 1%대) 비중: 2021년 말 54.9% → 2025년 말 59.7%. 1.9% 막대는 읽기 위해 최소 폭으로 표시. 12월 결산 상장법인 기준, ETF 제외</div>
+<div class="note">5억원 이상 보유자 비중 54.9%(2021) → 59.7%(2025)</div>
 </div>
 <div class="ch">
 <h3>연령·업종별 취업자 증감 (10월, 전년동월비)</h3>
@@ -606,72 +607,73 @@ svg .lbl{fill:var(--fg);font-weight:700}
 </div>
 
 <div class="sec">
-<h2>6. 국가 간 비교: 한국의 특수성과 비슷한 국면의 다른 나라</h2>
-<p class="sub">국가 총량은 좋은데 가계 체감은 다른 국면. 지표 → 대응 → 결과 순서로 나란히 봅니다</p>
+<h2>6. 국가 간 비교</h2>
+<p class="sub">국가는 좋은데 가계는 다른 국면 vs 함께 좋아진 국면</p>
+<div class="sleg"><span><i style="background:var(--a)"></i>국가·기업</span><span><i style="background:var(--b)"></i>가계</span><span><i style="background:#d64541"></i>악화</span><span><i style="background:var(--prev)"></i>이전</span></div>
 <div class="kr">
-<div class="krh"><b>한국 지금</b><span>2026년</span></div>
-<div class="vs"><span>실질GDP (3분기, 전년동기비)</span><div class="vt"><div class="vb a" style="width:88%"></div></div><b class="va">+3.5%</b>
-<span>가계 실질소득 (가계동향)</span><div class="vt"><div class="vb b" style="width:52%"></div></div><b class="vbv">−2.1%</b></div>
+<div class="krh"><b>한국</b><span>2026</span></div>
+<div class="vs"><span>실질GDP (3Q, 전년비)</span><div class="vt"><div class="vb a" style="width:88%"></div></div><b class="va">+3.5%</b>
+<span>가계 실질소득</span><div class="vt"><div class="vb b" style="width:52%"></div></div><b class="vbv">−2.1%</b></div>
 <div class="krf">
-<div><b>448억달러</b>6월 반도체 수출, 처음으로 월 400억달러 돌파</div>
-<div><b>85.1%</b>GDP 대비 가계부채(2026.1분기, BIS). 정점 99.1%(2021.3분기). 한국은행: 주요 선진국보다 높은 수준</div>
-<div><b>+26.4%</b>2분기 명목GDP 전년동기비, 1979년 이후 최고. 가계부채 비율 하락은 주로 명목GDP 증가 때문</div>
+<div><b>448억달러</b>6월 반도체 수출, 월 최대</div>
+<div><b>85.1%</b>GDP 대비 가계부채 (2026.1Q, BIS)</div>
+<div><b>+26.4%</b>2Q 명목GDP, 1979년 이후 최고</div>
 </div>
-<p class="note">한국의 특징: 반도체 한 업종에 수출이 몰려 있고, 가계부채가 높은 상태에서 고금리를 맞았다는 점. 아래 세 나라는 각각 이 중 한 면이 닮았던 시기입니다</p>
 </div>
 <div class="cmp">
-<div class="cc"><div class="cch"><b>일본</b><span>1985~1991 · 엔고 이후 자산 호황</span></div>
+<div class="cc"><div class="cch"><b>일본</b><span>1985~1991 · 자산 호황</span></div>
 <div class="ccl">지표</div>
-<div class="ccn"><div><b>13,113 → 38,915</b>닛케이지수, 1985년 말 → 1989.12.29 (약 3배)</div><div><b>+302.9%</b>6대 도시 상업지 가격, 1985 → 1991</div></div>
+<div class="ft"><span>닛케이지수</span><div class="ftt"><i style="width:34%"></i><em class="a" style="width:100%"></em></div><b>13,113 → 38,915</b></div>
+<div class="ccn"><div><b>+303%</b>6대 도시 상업지 가격</div></div>
 <div class="ccl">대응</div>
-<ul><li>1986~87 재할인율 5.0% → 2.5% 인하 (엔고 불황·내수 확대 목적)</li><li>1989.5~1990.8 2.5% → 6.0% 다섯 차례 인상</li><li>1990.3 부동산 대출 총량규제(은행 행정지도)</li></ul>
+<div class="chips"><span>금리 5.0 → 2.5%</span><span>금리 2.5 → 6.0%</span><span>부동산대출 총량규제</span></div>
 <div class="ccl">결과</div>
-<ul><li>닛케이 1990년 한 해 43% 하락, 지가는 1992년부터 하락. 닛케이 2003.3 7,862</li><li>1997~98 대형 금융기관 연쇄 파산, 9.3조엔 공적자금</li><li>2017년 GDP가 1997년보다 2.6% 높은 수준</li></ul>
+<div class="ccn"><div><b class="w">−43%</b>닛케이, 1990년 한 해</div><div><b class="w">9.3조엔</b>금융기관 공적자금 (1997~98)</div></div>
 </div>
-<div class="cc"><div class="cch"><b>독일</b><span>2003~2015 · 수출 호황과 임금 억제</span></div>
+<div class="cc"><div class="cch"><b>독일</b><span>2003~2015 · 수출 호황, 임금 억제</span></div>
 <div class="ccl">지표</div>
-<div class="ccn"><div><b>약 6% → 8% 이상</b>GDP 대비 경상수지 흑자, 2008 → 2015</div><div><b>≈ 1999년 수준</b>2017년 중위 실질 가구소득</div></div>
+<div class="vs"><span>경상흑자 (GDP 대비)</span><div class="vt"><div class="vb a" style="width:80%"></div></div><b class="va">8%+</b>
+<span>중위 실질 가구소득</span><div class="vt"><div class="vb b" style="width:2%"></div></div><b class="vbv">≈ 1999</b></div>
 <div class="ccl">대응</div>
-<ul><li>1995년부터 노사 임금 억제</li><li>2003~05 하르츠 개혁(실업급여 32개월 → 1년 등)</li><li>2015 법정 최저임금 도입</li></ul>
+<div class="chips"><span>임금 억제</span><span>하르츠 개혁</span><span>최저임금 (2015)</span></div>
 <div class="ccl">결과</div>
-<ul><li>취업자 3,900만(2003) → 4,350만(2017), 개혁의 실업률 하락 효과 약 1.5%p 추정</li><li>시간당 10유로 미만 근로자 20%(2014), 빈곤위험률 약 11% → 16%</li><li>최저임금 도입 해 하위 20% 시간당 임금 약 20% 상승, EU 최대 임금 격차 축소(2015)</li></ul>
+<div class="ft"><span>취업자</span><div class="ftt"><i style="width:90%"></i><em class="b" style="width:100%"></em></div><b>3,900 → 4,350만</b></div>
+<div class="ft"><span>빈곤위험률</span><div class="ftt"><i style="width:69%"></i><em class="w" style="width:100%"></em></div><b>11 → 16%</b></div>
 </div>
-<div class="cc"><div class="cch"><b>대만</b><span>2021~현재 · AI 반도체 호황 <i class="ing">진행 중</i></span></div>
+<div class="cc"><div class="cch"><b>대만</b><span>2021~ · AI 반도체 호황 <i class="ing">진행 중</i></span></div>
 <div class="ccl">지표</div>
-<div class="vs"><span>GDP 성장률 2025</span><div class="vt"><div class="vb a" style="width:86%"></div></div><b class="va">+8.63%</b>
-<span>실질 평균임금 2025</span><div class="vt"><div class="vb b" style="width:14%"></div></div><b class="vbv">+1.4%</b></div>
-<div class="ccn"><div><b>20% 이상</b>GDP 중 반도체 비중</div><div><b>0.308 → 0.341</b>지니계수, 1980 → 2024</div></div>
+<div class="vs"><span>GDP 성장률 2025</span><div class="vt"><div class="vb a" style="width:86%"></div></div><b class="va">+8.6%</b>
+<span>실질 평균임금</span><div class="vt"><div class="vb b" style="width:14%"></div></div><b class="vbv">+1.4%</b></div>
+<div class="ft"><span>지니계수</span><div class="ftt"><i style="width:90%"></i><em class="w" style="width:100%"></em></div><b>0.308 → 0.341</b></div>
 <div class="ccl">대응</div>
-<ul><li>2020.12 이후 주택대출 선별 신용통제 5차례</li><li>특정지역 두 번째 주택대출 LTV 70%(2023.6) → 60%(2024.6), 지급준비율 0.25%p 인상(2024.7)</li><li>2023 초과세수로 1인당 6,000대만달러 현금 지급(총 1,400억)</li></ul>
+<div class="chips"><span>주택대출 통제 5차례</span><span>LTV 70 → 60%</span><span>1인당 현금 지급</span></div>
 <div class="ccl">결과</div>
-<ul><li>은행 대출 중 부동산 비중 높은 수준 지속(중앙은행, 2024.6)</li><li>중앙은행 총재 'K자형 경제' 언급, 근로자 70%가 평균임금 미만</li><li>설문 응답자 40%가 가계 재정 불안(2026.4)</li></ul>
+<div class="ccn"><div><b class="w">70%</b>근로자가 평균임금 미만</div><div><b class="w">40%</b>가계 재정 불안 응답</div></div>
 </div>
 </div>
-<div class="ctr"><b>대비: 성장이 가계로 넓게 퍼진 시기</b><span>국가 성장과 가계 지표가 같은 방향으로 움직인 사례</span></div>
+<div class="ctr"><b>대비: 성장이 가계로 퍼진 시기</b></div>
 <div class="cmp">
 <div class="cc cx"><div class="cch"><b>서독</b><span>1948~1960년대 · 라인강의 기적</span></div>
 <div class="ccl">지표</div>
-<div class="ccn"><div><b>+73%</b>실질임금 구매력, 1950 → 1960</div><div><b>0.7~0.8%</b>실업률, 1961~1966 (역대 최저)</div></div>
+<div class="ccn"><div><b class="b">+73%</b>실질임금 1950 → 60</div><div><b class="b">0.7%</b>실업률 1961~66</div></div>
 <div class="ccl">대응</div>
-<ul><li>1948 화폐개혁(라이히스마르크 → 도이치마르크), 물가 안정</li><li>에르하르트의 가격 통제 폐지</li><li>1948~50 소득세 인하: 연소득 약 2,400마르크 근로자 한계세율 85% → 18%</li></ul>
-<div class="ccl">결과</div>
-<ul><li>가구 보유율 1962 → 1973: 냉장고 52% → 93%, TV 34% → 87%, 자동차 27% → 55%</li><li>1950년대 투자 비중이 높고 수출액은 한국전쟁 전후로 두 배 이상</li></ul>
+<div class="chips"><span>화폐개혁 1948</span><span>가격통제 폐지</span><span>한계세율 85 → 18%</span></div>
+<div class="ccl">결과 · 가구 보유율 1962 → 1973</div>
+<div class="ft"><span>냉장고</span><div class="ftt"><i style="width:52%"></i><em class="b" style="width:93%"></em></div><b>52 → 93%</b></div>
+<div class="ft"><span>TV</span><div class="ftt"><i style="width:34%"></i><em class="b" style="width:87%"></em></div><b>34 → 87%</b></div>
+<div class="ft"><span>자동차</span><div class="ftt"><i style="width:27%"></i><em class="b" style="width:55%"></em></div><b>27 → 55%</b></div>
 </div>
 <div class="cc cx"><div class="cch"><b>일본</b><span>1955~1973 · 고도성장기</span></div>
 <div class="ccl">지표</div>
-<div class="ccn"><div><b>연 약 10%</b>GNP 성장률, 1957~1973</div><div><b>2배</b>도시 가구 월평균 소비, 1955 → 1970</div></div>
+<div class="ccn"><div><b class="a">연 10%</b>GNP 성장 1957~73</div><div><b class="b">2배</b>도시 가구 소비 1955 → 70</div></div>
 <div class="ccl">대응</div>
-<ul><li>1960 이케다 내각 '소득배증계획': 10년 안에 경제 규모 2배(연 7.2%) 목표</li><li>통상산업성(MITI)·일본개발은행이 전략산업에 자금 배분</li><li>수입 자유화 단계 확대: 1956년 22% → 1960년 41%</li></ul>
+<div class="chips"><span>소득배증계획 1960</span><span>전략산업 자금 배분</span><span>수입 자유화 22 → 41%</span></div>
 <div class="ccl">결과</div>
-<ul><li>평균 10% 넘게 성장해 7년이 안 돼 경제 규모 2배</li><li>가계 지출이 식료품·의류에서 여가·가구·교통·통신으로 이동</li><li>1973 석유파동으로 산업생산 20% 감소, 고도성장 종료</li></ul>
+<div class="ccn"><div><b>7년</b>경제 규모 2배까지</div><div><b class="w">−20%</b>산업생산, 1973 석유파동</div></div>
 </div>
 </div>
-<div class="src">자료: 일본 — 일본 재무성 재무종합정책연구소 「재정금융정책 1972~1990」 3장, 위키백과 「일본 자산가격 거품」(일본은행 재할인율·지가·닛케이 수치 인용). 서독·고도성장기 일본 — 위키백과 「Wirtschaftswunder」·「Japanese economic miracle」. 독일 — CER 정책브리프(2017.7.), 세인트루이스 연준(2017.6.), Eurofound(최저임금). 대만 — Al Jazeera(2026.5., 주계총처·대만증권거래소 인용), 대만 중앙은행 보도자료(2024.6.13.), Al Jazeera(2023.1.). 한국 — 헤럴드경제(BIS·한국은행 인용, 2026.12.), Korea Times(OECD 한국경제보고서, 2026.7.), 한국은행·국가데이터처</div>
-<h3 style="margin-top:22px">참고: 최근 OECD 가계 실질소득</h3>
-<div class="two">
-<div class="ch">
-<h3>2026년 1분기 주요국 가계 실질소득 (1인당, 전기비)</h3>
-<p class="cap">발표에서 수치가 확인된 국가만 표시. 축 ±1%</p>
+<div class="ch" style="margin-top:22px">
+<h3>최근 주요국 가계 실질소득 (2026.1Q, 1인당, 전기비)</h3>
 <div class="dvs">
 <span class="lb">이탈리아</span><div class="ng"></div><div class="ps"><div class="bar fp2" style="width:80.0%" title="이탈리아 +0.8%"></div><span class="val">+0.8%</span></div>
 <span class="lb">캐나다</span><div class="ng"></div><div class="ps"><div class="bar fp2" style="width:20.0%" title="캐나다 +0.2%"></div><span class="val">+0.2%</span></div>
@@ -681,45 +683,14 @@ svg .lbl{fill:var(--fg);font-weight:700}
 <span class="lb">프랑스</span><div class="ng"><span class="val">-0.1%</span><div class="bar fp2" style="width:10.0%" title="프랑스 -0.1%"></div></div><div class="ps"></div>
 <span class="lb">영국</span><div class="ng"><span class="val">-0.8%</span><div class="bar fp2" style="width:80.0%" title="영국 -0.8%"></div></div><div class="ps"></div>
 </div>
-<p class="note">한국·일본은 확인한 발표문과 보도에 국가별 수치가 없어 표시하지 않았습니다.</p>
 </div>
-<div class="ch">
-<h3>OECD 전체: GDP와 가계소득 (1인당, 실질, 전기비)</h3>
-<p class="cap">같은 분기에 두 지표가 다른 방향으로 움직이기도 합니다</p>
-<div class="pair">
-<span class="h">분기</span><span class="h">실질GDP</span><span class="h">가계 실질소득</span>
-<span>2025 4분기</span><span style="color:var(--a);font-weight:700">+0.2%</span><span style="font-weight:700">+0.6%</span>
-<span>2026 1분기</span><span style="color:var(--a);font-weight:700">+0.3%</span><span style="font-weight:700">+0.2%</span>
-<span>2026 2분기</span><span class="note">확인 못함</span><span style="font-weight:700">−0.1%</span>
-</div>
-<div class="kbox"><b>한국 참고</b> · 2026년 3분기 실질GDP 전년동기비 +3.5%, 가계동향조사 가구 실질소득 −2.1%. 한국 수치는 표본조사 기준의 가구당·전년동기비라 OECD(국민계정 기준, 1인당, 전기비)와 직접 비교되지 않습니다.</div>
-</div>
-</div>
-<div class="src">자료: OECD 「Growth and economic well-being」 2026년 1분기(2026.8.)·2분기 발표, 국가별 수치는 Euronews 보도(2026.8.)로 확인. 한국: 한국은행 「국민소득(잠정)」(2026.12.), 국가데이터처 「가계동향조사」(2026.11.)</div>
+<div class="src">자료: 일본 재무성 재무종합정책연구소, CER·세인트루이스 연준·Eurofound, 대만 중앙은행·Al Jazeera, BIS, OECD, 위키백과(일본 자산가격 거품·Wirtschaftswunder·Japanese economic miracle), 한국은행·국가데이터처</div>
 </div>
 
 <div class="sec">
-<h2>7. 연구 문헌이 다루는 연결 고리</h2>
-<p class="sub">위 지표들과 관련된 주요 기관 연구의 내용 요약. 직접 읽은 자료만 실었습니다</p>
-<div class="lit">
-<div class="card"><div class="who">OECD 경제국 워킹페이퍼, 2017 (Schwellnus 외)</div><b>생산성과 중위임금의 분리</b>지난 20여 년간 대부분 OECD 국가에서 노동생산성 증가와 실질 중위임금 증가가 분리되었다고 분석. 노동소득분배율 하락(약 3분의 2 국가)과 평균 대비 중위임금 비율 하락(2개국 외 전부)이 함께 작용.<div class="link">→ 1·5번: 국가 총량과 중간·하위 가구 지표의 차이</div></div>
-<div class="card"><div class="who">국제결제은행(BIS) 연차보고서, 2021, 2장</div><b>통화정책의 분배 효과</b>금리 변화는 채무자와 채권자 사이에 이자소득을 재분배하고, 저소득층은 차입 제약 때문에 금리 인하의 혜택을 덜 받을 수 있으며, 실업은 저숙련 노동자에게 더 크고 길게 영향을 준다고 정리.<div class="link">→ 2·3번: 금리, 이자비용, 연체율</div></div>
-<div class="card"><div class="who">IMF 한국 연례협의(Article IV) 보도자료, 2025.11.</div><b>내수 약화와 반도체 위험</b>2025년 성장률 0.9%, 2026년 1.8% 전망(당시). 내수 증가율이 2023년 1.4%에서 2025년 0.1%로 낮아졌고, 반도체 부문 둔화를 하방 위험으로, 대·중소기업 생산성 격차를 구조 과제로 언급.<div class="link">→ 2번: 성장과 민간소비의 흐름</div></div>
-<div class="card" style="border-left-color:var(--prev)"><div class="who">한국은행 보고서, 2026.10. (연합뉴스 보도로 확인)</div><b>반도체 호황의 소비 파급 경로</b>상반기 성장률 3.8%에 비해 민간소비 2.6%로 상대적으로 완만하다고 평가. 성과급, 배당, 세수 증가에 따른 이전지출, 원화 강세에 따른 구매력 등 네 경로로 2027년에 소비 회복이 넓어질 것으로 전망하고, 가계부채·주택경기·주가 조정을 위험 요인으로 제시.<div class="link">→ 2·5번: 기업 이익과 가계 소득 사이의 시차</div></div>
-</div>
-<div class="src">자료: OECD Economics Department Working Papers No. 1373 「Decoupling of wages from productivity: Macro-level facts」(2017), BIS 「Annual Economic Report 2021」 Ch. II 「The distributional footprint of monetary policy」, IMF 보도자료 25/385(2025.11.21.), The Korea Times·연합뉴스(2026.10.22.). 회색 테두리는 원문 대신 보도로 확인한 자료</div>
-</div>
-
-<div class="sec">
-<h2>8. 데이터 연결과 유의사항</h2>
-<dl class="meth">
-<dt>원자료 연결</dt><dd>맨 위 가계 숫자, 2번(한국은행 ECOS)과 3번(국가데이터처 KOSIS 「가계동향조사」)은 Open API 원자료로 매주 자동 갱신됩니다. 그 밖의 수치는 각 기관 공식 발표를 보도한 기사로 확인한 값이며, 출처에 발표 시점을 적었습니다. 인증키는 페이지에 넣지 않습니다.</dd>
-<dt>비교 방식</dt><dd>같은 기간의 국가·기업 지표와 가계 지표를 나란히 보여 주며, 단위가 다른 지표는 합산하지 않습니다. '실질GDP 증가율 − 가구 실질소득 증감률'은 두 공표 수치의 단순 차이입니다. 국가 간 비교는 OECD 국민계정 기준이라 국내 가계동향조사와 정의가 다릅니다.</dd>
-<dt>갱신 주기</dt><dd>매월: 수출입동향, 소비자물가, 고용동향, 소비자동향조사, 은행 금리·연체율 / 분기: 가계동향조사, 국민소득, OECD 가계소득 / 수시: 금융통화위원회 결정, 법원 회생·파산 통계</dd>
-<dt>해석 시 유의</dt><dd>분기 가계동향은 표본조사라 변동성이 있고, 분배 지표의 최종 판단은 연간 가계금융복지조사로 합니다. 분위별·연령별 증감에는 가구 구성 변화, 기저효과 등 여러 요인이 섞여 있습니다. 문헌 요약은 각 연구의 결론을 옮긴 것이며 한국의 현재 상황에 대한 판단이 아닙니다. 막대와 점에 마우스를 올리면 값이 보입니다.</dd>
-</dl>
+<p class="note">주요 지표는 한국은행 ECOS·국가데이터처 KOSIS 원자료로 매주 자동 갱신. 그 밖의 수치는 각 기관 공식 발표 기준.</p>
 </div>
 </main>
-<footer class="wrap" style="padding:8px 16px 40px"><div class="note">공표 통계와 공개 연구를 모아 정리한 현황 자료입니다.</div></footer>
+<footer class="wrap" style="padding:8px 16px 40px"><div class="note">공표 통계를 모아 정리한 현황 자료입니다.</div></footer>
 </body>
 </html>
