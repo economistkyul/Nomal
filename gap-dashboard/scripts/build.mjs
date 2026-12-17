@@ -139,7 +139,7 @@ ${lineChart({ series: [{ data: y, color: 'var(--b)', label: '물가', tip: (v) =
         ['이자비용', ch('전체평균', '이자비용'), '가구 평균'],
         ['흑자액', ch('전체평균', '흑자액'), '소득 − 지출, 가구 평균'],
       ].filter((x) => x[1] != null);
-      blocks['hero-hh'] = hero.map(([n, v, sub]) => `<div class="hn"><span class="hl">${n}</span><b>${sgn(v)}%</b><span class="hs">${sub}</span></div>`).join('\n')
+      blocks['hero-hh'] = hero.map(([n, v, sub]) => { const bad = n === '이자비용' && v > 0; return `<div class="hn${bad ? ' bad' : ''}"><span class="hl">${n}</span><b>${sgn(v)}%</b><span class="hs">${bad ? '▲ 이자 부담 증가 · ' : ''}${sub}</span></div>`; }).join('\n')
         + `\n<p class="hsrc">국가데이터처 KOSIS 「가계동향조사」 ${qn}, 전년동기비</p>`;
       const Q = ['1분위', '2분위', '3분위', '4분위', '5분위'];
       // 분위별 비교: 최근 4분기 평균 vs 그 1년 전 4분기 평균 (한 분기 표본 변동 완화)
@@ -153,16 +153,17 @@ ${lineChart({ series: [{ data: y, color: 'var(--b)', label: '물가', tip: (v) =
       const rowsFor = (c2) => Q.map((q) => [q, main(q, c2), ch(q, c2)]).filter((x) => x[1] != null);
       const qs = (t) => `${t.slice(2, 4)}.${Number(t.slice(4))}Q`;
       const scale = (c2s) => Math.max(5, Math.ceil(Math.max(...c2s.flatMap((c) => rowsFor(c).map((x) => Math.abs(x[1])))) / 5) * 5);
-      const bar = (q, v, M, vq) => {
+      const bar = (q, v, M, vq, cost) => {
         const w = (Math.abs(v) / M) * 100;
+        const fc = cost ? (v > 0 ? 'fw' : 'fok') : 'fb';
         return `<span class="lb">${q === '1분위' ? '1분위 (하위)' : q === '5분위' ? '5분위 (상위)' : q}${use4 && vq != null ? `<span class="qv">최신 분기 ${sgn(vq)}%</span>` : ''}</span>`
-          + (v < 0 ? `<div class="ng"><span class="val">${sgn(v)}%</span><div class="bar fb" style="width:${w.toFixed(1)}%" title="${q} ${sgn(v)}%"></div></div><div class="ps"></div>`
-                   : `<div class="ng"></div><div class="ps"><div class="bar fb" style="width:${w.toFixed(1)}%" title="${q} ${sgn(v)}%"></div><span class="val">${sgn(v)}%</span></div>`);
+          + (v < 0 ? `<div class="ng"><span class="val">${sgn(v)}%</span><div class="bar ${fc}" style="width:${w.toFixed(1)}%" title="${q} ${sgn(v)}%"></div></div><div class="ps"></div>`
+                   : `<div class="ng"></div><div class="ps"><div class="bar ${fc}" style="width:${w.toFixed(1)}%" title="${q} ${sgn(v)}%"></div><span class="val${cost && v > 0 ? ' wv' : ''}">${sgn(v)}%</span></div>`);
       };
       const M1 = scale(['소득', '처분가능소득']), M2 = scale(['이자비용']);
-      const panel = (title, c2, M) => `<div class="qp"><h3>${title}</h3><p class="cap">축 ±${M}%</p><div class="dvs">${rowsFor(c2).map(([q, v, vq]) => bar(q, v, M, vq)).join('\n')}</div></div>`;
+      const panel = (title, c2, M, cost) => `<div class="qp${cost ? ' cost' : ''}"><h3>${title}</h3>${cost ? '<div class="dir w"><b>▲ 오른쪽 = 부담 증가</b><span>늘수록 가계에 불리</span></div>' : ''}<p class="cap">축 ±${M}%</p><div class="dvs">${rowsFor(c2).map(([q, v, vq]) => bar(q, v, M, vq, cost)).join('\n')}</div></div>`;
       blocks['kosis-quint'] = `<p class="sub">${use4 ? `최근 4분기(${qs(last4[0])}~${qs(last4[3])}) 평균의 1년 전 대비 증감률(%). 작은 글씨는 최신 분기` : `${qn}, 가구당 월평균 금액의 전년동기 대비 증감률(%)`}</p>
-<div class="three">${panel('소득', '소득', M1)}${panel('처분가능소득', '처분가능소득', M1)}${panel('이자비용', '이자비용', M2)}</div>`;
+<div class="three">${panel('소득', '소득', M1)}${panel('처분가능소득', '처분가능소득', M1)}${panel('이자비용', '이자비용', M2, true)}</div>`;
     }
   }
 
