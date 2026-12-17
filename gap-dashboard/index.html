@@ -157,6 +157,22 @@ svg .lbl{fill:var(--fg);font-weight:700}
 .dir.g b{color:#fff;background:#2e9d5b}
 .dir span{font-size:11px;color:var(--muted)}
 .qv{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.kr{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;background:var(--card)}
+.krh{display:flex;gap:8px;align-items:baseline;margin-bottom:8px}.krh b{font-size:18px}.krh span{font-size:12px;color:var(--muted)}
+.krf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.krf b{display:block;font-size:24px;color:var(--fg);font-weight:800}
+.vs{display:grid;grid-template-columns:150px 1fr 64px;gap:6px 10px;align-items:center;font-size:13px}
+.vt{height:20px;background:var(--track);border-radius:5px}.vb{height:100%;border-radius:5px}.vb.a{background:var(--a)}.vb.b{background:var(--b)}
+.va{color:var(--a);text-align:right;font-size:16px}.vbv{color:var(--b);text-align:right;font-size:16px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.cc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);font-size:13.5px}
+.cch{display:flex;flex-direction:column;margin-bottom:6px}.cch b{font-size:20px}.cch span{font-size:12px;color:var(--muted)}
+.ing{font-style:normal;font-size:11px;background:var(--tb);color:var(--b);padding:1px 6px;border-radius:999px;margin-left:4px}
+.ccl{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--muted);margin:10px 0 4px;border-top:1px solid var(--line);padding-top:8px}
+.ccn{display:grid;gap:6px;font-size:12px;color:var(--muted)}.ccn b{display:block;font-size:18px;color:var(--fg)}
+.cc ul{margin:0;padding-left:18px}.cc li{margin:2px 0}
+.cc .vs{grid-template-columns:110px 1fr 56px;margin-bottom:8px}
+@media (max-width:560px){.vs{grid-template-columns:110px 1fr 56px}}
 </style>
 </head>
 <body>
@@ -587,8 +603,49 @@ svg .lbl{fill:var(--fg);font-weight:700}
 </div>
 
 <div class="sec">
-<h2>6. 국가 간 비교: OECD 가계소득</h2>
-<p class="sub">OECD 「Growth and economic well-being」 분기 발표. 1인당 실질 가계 총처분가능소득, 전기 대비 증감률</p>
+<h2>6. 국가 간 비교: 한국의 특수성과 비슷한 국면의 다른 나라</h2>
+<p class="sub">국가 총량은 좋은데 가계 체감은 다른 국면. 지표 → 대응 → 결과 순서로 나란히 봅니다</p>
+<div class="kr">
+<div class="krh"><b>한국 지금</b><span>2026년</span></div>
+<div class="vs"><span>실질GDP (3분기, 전년동기비)</span><div class="vt"><div class="vb a" style="width:88%"></div></div><b class="va">+3.5%</b>
+<span>가계 실질소득 (가계동향)</span><div class="vt"><div class="vb b" style="width:52%"></div></div><b class="vbv">−2.1%</b></div>
+<div class="krf">
+<div><b>448억달러</b>6월 반도체 수출, 처음으로 월 400억달러 돌파</div>
+<div><b>85.1%</b>GDP 대비 가계부채(2026.1분기, BIS). 정점 99.1%(2021.3분기). 한국은행: 주요 선진국보다 높은 수준</div>
+<div><b>+26.4%</b>2분기 명목GDP 전년동기비, 1979년 이후 최고. 가계부채 비율 하락은 주로 명목GDP 증가 때문</div>
+</div>
+<p class="note">한국의 특징: 반도체 한 업종에 수출이 몰려 있고, 가계부채가 높은 상태에서 고금리를 맞았다는 점. 아래 세 나라는 각각 이 중 한 면이 닮았던 시기입니다</p>
+</div>
+<div class="cmp">
+<div class="cc"><div class="cch"><b>일본</b><span>1985~1991 · 엔고 이후 자산 호황</span></div>
+<div class="ccl">지표</div>
+<div class="ccn"><div><b>13,113 → 38,915</b>닛케이지수, 1985년 말 → 1989.12.29 (약 3배)</div><div><b>+302.9%</b>6대 도시 상업지 가격, 1985 → 1991</div></div>
+<div class="ccl">대응</div>
+<ul><li>1986~87 재할인율 5.0% → 2.5% 인하 (엔고 불황·내수 확대 목적)</li><li>1989.5~1990.8 2.5% → 6.0% 다섯 차례 인상</li><li>1990.3 부동산 대출 총량규제(은행 행정지도)</li></ul>
+<div class="ccl">결과</div>
+<ul><li>닛케이 1990년 한 해 43% 하락, 지가는 1992년부터 하락. 닛케이 2003.3 7,862</li><li>1997~98 대형 금융기관 연쇄 파산, 9.3조엔 공적자금</li><li>2017년 GDP가 1997년보다 2.6% 높은 수준</li></ul>
+</div>
+<div class="cc"><div class="cch"><b>독일</b><span>2003~2015 · 수출 호황과 임금 억제</span></div>
+<div class="ccl">지표</div>
+<div class="ccn"><div><b>약 6% → 8% 이상</b>GDP 대비 경상수지 흑자, 2008 → 2015</div><div><b>≈ 1999년 수준</b>2017년 중위 실질 가구소득</div></div>
+<div class="ccl">대응</div>
+<ul><li>1995년부터 노사 임금 억제</li><li>2003~05 하르츠 개혁(실업급여 32개월 → 1년 등)</li><li>2015 법정 최저임금 도입</li></ul>
+<div class="ccl">결과</div>
+<ul><li>취업자 3,900만(2003) → 4,350만(2017), 개혁의 실업률 하락 효과 약 1.5%p 추정</li><li>시간당 10유로 미만 근로자 20%(2014), 빈곤위험률 약 11% → 16%</li><li>최저임금 도입 해 하위 20% 시간당 임금 약 20% 상승, EU 최대 임금 격차 축소(2015)</li></ul>
+</div>
+<div class="cc"><div class="cch"><b>대만</b><span>2021~현재 · AI 반도체 호황 <i class="ing">진행 중</i></span></div>
+<div class="ccl">지표</div>
+<div class="vs"><span>GDP 성장률 2025</span><div class="vt"><div class="vb a" style="width:86%"></div></div><b class="va">+8.63%</b>
+<span>실질 평균임금 2025</span><div class="vt"><div class="vb b" style="width:14%"></div></div><b class="vbv">+1.4%</b></div>
+<div class="ccn"><div><b>20% 이상</b>GDP 중 반도체 비중</div><div><b>0.308 → 0.341</b>지니계수, 1980 → 2024</div></div>
+<div class="ccl">대응</div>
+<ul><li>2020.12 이후 주택대출 선별 신용통제 5차례</li><li>특정지역 두 번째 주택대출 LTV 70%(2023.6) → 60%(2024.6), 지급준비율 0.25%p 인상(2024.7)</li><li>2023 초과세수로 1인당 6,000대만달러 현금 지급(총 1,400억)</li></ul>
+<div class="ccl">결과</div>
+<ul><li>은행 대출 중 부동산 비중 높은 수준 지속(중앙은행, 2024.6)</li><li>중앙은행 총재 'K자형 경제' 언급, 근로자 70%가 평균임금 미만</li><li>설문 응답자 40%가 가계 재정 불안(2026.4)</li></ul>
+</div>
+</div>
+<div class="src">자료: 일본 — 일본 재무성 재무종합정책연구소 「재정금융정책 1972~1990」 3장, 위키백과 「일본 자산가격 거품」(일본은행 재할인율·지가·닛케이 수치 인용). 독일 — CER 정책브리프(2017.7.), 세인트루이스 연준(2017.6.), Eurofound(최저임금). 대만 — Al Jazeera(2026.5., 주계총처·대만증권거래소 인용), 대만 중앙은행 보도자료(2024.6.13.), Al Jazeera(2023.1.). 한국 — 헤럴드경제(BIS·한국은행 인용, 2026.12.), Korea Times(OECD 한국경제보고서, 2026.7.), 한국은행·국가데이터처</div>
+<h3 style="margin-top:22px">참고: 최근 OECD 가계 실질소득</h3>
 <div class="two">
 <div class="ch">
 <h3>2026년 1분기 주요국 가계 실질소득 (1인당, 전기비)</h3>
