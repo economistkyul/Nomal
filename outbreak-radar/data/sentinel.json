@@ -1855,19 +1855,20 @@
    "20261210162425037",
    "20261217180856243"
   ],
-  "lastRun": "2026-12-18 15:37",
+  "lastRun": "2026-12-19 15:12",
   "sources": [
    {
     "id": "bulletin",
     "name": "질병청 주간소식지",
-    "status": "error",
-    "detail": "주간소식지 목록에서 글을 찾지 못함 — 수동 실행 때 글 주소를 넣어 주세요"
+    "status": "ok",
+    "detail": "새 글 없음(최신 2026년 50주차)"
    },
    {
     "id": "press",
     "name": "질병청 독감 보도자료",
-    "status": "error",
-    "detail": "fetch failed (https://www.kdca.go.kr/bbs/kdca/41/artclList.do)"
+    "status": "ok",
+    "detail": "연령별 독감 49주 반영(+0값)",
+    "week": "2026-49"
    },
    {
     "id": "regional",
