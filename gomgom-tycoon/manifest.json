@@ -1,7 +1,7 @@
 {
   "name": "곰곰 상점가",
   "short_name": "곰곰 상점가",
-  "description": "편의점·카페를 운영하며 원가·이익·거스름돈·재고·이자를 배우는 경제 게임",
+  "description": "편의점·카페·분식집을 운영하며 원가·이익·거스름돈·재고·이자를 배우는 경제 게임",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
