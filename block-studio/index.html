@@ -102,6 +102,12 @@ button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
 #ctrl .big{width:78px;height:78px;border-radius:22px;font-size:34px}
 #ok{background:var(--g);color:#fff;border-color:#1f7a3e;box-shadow:0 4px 0 #1f7a3e}
 #ok:disabled{opacity:.35}
+#pad{position:absolute;right:calc(max(10px,env(safe-area-inset-right)) + 92px);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 96px);display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px);gap:4px}
+#pad .rb{width:58px;height:58px;font-size:22px}
+#pad [data-n=up]{grid-area:1/2}#pad [data-n=left]{grid-area:2/1}#pad [data-n=right]{grid-area:2/3}#pad [data-n=down]{grid-area:3/2}
+#drag{position:fixed;left:0;top:0;width:90px;height:90px;pointer-events:none;z-index:30;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 8px #0005)}
+#drag img{width:100%;height:100%}
+#tray{touch-action:pan-x}
 #lctl{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
 #toast{position:absolute;left:50%;top:84px;transform:translateX(-50%);background:var(--panel);border:3px solid var(--y);border-radius:18px;padding:8px 16px;font-family:Jua;font-size:20px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 16px #0002;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
@@ -161,6 +167,13 @@ button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
     <button class="rb" id="zout" aria-label="멀리">－</button>
     <button class="rb" id="cam" aria-label="설명서와 같은 방향으로 보기">🎯</button>
   </div>
+  <div id="pad" hidden>
+    <button class="rb" data-n="up" aria-label="한 칸 위로">▲</button>
+    <button class="rb" data-n="left" aria-label="한 칸 왼쪽으로">◀</button>
+    <button class="rb" data-n="right" aria-label="한 칸 오른쪽으로">▶</button>
+    <button class="rb" data-n="down" aria-label="한 칸 아래로">▼</button>
+  </div>
+  <div id="drag" hidden><img alt=""></div>
   <div id="ctrl">
     <button class="rb" id="hint" aria-label="힌트">💡</button>
     <button class="rb big" id="rot" aria-label="블록 돌리기">↻</button>
@@ -439,7 +452,7 @@ function startBuild(m, mode, cont) {
   const ox = -m.W / 2, oz = -m.D / 2;
   const mainSet = new BrickSet(m, ox, oz, true), insetSet = new BrickSet(m, ox, oz, false), fullSet = new BrickSet(m, ox, oz, false);
   scene.add(mainSet.group, insetSet.group, fullSet.group);
-  const prevMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .65, roughness: .4, depthWrite: false });
+  const prevMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .7, roughness: .4, depthWrite: false, emissive: 0x555555 });
   const preview = new THREE.Mesh(brickGeo(1, 1), prevMat); preview.visible = false; preview.renderOrder = 5; scene.add(preview);
   const arrow = new THREE.Mesh(new THREE.ConeGeometry(.7, 1.6, 16), new THREE.MeshStandardMaterial({ color: 0xff7a00, emissive: 0xff5500, emissiveIntensity: .4 }));
   arrow.rotation.x = Math.PI; arrow.visible = false; scene.add(arrow);
@@ -464,7 +477,7 @@ function startBuild(m, mode, cont) {
   $('iLbl').textContent = '설명서';
   $('iPeek').classList.remove('on');
   resize(); dirty = true; R.shadowMap.needsUpdate = true;
-  toast(cont ? '이어서 만들어요!' : `${MODES[G.mode].name}로 시작! 설명서를 보고 블록을 골라요`);
+  toast(cont ? '이어서 만들어요! 부품을 끌어 작품 위에 놓아요' : (G.mode === 'hard' || G.mode === 'master') ? '부품을 끌어 놓고 ▲▼◀▶로 맞춘 뒤 ✓ 를 눌러요' : '부품을 끌어 작품 위에 놓거나, 고르고 자리 근처를 톡 눌러요');
 }
 
 function curStep() { return G.steps[G.step]; }
@@ -532,10 +545,13 @@ function renderTray() {
     const P = parsePart(k);
     return `<button class="part ${G.sel === k ? 'sel' : ''}" data-k="${k}" aria-label="${P.label} ${PAL[P.c][1]} 블록"><img src="${partIcon(k)}" alt=""><span class="sz">${P.label}</span>${G.blind ? '' : `<span class="n">×${G.need[k]}</span>`}</button>`;
   }).join('');
-  $('tray').querySelectorAll('.part').forEach(el => el.onclick = () => { ac(); G.sel = el.dataset.k; G.rot = 0; G.pend = null; G.preview.visible = false; $('ok').disabled = true; sfx.pick(); renderTray(); dirty = true; });
+  $('tray').querySelectorAll('.part').forEach(el => {
+    el.onclick = () => { if (dragJustEnded) return; selectPart(el.dataset.k); };
+    el.onpointerdown = e => startPartDrag(e, el);
+  });
   const sq = G.sel && (() => { const P = parsePart(G.sel); return P.a === P.b; })();
   $('rot').disabled = !G.sel || sq; $('rot').style.opacity = (!G.sel || sq) ? .35 : 1;
-  $('ok').disabled = !G.pend;
+  $('ok').disabled = !G.pend; $('pad').hidden = !G.pend || !(G.mode === 'hard' || G.mode === 'master');
 }
 function updateHud() {
   const m = G.m, n = G.placed.size;
@@ -549,6 +565,49 @@ function toast(msg, bad) {
   clearTimeout(toastT); toastT = setTimeout(() => t.className = '', 2200);
 }
 
+function selectPart(k) {
+  ac(); if (G.sel !== k) G.rot = 0;
+  G.sel = k; G.pend = null; G.preview.visible = false; $('ok').disabled = true; $('pad').hidden = true; sfx.pick(); renderTray(); dirty = true;
+}
+// 부품 상자에서 끌어다 작품 위에 놓기 (손가락에 가리지 않게 조금 위에 놓인다)
+let pdrag = null, dragJustEnded = false;
+const LIFT = 56;
+function startPartDrag(e, el) {
+  if (!G) return;
+  pdrag = { id: e.pointerId, k: el.dataset.k, sx: e.clientX, sy: e.clientY, on: false, el };
+}
+addEventListener('pointermove', e => {
+  if (!pdrag || e.pointerId !== pdrag.id || !G) return;
+  const dx = e.clientX - pdrag.sx, dy = e.clientY - pdrag.sy;
+  if (!pdrag.on) {
+    if (dy < -12 && -dy > Math.abs(dx) * .4) {
+      pdrag.on = true; try { pdrag.el.setPointerCapture(e.pointerId); } catch (er) {}
+      if (G.sel !== pdrag.k) selectPart(pdrag.k);
+      const d = $('drag'); d.querySelector('img').src = partIcon(pdrag.k); d.hidden = false;
+    } else return;
+  }
+  const d = $('drag'); d.style.left = e.clientX + 'px'; d.style.top = (e.clientY - LIFT) + 'px';
+  const hit = planeHit(e.clientX, e.clientY - LIFT);
+  if (hit && !document.elementsFromPoint(e.clientX, e.clientY - LIFT).some(x => x.id === 'tray' || x.closest && x.closest('#tray'))) {
+    const hx = hit[0] - G.ox, hz = hit[1] - G.oz, strict = G.mode === 'hard' || G.mode === 'master';
+    const t = snapTarget(hx, hz, strict);
+    const f = t != null ? (b => ({ x: b.x, z: b.z, w: b.w, d: b.d }))(G.m.bricks[t]) : footprintAt(hit[0], hit[1]);
+    if (!G.pend || G.pend.x !== f.x || G.pend.z !== f.z || G.pend.w !== f.w) showPreview(f);
+    d.style.opacity = .35;
+  } else { d.style.opacity = 1; G.pend = null; G.preview.visible = false; dirty = true; }
+});
+function endPartDrag(e) {
+  if (!pdrag || e.pointerId !== pdrag.id) return;
+  const was = pdrag.on; pdrag = null; $('drag').hidden = true;
+  if (!was || !G) return;
+  dragJustEnded = true; setTimeout(() => dragJustEnded = false, 50);
+  if (!G.pend) return;
+  if (G.mode === 'hard' || G.mode === 'master') { toast('자리가 맞으면 ✓ 를 눌러 끼워요. 화살표로 한 칸씩 옮길 수 있어요'); return; }
+  confirm();
+}
+addEventListener('pointerup', endPartDrag); addEventListener('pointercancel', e => { if (pdrag && e.pointerId === pdrag.id) { const on = pdrag.on; pdrag = null; $('drag').hidden = true; if (on) { G.pend = null; G.preview.visible = false; dirty = true; } } });
+$('pad').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) nudge(b.dataset.n); });
+
 // 놓으려는 자리 계산
 function selDims() { const { a, b } = parsePart(G.sel); return G.rot ? [a, b] : [b, a]; }
 function footprintAt(px, pz) { const [w, d] = selDims(); return { x: Math.round(px - G.ox - w / 2), z: Math.round(pz - G.oz - d / 2), w, d }; }
@@ -561,32 +620,54 @@ function planeHit(cx, cy) {
   const t = (G.layerY - o.y) / dv.y; if (t < 0) return null;
   return [o.x + dv.x * t, o.z + dv.z * t];
 }
+// 자석 끼우기: 정확히 한 칸을 맞추지 않아도, 근처를 누르면 맞는 자리로 붙는다.
+// 쉬움·설명서: 방향도 알아서 맞춤 / 도전·마스터: 방향은 직접 맞춰야 하고 자석 범위가 좁다.
+const SNAP = { easy: 3.2, normal: 2.6, hard: 1.9, master: 1.6 };
+function snapTarget(hx, hz, needOrient) {
+  let best = null, bd = 1e9; const [w] = selDims();
+  for (const i of remainingInStep()) {
+    const b = G.m.bricks[i]; if (partKey(b) !== G.sel) continue;
+    if (needOrient && b.w !== w) continue;
+    const dd = Math.hypot(b.x + b.w / 2 - hx, b.z + b.d / 2 - hz);
+    if (dd < bd) { bd = dd; best = i; }
+  }
+  return best != null && bd <= SNAP[G.mode] ? best : null;
+}
 function tapBoard(cx, cy) {
   if (!G || !curStep()) return;
   if (!G.sel) { toast('먼저 아래 부품 상자에서 블록을 골라요'); return; }
   const hit = planeHit(cx, cy); if (!hit) return;
-  const f = footprintAt(hit[0], hit[1]);
-  if (G.mode === 'easy') {
-    // 근처 같은 부품 자리로 쏙
-    let best = null, bd = 1e9;
-    const hx = hit[0] - G.ox, hz = hit[1] - G.oz;
-    for (const i of remainingInStep()) {
-      const b = G.m.bricks[i]; if (partKey(b) !== G.sel) continue;
-      const dd = Math.hypot(b.x + b.w / 2 - hx, b.z + b.d / 2 - hz);
-      if (dd < bd) { bd = dd; best = i; }
-    }
-    if (best != null && bd <= 2.2) { place(best); return; }
-    showPreview(f); G.p.mist++; wrong(f); return;
+  const hx = hit[0] - G.ox, hz = hit[1] - G.oz;
+  const strict = G.mode === 'hard' || G.mode === 'master';
+  // 이미 보이는 미리보기 블록을 다시 누르면 끼우기
+  if (strict && G.pend && hx >= G.pend.x - .6 && hx <= G.pend.x + G.pend.w + .6 && hz >= G.pend.z - .6 && hz <= G.pend.z + G.pend.d + .6) { confirm(); return; }
+  const t = snapTarget(hx, hz, strict);
+  if (!strict) {
+    if (t != null) { place(t); return; }
+    showPreview(footprintAt(hit[0], hit[1])); G.p.mist++; wrong(G.pend); return;
   }
-  if (G.pend && G.pend.x === f.x && G.pend.z === f.z && G.pend.w === f.w) { confirm(); return; }
-  showPreview(f);
+  if (t != null) { const b = G.m.bricks[t]; showPreview({ x: b.x, z: b.z, w: b.w, d: b.d }); return; }
+  showPreview(footprintAt(hit[0], hit[1]));
+  if (snapTarget(hx, hz, false) != null) toast('자리는 거의 맞아요! ↻ 버튼으로 방향을 돌려 봐요');
+}
+// 미리보기 블록을 화면 방향 기준으로 한 칸 옮기기
+function nudge(dir) {
+  if (!G || !G.pend) return;
+  const az = G.cam.az;
+  let vx, vz;
+  if (dir === 'up') { vx = -Math.sin(az); vz = -Math.cos(az); }
+  else if (dir === 'down') { vx = Math.sin(az); vz = Math.cos(az); }
+  else if (dir === 'right') { vx = Math.cos(az); vz = -Math.sin(az); }
+  else { vx = -Math.cos(az); vz = Math.sin(az); }
+  const dx = Math.abs(vx) >= Math.abs(vz) ? Math.sign(vx) : 0, dz = dx ? 0 : Math.sign(vz);
+  sfx.pick(); showPreview({ ...G.pend, x: G.pend.x + dx, z: G.pend.z + dz });
 }
 function showPreview(f) {
   G.pend = f;
   const pv = G.preview; pv.geometry = brickGeo(f.w, f.d, parsePart(G.sel).t);
   pv.material.color.set(PAL[parsePart(G.sel).c][0]);
   pv.position.set(f.x + G.ox, G.layerY, f.z + G.oz); pv.visible = true;
-  $('ok').disabled = false; dirty = true;
+  $('ok').disabled = false; $('pad').hidden = !(G.mode === 'hard' || G.mode === 'master'); dirty = true;
 }
 function confirm() {
   const f = G.pend; if (!f) return;
@@ -622,7 +703,7 @@ function place(i) {
   G.placed.add(i); G.p.placed.push(i); S.total++;
   const me = G.meshes[i]; me.visible = true;
   G.anims.push({ t0: performance.now(), dur: 180, f: k => { me.position.y = b.y * H + (1 - k) * 1.2; } });
-  G.preview.visible = false; G.pend = null;
+  G.preview.visible = false; G.pend = null; $('pad').hidden = true;
   sfx.snap();
   G.need[partKey(b)]--;
   if (!G.need[partKey(b)]) delete G.need[partKey(b)];
@@ -675,7 +756,7 @@ canvas.addEventListener('pointermove', e => {
   if (!ptr.has(e.pointerId) || !G) return;
   const prev = ptr.get(e.pointerId); const cur = { x: e.clientX, y: e.clientY };
   if (ptr.size === 1) {
-    if (Math.hypot(cur.x - gest.sx, cur.y - gest.sy) > 8) gest.moved = true;
+    if (Math.hypot(cur.x - gest.sx, cur.y - gest.sy) > 16) gest.moved = true;
     if (gest.moved) { G.cam.az -= (cur.x - prev.x) * .008; G.cam.pol = Math.min(1.45, Math.max(.12, G.cam.pol - (cur.y - prev.y) * .006)); dirty = true; }
   } else if (ptr.size === 2) {
     const ids = [...ptr.keys()]; const o = ids[0] === e.pointerId ? ptr.get(ids[1]) : ptr.get(ids[0]);
@@ -690,7 +771,7 @@ canvas.addEventListener('pointermove', e => {
 });
 function pend(e) {
   if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId);
-  if (ptr.size === 0 && gest) { if (!gest.moved && !gest.multi && performance.now() - gest.t < 600 && e.type === 'pointerup') tapBoard(e.clientX, e.clientY); gest = null; }
+  if (ptr.size === 0 && gest) { if (!gest.moved && !gest.multi && performance.now() - gest.t < 900 && e.type === 'pointerup') tapBoard(e.clientX, e.clientY); gest = null; }
 }
 canvas.addEventListener('pointerup', pend); canvas.addEventListener('pointercancel', pend);
 canvas.addEventListener('wheel', e => { if (!G) return; e.preventDefault(); G.cam.dist = Math.min(300, Math.max(4, G.cam.dist * (e.deltaY > 0 ? 1.1 : .9))); dirty = true; }, { passive: false });
