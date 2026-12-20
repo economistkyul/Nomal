@@ -94,7 +94,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 .wk{min-height:52px;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:4px}
 .wk0{box-shadow:none;opacity:.8}.wk em{font-style:normal;font-size:13px;color:var(--soft)}.wk.ok{background:#ffd84d}.wlg{font-size:15px;display:flex;align-items:center;gap:5px}.wlg i{width:18px;height:14px;border-radius:4px;background:#ffc400;border:2px solid #1b1f2e}.wk.ok em{color:#b07a00}
 .wxload{text-align:center;padding:40px 0;color:var(--soft)}
-.wcan{cursor:pointer}.wst{color:#b07a00}
+.wcan{cursor:pointer}.wmb{position:relative}.wzc{position:absolute;left:8px;top:8px;display:flex;gap:6px;align-items:center}.wzc button{width:46px;height:46px;font-size:24px;font-family:"Black Han Sans";box-shadow:0 3px 0 var(--line)}.wzc .wzall{width:auto;padding:0 10px;font-size:16px;font-family:Jua}#wzl{font-family:"Black Han Sans";font-size:16px;background:rgba(255,255,255,.8);border-radius:8px;padding:0 6px}.wst{color:#b07a00}
 #wexp .ectl button[disabled]{opacity:.45}
 #wexp .fb{text-align:center;min-height:30px}
 .wmb svg{max-height:78vh;touch-action:none;-webkit-user-select:none;user-select:none}
@@ -2061,7 +2061,7 @@ function wRefill(){const left=X.pcs.map((p,i)=>i).filter(i=>!X.pcs[i].pl&&!X.tra
 function wLayout(){const [vx,vy,vw,vh]=X.view,land=innerWidth>innerHeight*1.1,gap=vw*.03;X.fs=Math.max(vw,vh*1.3)*.024;
   const TW=land?Math.max(vw*.42,vh*.42):vw,T=X.tray.map(i=>X.pcs[i]);T.forEach(p=>{p.w=p.c.b[2]-p.c.b[0];p.h=p.c.b[3]-p.c.b[1]});
   const flow=cap=>{let x=0,y=0,rh=0,rows=[[]];const lab=X.fs*1.6;
-    T.forEach(p=>{p.s=Math.min(1,cap/Math.max(p.w,p.h));const w=Math.max(p.w*p.s,X.fs*5),h=Math.max(p.h*p.s,X.fs*1.2)+lab;if(x+w>TW&&x>0){x=0;y+=rh+gap*.5;rh=0;rows.push([])}p.sw=w;p.tx=x;p.ty=y;rows[rows.length-1].push(p);x+=w+gap*.5;rh=Math.max(rh,h)});
+    T.forEach(p=>{const md=Math.max(p.w,p.h);p.s=Math.min(cap/md,Math.max(1,X.fs*2.2/md));const w=Math.max(p.w*p.s,X.fs*5),h=Math.max(p.h*p.s,X.fs*1.2)+lab;if(x+w>TW&&x>0){x=0;y+=rh+gap*.5;rh=0;rows.push([])}p.sw=w;p.tx=x;p.ty=y;rows[rows.length-1].push(p);x+=w+gap*.5;rh=Math.max(rh,h)});
     rows.forEach(r=>{const used=r.reduce((a,p)=>a+p.sw,0)+gap*.5*(r.length-1),off=(TW-used)/2;r.forEach(p=>p.tx+=off)});return y+rh};
   let cap=T.length?Math.max(...T.map(p=>Math.max(p.w,p.h))):1,th=T.length?flow(cap):0;const lim=land?vh:vh*.6,c0=cap;
   while(T.length&&(th>lim||T.some(p=>p.w*p.s>TW))&&cap>c0*.2){cap*=.9;th=flow(cap)}
@@ -2071,19 +2071,25 @@ const wTol=c=>{const vw=X.view[2];return Math.min(vw*.06,Math.max(vw*.018,.4*Mat
 function wTf(p){if(p.pl)return [0,0,1];const s=p.s,c=p.c,hh=Math.max(p.h*s,X.fs*1.2);return [p.tx+(p.sw-p.w*s)/2-c.b[0]*s,p.ty+(hh-p.h*s)/2-c.b[1]*s,s]}
 function wPiece(p,i){const [ox,oy,s]=wTf(p),c=p.c,pad=X.fs*.6/s,hw=Math.max(p.w+2*pad,X.fs*3/s),hh=Math.max(p.h+2*pad,X.fs*2.6/s),hx=(c.b[0]+c.b[2]-hw)/2,hy=(c.b[1]+c.b[3]-hh)/2;
   return `<g class="wpc" data-p="${i}" transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(${s.toFixed(4)})"><rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent"/><path d="${c.d}" fill="${p.col}" stroke="#1b1f2e" stroke-width="1.6" vector-effect="non-scaling-stroke" fill-rule="evenodd" stroke-linejoin="round"/><text class="wlb" x="${(c.b[0]+c.b[2])/2}" y="${Math.max(c.b[3],hy+hh-pad)+X.fs*1.15/s}" font-size="${X.fs/s}">${c.f?wFlag(c.f)+' ':''}${c.n}</text></g>`}
-function wDraw(){const [vx,vy,vw,vh]=X.view,W=wmS();let s='';
+// 지도 확대: 지도 좌표 P → SVG 좌표 z·P + (tx,ty)
+const wZ=()=>X.zm||(X.zm={z:1,tx:0,ty:0});
+function wClamp(){const m=wZ(),[vx,vy,vw,vh]=X.view;m.z=Math.max(1,Math.min(10,m.z));
+  m.tx=Math.min(vx*(1-m.z),Math.max((vx+vw)*(1-m.z),m.tx));m.ty=Math.min(vy*(1-m.z),Math.max((vy+vh)*(1-m.z),m.ty))}
+function wZoomAt(z,sx,sy){const m=wZ(),px=(sx-m.tx)/m.z,py=(sy-m.ty)/m.z;m.z=z;m.tx=sx-px*z;m.ty=sy-py*z;wClamp()}
+function wApplyZ(){const g=document.getElementById('wmz'),m=wZ();if(g)g.setAttribute('transform',`translate(${m.tx.toFixed(2)} ${m.ty.toFixed(2)}) scale(${m.z.toFixed(4)})`);const b=document.getElementById('wzl');if(b)b.textContent=m.z>1.05?`${m.z.toFixed(1)}배`:''}
+function wDraw(){const [vx,vy,vw,vh]=X.view,W=wmS(),m=wZ();let s='';
   s+=`<defs><clipPath id="wclip"><rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" rx="${vw*.015}"/></clipPath></defs>`;
-  s+=`<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" rx="${vw*.015}" fill="#bfe6ff" stroke="#1b1f2e" stroke-width="2.5" vector-effect="non-scaling-stroke"/><g clip-path="url(#wclip)">`;
+  s+=`<rect class="wsea" x="${vx}" y="${vy}" width="${vw}" height="${vh}" rx="${vw*.015}" fill="#bfe6ff"/><g clip-path="url(#wclip)"><g id="wmz" transform="translate(${m.tx} ${m.ty}) scale(${m.z})">`;
   X.M.ctx.forEach(c=>{s+=`<path d="${c.d}" fill="#e6e8dc" stroke="#c9ccbd" stroke-width="1" vector-effect="non-scaling-stroke" fill-rule="evenodd"/>`});
   X.pcs.forEach((p,i)=>{const c=p.c,hs=X.hintP===i;
     s+=`<path class="wslot${p.ch?' wcan':''}${hs?' whs':''}" data-s="${i}" d="${c.d}" fill="${p.fixed?'#f4e7b8':p.pl?(p.ch&&W.c[p.ch]?WGOLD:p.col):'#a9adb8'}" stroke="${hs?'#ffd23f':p.pl?'#1b1f2e':p.fixed?'#d8cba0':'#a9adb8'}" stroke-width="${hs?3:p.pl?1.1:1.3}" vector-effect="non-scaling-stroke" fill-rule="evenodd" stroke-linejoin="round"/>`});
-  X.pcs.forEach(p=>{if(p.fixed)return;const c=p.c,w=c.b[2]-c.b[0],h=c.b[3]-c.b[1],fs=Math.min(X.fs*.8,Math.max(X.fs*.42,Math.min(w,h)*.3)),star=p.ch&&W.c[p.ch];
+  X.pcs.forEach(p=>{if(p.fixed)return;const c=p.c,w=c.b[2]-c.b[0],h=c.b[3]-c.b[1],fs=Math.min(X.fs*.8/m.z,Math.max(X.fs*.42/m.z,Math.min(w,h)*.3));
     if(p.pl||X.names)s+=`<text class="wsn${p.pl?' wpn':''}" x="${c.lx}" y="${c.ly+fs*.35}" font-size="${fs}">${c.n}</text>`;});
-  s+='</g>';
+  s+=`</g></g><rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" rx="${vw*.015}" fill="none" stroke="#1b1f2e" stroke-width="2.5" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
   X.tray.forEach(i=>{s+=wPiece(X.pcs[i],i)});
   const [a,b,c,d]=X.VB;
-  $('wxst').innerHTML=`<div class="box pzb wmb"><svg viewBox="${a.toFixed(0)} ${b.toFixed(0)} ${c.toFixed(0)} ${d.toFixed(0)}" role="img" aria-label="${wTitle(X.key)} 지도">${s}</svg></div>`;
-  wOpts()}
+  $('wxst').innerHTML=`<div class="box pzb wmb"><svg viewBox="${a.toFixed(0)} ${b.toFixed(0)} ${c.toFixed(0)} ${d.toFixed(0)}" role="img" aria-label="${wTitle(X.key)} 지도">${s}</svg><div class="wzc"><button class="bk" data-z="in" aria-label="확대">＋</button><button class="bk" data-z="out" aria-label="축소">－</button><button class="bk wzall" data-z="all">전체</button><span id="wzl"></span></div></div>`;
+  wApplyZ();wOpts()}
 function wOpts(){const W=wmS(),n=X.pcs.filter(p=>!p.fixed).length,m=X.pcs.filter(p=>!p.fixed&&p.pl).length,full=m>=n;
   const kids=X.pcs.filter(p=>p.ch||(X.key.startsWith('N:')&&!p.fixed&&X.pcs.some(q=>q.ch))).sort((a,b)=>a.c.n.localeCompare(b.c.n,'ko'));
   const prog=k=>{const t=W.t[k],d=(W.p[k]||[]).length;return W.c[k]?'완성!':t?`${d}/${t}`:d?`${d}곳`:'새로'};
@@ -2095,23 +2101,44 @@ $('wxo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(b.dataset.k){wOpen(b.dataset.k);return}
   const k=b.dataset.w;
   if(k==='names'){X.names=!X.names;wDraw();return}
-  if(k==='hint'){const i=X.tray.find(j=>j===X.sel)??X.tray[0];if(i==null)return;X.hintP=i;X.pcs[i].peek=1;wDraw();mxMsg(`반짝이는 자리가 <b>${X.pcs[i].c.n}</b> 자리예요. (힌트를 본 조각은 코인이 없어요)`);return}
+  if(k==='hint'){const i=X.tray.find(j=>j===X.sel)??X.tray[0];if(i==null)return;X.hintP=i;X.pcs[i].peek=1;{const c=X.pcs[i].c,[vx,vy,vw,vh]=X.view,w=Math.max(8,c.b[2]-c.b[0]),h=Math.max(8,c.b[3]-c.b[1]),z=Math.max(1,Math.min(6,Math.min(vw/(w*5),vh/(h*5)))),m=wZ();m.z=z;m.tx=vx+vw/2-(c.b[0]+c.b[2])/2*z;m.ty=vy+vh/2-(c.b[1]+c.b[3])/2*z;wClamp()}wDraw();mxMsg(`반짝이는 자리가 <b>${X.pcs[i].c.n}</b> 자리예요. (힌트를 본 조각은 코인이 없어요)`);return}
   if(k==='redo'){if(Date.now()-wRedoArm>4000){wRedoArm=Date.now();b.textContent='한 번 더 누르면 처음부터';return}
     wRedoArm=0;wmS().p[X.key]=[];save();wOpen(X.key)}});
-function wTapSlot(i){const p=X.pcs[i];if(p.ch){wOpen(p.ch);return}if(!p.pl&&!p.fixed)mxMsg('여기는 아직 빈칸이에요. 오른쪽(아래) 조각 중에서 맞는 걸 찾아 끌어 와요')}
+function wTapSlot(i){const p=X.pcs[i];if(p.ch){wOpen(p.ch);return}if(!p.pl&&!p.fixed)mxMsg('여기는 아직 빈칸이에요. 조각 중에서 맞는 걸 찾아 끌어 와요. 두 손가락으로 벌리면 지도가 커져요')}
+// 지도 위 손가락: 한 손가락 = 누르기/옮기기(확대했을 때), 두 손가락 = 확대·축소
+const wPt=new Map();let wPinch=null,wPan=null;
+$('wxst').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b||!X)return;const m=wZ(),[vx,vy,vw,vh]=X.view,cx=vx+vw/2,cy=vy+vh/2;
+  if(b.dataset.z==='all'){m.z=1;m.tx=0;m.ty=0}else wZoomAt(m.z*(b.dataset.z==='in'?1.6:1/1.6),cx,cy);wClamp();wDraw()});
+$('wxst').addEventListener('wheel',e=>{if(!X||!e.target.closest('svg'))return;e.preventDefault();const svg=$('wxst').querySelector('svg'),pt=svgPt(svg,e);wZoomAt(wZ().z*(e.deltaY<0?1.2:1/1.2),pt.x,pt.y);wApplyZ()},{passive:false});
 $('wxst').addEventListener('pointerdown',e=>{if(!X)return;const g=e.target.closest('.wpc');
-  if(!g){const sl=e.target.closest('[data-s]');if(sl){xd={tap:+sl.dataset.s,sx:e.clientX,sy:e.clientY}}return}
-  e.preventDefault();const svg=g.ownerSVGElement,i=+g.dataset.p,p=X.pcs[i],pt=svgPt(svg,e),[ox,oy,s]=wTf(p);
-  xd={i,g,svg,lx:(pt.x-ox)/s,ly:(pt.y-oy)/s,sx:pt.x,sy:pt.y,moved:false};X.sel=i;g.parentNode.appendChild(g);
-  const t=g.querySelector('.wlb');if(t){t.setAttribute('font-size',X.fs);t.setAttribute('y',p.c.b[3]+X.fs*1.15)}
-  g.setAttribute('transform',`translate(${pt.x-xd.lx} ${pt.y-xd.ly})`);g.classList.add('dragging');tone([620],.05,.05,.06);
+  if(!g){const svg=e.target.closest('svg');if(!svg||xd)return;e.preventDefault();const pt=svgPt(svg,e),[vx,vy,vw,vh]=X.view;
+    if(pt.x<vx||pt.x>vx+vw||pt.y<vy||pt.y>vy+vh)return;
+    wPt.set(e.pointerId,{x:pt.x,y:pt.y,cx:e.clientX,cy:e.clientY});try{svg.setPointerCapture(e.pointerId)}catch(_){}
+    if(wPt.size===2){const [a,b]=[...wPt.values()],m=wZ();wPinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,z:m.z,tx:m.tx,ty:m.ty};wPan=null}
+    else if(wPt.size===1){const sl=e.target.closest('[data-s]');wPan={sx:pt.x,sy:pt.y,cx:e.clientX,cy:e.clientY,tx:wZ().tx,ty:wZ().ty,tap:sl?+sl.dataset.s:null,moved:false,svg}}
+    return}
+  if(wPt.size)return;
+  e.preventDefault();const svg=g.ownerSVGElement,i=+g.dataset.p,p=X.pcs[i],pt=svgPt(svg,e),[ox,oy,s]=wTf(p),z=wZ().z;
+  xd={i,g,svg,lx:(pt.x-ox)/s,ly:(pt.y-oy)/s,sx:pt.x,sy:pt.y,moved:false,z};X.sel=i;g.parentNode.appendChild(g);
+  const t=g.querySelector('.wlb');if(t){t.setAttribute('font-size',X.fs/z);t.setAttribute('y',p.c.b[3]+X.fs*1.15/z)}
+  g.setAttribute('transform',`translate(${pt.x-xd.lx*z} ${pt.y-xd.ly*z}) scale(${z})`);g.classList.add('dragging');tone([620],.05,.05,.06);
   try{svg.setPointerCapture(e.pointerId)}catch(_){}});
-$('wxst').addEventListener('pointermove',e=>{if(!xd||xd.tap!=null)return;const pt=svgPt(xd.svg,e);if(Math.hypot(pt.x-xd.sx,pt.y-xd.sy)>4)xd.moved=true;xd.g.setAttribute('transform',`translate(${pt.x-xd.lx} ${pt.y-xd.ly})`)});
-function wxEnd(e,cancel){if(!xd||!X)return;const d=xd;xd=null;
-  if(d.tap!=null){if(!cancel&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<12)wTapSlot(d.tap);return}
+$('wxst').addEventListener('pointermove',e=>{if(!X)return;
+  if(wPt.has(e.pointerId)){const svg=$('wxst').querySelector('svg');if(!svg)return;const pt=svgPt(svg,e),q=wPt.get(e.pointerId);q.x=pt.x;q.y=pt.y;
+    const m=wZ();
+    if(wPinch&&wPt.size>=2){const [a,b]=[...wPt.values()],d=Math.hypot(a.x-b.x,a.y-b.y)||1,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,P=wPinch,z=Math.max(1,Math.min(10,P.z*d/P.d));
+      const px=(P.mx-P.tx)/P.z,py=(P.my-P.ty)/P.z;m.z=z;m.tx=mx-px*z;m.ty=my-py*z;wClamp();wApplyZ()}
+    else if(wPan){if(Math.hypot(e.clientX-wPan.cx,e.clientY-wPan.cy)>10)wPan.moved=true;if(wPan.moved&&m.z>1){m.tx=wPan.tx+(pt.x-wPan.sx);m.ty=wPan.ty+(pt.y-wPan.sy);wClamp();wApplyZ()}}
+    return}
+  if(!xd)return;const pt=svgPt(xd.svg,e);if(Math.hypot(pt.x-xd.sx,pt.y-xd.sy)>4)xd.moved=true;xd.g.setAttribute('transform',`translate(${pt.x-xd.lx*xd.z} ${pt.y-xd.ly*xd.z}) scale(${xd.z})`)});
+function wxEnd(e,cancel){if(!X)return;
+  if(wPt.has(e.pointerId)){wPt.delete(e.pointerId);
+    if(wPinch){if(wPt.size<2){wPinch=null;wPan=null;wDraw()}return}
+    const P=wPan;wPan=null;if(P&&!cancel){if(!P.moved&&P.tap!=null)wTapSlot(P.tap);else if(P.moved&&wZ().z>1)wDraw()}return}
+  if(!xd)return;const d=xd;xd=null;
   if(cancel){wDraw();return}
-  const p=X.pcs[d.i],c=p.c,pt=svgPt(d.svg,e),dx=pt.x-d.lx,dy=pt.y-d.ly,dist=Math.hypot(dx,dy),tol=wTol(c),[vx,vy,vw,vh]=X.view;
-  const cx=(c.b[0]+c.b[2])/2+dx,cy=(c.b[1]+c.b[3])/2+dy,onMap=cx>vx&&cx<vx+vw&&cy>vy&&cy<vy+vh;
+  const p=X.pcs[d.i],c=p.c,m=wZ(),pt=svgPt(d.svg,e),z=d.z,dx=(pt.x-d.lx*z-m.tx)/z,dy=(pt.y-d.ly*z-m.ty)/z,dist=Math.hypot(dx,dy),tol=wTol(c),[vx,vy,vw,vh]=X.view;
+  const onMap=pt.x>vx&&pt.x<vx+vw&&pt.y>vy&&pt.y<vy+vh;
   if(dist<=tol){p.pl=true;if(X.hintP===d.i)X.hintP=null;const W=wmS();(W.p[X.key]||(W.p[X.key]=[])).push(c.i);
     const g=!X.replay&&!p.peek&&!X.names&&!X.bad.has(c.i)?earn(1):0;save();tone([520,660,880],.06,.12,.13);
     wRefill();wLayout();wDraw();mxMsg(`<b>${c.f?wFlag(c.f)+' ':''}${c.n}</b> 딱 맞았어요!${g?` ${COIN_SVG}+${g}`:''}${p.ch?' · 지도에서 누르면 안으로 들어가요':''}`,'good');
@@ -2920,7 +2947,7 @@ function bcFinish(){bcClear();const a={d:ymd(),age:BC.age,form:BC.form,mr:BC.mr,
   $('tstc').innerHTML=`<div class="tin"><h2>두뇌 체크 끝! 수고했어요</h2><p>${trial?'체험 모드라 결과는 저장하지 않았어요.':'별 +5를 받았어요.'}</p>${BC_SUB.map(k=>`<div class="rdom"><span class="rdn" style="color:${BC_META[k].col}">${BC_META[k].name}</span><i class="rbar"><i style="width:${sc[k]}%;background:${BC_META[k].col}"></i></i><b>${sc[k]}점</b><span class="rsub">${BC_META[k].raw(a)}</span></div>`).join('')}<button class="bk dgo" id="tdone">성장 리포트 보기</button></div>`}
 
 load();if(!S.plays.water&&(S.sk.water||1)<=1&&S.sk.hanoi>1){S.sk.water=Math.floor(S.sk.hanoi);save()}drawHome();
-if(/selftest/.test(location.search)){window.__X=()=>X;window.__wOpen=wOpen;window.__xd=()=>xd;window.__q=()=>Q;window.__t={fold,NETS,vOK,NORM,tgAtoms,tgShape,TG_SQUARE,skSolve,GX,sdLogic,GMAX,stage};window.__play=(g,st)=>{G=g;S.sk[g]=st;Dly=false;show('game');newQ();return Q};window.__S=()=>S;window.__bc=()=>BC;window.__bcx={pkey:c=>pkey(c),norm:c=>norm(c)}}
+if(/selftest/.test(location.search)){window.__X=()=>X;window.__wZ=()=>wZ();window.__wOpen=wOpen;window.__xd=()=>xd;window.__q=()=>Q;window.__t={fold,NETS,vOK,NORM,tgAtoms,tgShape,TG_SQUARE,skSolve,GX,sdLogic,GMAX,stage};window.__play=(g,st)=>{G=g;S.sk[g]=st;Dly=false;show('game');newQ();return Q};window.__S=()=>S;window.__bc=()=>BC;window.__bcx={pkey:c=>pkey(c),norm:c=>norm(c)}}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
