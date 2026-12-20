@@ -42,15 +42,19 @@ const REGION_PAGES = {
   충남: 'chungnam/nonsan', 전북: 'jeonbuk/namwon', 전남광주: 'jeonnamgwangju/jindo', 경북: 'gyeongbuk/uiseong', 경남: 'gyeongnam/yangsan', 제주: 'jeju/jeju',
 };
 
-async function get(url, tries = 2) {
+// 질병청 사이트가 잠깐 응답하지 않을 때를 대비해 세 번까지(5초, 15초 쉬고) 다시 시도한다.
+// 실패하면 네트워크 원인 코드(접속 시간 초과, 연결 거부 등)를 함께 남겨 일시 장애인지 차단인지 구분할 수 있게 한다.
+async function get(url, tries = 3) {
+  const wait = [5000, 15000];
   for (let i = 0; i < tries; i++) {
     try {
       const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'ko-KR,ko;q=0.9' }, signal: AbortSignal.timeout(30000) });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return await r.text();
     } catch (e) {
-      if (i === tries - 1) throw new Error(`${e.message} (${url})`);
-      await new Promise(res => setTimeout(res, 3000));
+      const why = e.cause ? ` [${e.cause.code || e.cause.name || ''} ${e.cause.message || ''}`.trimEnd() + ']' : '';
+      if (i === tries - 1) throw new Error(`${e.message}${why} (${url})`);
+      await new Promise(res => setTimeout(res, wait[i] || 15000));
     }
   }
 }
@@ -107,7 +111,7 @@ async function bulletin(data, status) {
       if (docs.length) break;
     }
   }
-  if (!docs.length) { status.status = 'error'; status.detail = '주간소식지 목록에서 글을 찾지 못함 — 수동 실행 때 글 주소를 넣어 주세요'; return 0; }
+  if (!docs.length) { status.status = 'error'; status.detail = '주간소식지 목록에서 글을 찾지 못함' + (status.detail ? ` (${status.detail})` : '') + ' — 수동 실행 때 글 주소를 넣어 주세요'; return 0; }
   // 아직 안 읽은 최신 글 최대 3개(오래된 것부터 반영)
   const todo = docs.filter(d => d.forced || !done.has(d.docNo)).slice(0, 3).reverse();
   if (!todo.length) { status.status = 'ok'; status.detail = `새 글 없음(최신 ${docs[0].year}년 ${docs[0].week}주차)`; return 0; }
