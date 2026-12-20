@@ -321,7 +321,6 @@ const FOODS=[
  {id:'sundae',name:'순대',unit:'접시',ing:['s-sundae'],base:4500,pop:1.5,at:'steamer',ct:4,col:'#5a2a3a',up:'steamer'}
 ];
 const F=id=>FOODS.find(f=>f.id===id);
-const STN={stove:['화구','f-tbk',1],board:['김밥 도마','f-kimbap',0],fryer:['튀김기','s-twigim',1],steamer:['순대 찜기','s-sundae',0]};
 const ALLG=[...ITEMS,...CITEMS,...ING2,...ING3];
 const G=id=>ALLG.find(x=>x.id===id);
 const ICN=id=>(id==='water'?'g-water':(ING2.find(x=>x.id===id)||ING3.find(x=>x.id===id)||{}).ic||id);
@@ -355,12 +354,12 @@ const UPS={
   {id:'terrace',name:'테라스 자리',cost:70000,t:'밖에도 자리가 생겨 매일 손님 +4명'},
   {id:'bell',name:'진동벨',cost:30000,t:'손님이 자리에서 기다려서 인내심 +40%'}],
  snack:[
-  {id:'stove3',name:'화구 하나 더',cost:50000,t:'화구 2개 → 3개. 떡볶이·라면을 동시에 3개까지 끓여요 · 가스요금 하루 +1,000원'},
-  {id:'table',name:'테이블 2개 더',cost:70000,t:'테이블 4개 → 6개. 한 번에 더 많은 손님이 앉아요'},
-  {id:'board2',name:'김밥 도마 하나 더',cost:25000,t:'김밥을 동시에 2줄 말 수 있어요'},
+  {id:'stove3',name:'센 불 화구',cost:50000,t:'떡볶이·라면이 두 배 빨리 끓어요 · 가스요금 하루 +1,000원'},
+  {id:'table',name:'테이블 2개 더',cost:70000,t:'테이블 4개 → 6개. 포장하지 않고 앉아서 먹는 손님이 늘어요'},
+  {id:'board2',name:'김밥 말이 발',cost:25000,t:'김밥을 두 배 빨리 말아요'},
   {id:'fryer',name:'튀김기',cost:60000,t:'모둠 튀김을 팔 수 있어요 · 전기요금 하루 +2,000원'},
   {id:'steamer',name:'순대 찜기',cost:45000,t:'순대를 팔 수 있어요 · 가스요금 하루 +1,000원'},
-  {id:'timer',name:'주방 타이머 벨',cost:30000,t:'음식이 다 되면 띵동! 타기 전까지 여유 시간 10초 → 18초'}]
+  {id:'timer',name:'번호표 기계',cost:30000,t:'손님이 번호표를 받고 기다려서 인내심 +40%'}]
 };
 const LV=[0,50000,150000,300000,600000,1000000],TT=['새내기','동네 인기','소문난','대박','전설의','최고의'];
 const WALLS=['#fff3d9','#e8f4ff','#ffe4ec','#e9f7e4','#f1e8ff','#f3e1d0'];
@@ -423,7 +422,7 @@ const fmenu=()=>FOODS.filter(f=>!f.up||S.shops.snack.up[f.up]);
 const sIngs=()=>ING3.filter(i=>!i.up||S.shops.snack.up[i.up]);
 const foodCost=f=>f.ing.reduce((s,x)=>s+G(x).cost,0);
 const foodW=f=>{const e=EV[S.ev]||{};return f.pop*((WX[S.wx].sm||{})[f.id]||1)*((e.sm||{})[f.id]||1)};
-const wageOf=(sid=S.cur)=>{const sh=S.shops[sid];return (sh.alba?WAGE:0)+(sid==='snack'&&sh.cook?WAGE:0)};
+const wageOf=(sid=S.cur)=>S.shops[sid].alba?WAGE:0;
 const tableN=()=>S.shops.snack.up.table?6:4;
 const ings=()=>ING2.filter(i=>!i.up||S.shops.cafe.up[i.up]);
 const ingsBuy=()=>ings().filter(i=>!(i.free&&S.shops.cafe.up[i.free]));
@@ -468,8 +467,8 @@ function drinkW(m){const w=WX[S.wx];return m.pop*(m.cup==='I'?w.cI:w.cH)}
 function custTotal(sid=S.cur){
  const sh=S.shops[sid],e=EV[S.ev]||{};
  if(sid==='snack'){const ks=fmenu().map(f=>'f:'+f.id),ratio=ks.reduce((s,k)=>s+price(k,sid)/baseOf(k),0)/ks.length,pf=Math.max(.6,Math.min(1.4,1+(1-ratio)*1.2));
-  const friends=Math.min(3,REGS.filter(r=>(S.dex[r.id]||{}).h>=10).length);
-  return Math.max(4,Math.round((10+(sh.up.table?3:0))*(1+(sh.rep-3)*.12)*(e.sc||1)*(WX[S.wx].sc||1)*pf*(1+Math.min(.2,amb(sid)*.015))+friends))}
+  const friends=Math.min(4,REGS.filter(r=>(S.dex[r.id]||{}).h>=10).length);
+  return Math.max(4,Math.round(14*(1+(sh.rep-3)*.12)*(e.sc||1)*(WX[S.wx].sc||1)*pf*(1+Math.min(.2,amb(sid)*.015))+friends))}
  const keys=sid==='conv'?goods('conv').map(i=>i.id):menu().map(m=>'m:'+m.id).concat(goods('cafe').map(i=>i.id));
  const ratio=keys.reduce((s,k)=>s+price(k,sid)/baseOf(k),0)/keys.length;
  const pf=Math.max(.6,Math.min(1.4,1+(1-ratio)*1.2));
@@ -487,8 +486,8 @@ function openShop(){
  const n=custTotal(),sp=Array.from({length:n},()=>2+Math.random()*(DAY*.88)).sort((a,b)=>a-b);
  R={t:0,sp,si:0,n,people:[],q:[],speed:1,paused:false,albaT:0,regsToday:[],seats:[null,null,null,null],
   L:{day:S.day,shop:S.cur,orderCost:c,rev:0,tips:0,tipsN:0,cogs:0,waste:0,dWaste:0,refund:0,disc:0,cust:0,served:0,angry:0,none:0,sold:{},out:{},exp:{},chOK:0,chBad:0,drinks:0,dFail:0,card:0,cash:0,regs:0,newRegs:[],
-   persons:0,done:0,burnt:0,doorLeft:0,closed:0,leftover:0,tables:0,orderBad:0}};
- if(isSnack())snackInit();
+   done:0,takeout:0,tables:0}};
+ if(isSnack()){R.seats=Array(tableN()*2).fill(null);R.L.tables=tableN()}
  CK=null;OT=null;S.phase='biz';sfx.door();toast(SHOPS[S.cur].short+' 문을 열었어요! 어서 오세요~');rTop();rPanel(true);
 }
 function nextWx(d){if(d===2)return'rain';if(d===3)return'hot';if(d===4)return'snow';const w=[['sun',3],['cloud',2],['hot',1.5],['rain',1.5],['snow',1]];let r=Math.random()*9;for(const a of w){r-=a[1];if(r<=0)return a[0]}return'sun'}
@@ -498,8 +497,8 @@ function autoRun(sid){
  const r={rev:0,cogs:0,served:0},N=custTotal(sid);r.served=N;
  if(sid==='conv'){const gs=goods('conv'),tot=gs.reduce((s,i)=>s+demand(i.id,'conv'),0);
   gs.forEach(i=>{const k=Math.min(cap(i.id,'conv'),Math.round(N*1.8*demand(i.id,'conv')/tot*accept(i.id,'conv')));r.rev+=k*price(i.id,'conv');r.cogs+=k*i.cost})}
- else if(sid==='snack'){const fs=fmenu(),tot=fs.reduce((s,f)=>s+foodW(f),0),grp=Math.min(N,Math.round(tableN()*2.4));r.served=grp;
-  fs.forEach(f=>{const k=Math.round(grp*1.9*foodW(f)/tot*accept('f:'+f.id,'snack'));r.rev+=k*price('f:'+f.id,'snack');r.cogs+=k*foodCost(f)})}
+ else if(sid==='snack'){const fs=fmenu(),tot=fs.reduce((s,f)=>s+foodW(f),0),grp=N;r.served=grp;
+  fs.forEach(f=>{const k=Math.round(grp*1.35*foodW(f)/tot*accept('f:'+f.id,'snack'));r.rev+=k*price('f:'+f.id,'snack');r.cogs+=k*foodCost(f)})}
  else{const ms=menu(),tot=ms.reduce((s,m)=>s+drinkW(m),0);
   ms.forEach(m=>{const k=Math.round(N*1.1*drinkW(m)/tot*accept('m:'+m.id,'cafe'));r.rev+=k*price('m:'+m.id,'cafe');r.cogs+=k*drinkCost(m)});
   const gs=goods('cafe'),t2=gs.reduce((s,i)=>s+demand(i.id,'cafe'),0);
@@ -509,9 +508,8 @@ function autoRun(sid){
 }
 function endDay(){
  const L=R.L,id=S.cur,sh=SH();
- if(id==='snack')snackClose();
  L.wasteBy={};L.waste=expire(id,L.wasteBy);
- L.rent=SHOPS[id].rent;L.elec=elecOf(id);L.wage=wageOf(id);L.staffN=(sh.alba?1:0)+(id==='snack'&&sh.cook?1:0);
+ L.rent=SHOPS[id].rent;L.elec=elecOf(id);L.wage=wageOf(id);L.staffN=sh.alba?1:0;
  L.net=L.rev+L.tips-L.refund-L.cogs-L.waste-L.dWaste-L.rent-L.elec-L.wage;
  S.cash-=L.rent+L.elec+L.wage;
  sh.total+=L.net;sh.hist.push({d:S.day,rev:L.rev,net:L.net});if(sh.hist.length>30)sh.hist.shift();sh.last={sold:L.sold,out:L.out,exp:L.exp};
@@ -548,11 +546,10 @@ function pickReg(){
 function pickW(list,wf){const w=list.map(wf),t=w.reduce((a,b)=>a+b,0);let r=Math.random()*t;for(let i=0;i<list.length;i++){r-=w[i];if(r<=0)return list[i]}return list[0]}
 function spot(id){const it=G(id);if(it.z==='s')return{x:.85+it.slot,y:1.2};if(it.z==='f')return{x:1.4,y:1.5+it.slot};return{x:7.6,y:1.35}}
 function spawn(){
- if(isSnack())return snackSpawn();
  const e=EV[S.ev]||{},reg=pickReg();
- const c={id:++uid,look:reg?reg.look:LOOKS[rnd(LOOKS.length)],reg:reg&&reg.id,name:reg&&reg.name,x:11.6,y:6.3,path:[],st:'enter',want:[],basket:[],drink:null,pat:0,patMax:(42+Math.random()*22)*(isCafe()&&SH().up.bell?1.4:1),pause:0,bub:null};
+ const c={id:++uid,look:reg?reg.look:LOOKS[rnd(LOOKS.length)],reg:reg&&reg.id,name:reg&&reg.name,x:11.6,y:6.3,path:[],st:'enter',want:[],basket:[],drink:null,pat:0,patMax:(42+Math.random()*22)*((isCafe()&&SH().up.bell)||(isSnack()&&SH().up.timer)?1.4:1),pause:0,bub:null};
  R.people.push(c);R.L.cust++;
- if(isCafe()){c.cafe=1;c.path=[{x:9.8,y:6.3}];return}
+ if(isCafe()||isSnack()){if(isCafe())c.cafe=1;else c.sn=1;c.path=[{x:9.8,y:6.3}];return}
  const av=goods('conv');
  if(S.shops.conv.up.cafe&&Math.random()<.28*(e.cafe||1))c.drink=DRINKS[rnd(DRINKS.length)].id;
  let n=c.drink?(Math.random()<.55?0:1):(Math.random()<.4?1:Math.random()<.67?2:3);if(e.rich)n++;
@@ -571,11 +568,13 @@ function resolveStop(c,id){
 }
 const slotX=i=>8.1-i*.8;
 function setSlot(c,i){const last=c.path[c.path.length-1];if(c.path.length&&last.q)last.x=slotX(i);else c.path=[{x:slotX(i),y:5.5,q:1}]}
-function joinQ(c){c.st='queue';R.q.push(c);const i=R.q.length-1;c.path=c.cafe?[{x:slotX(i),y:6.3},{x:slotX(i),y:5.5,q:1}]:[{x:4.3,y:2.7},{x:4.3,y:5.5},{x:slotX(i),y:5.5,q:1}]}
+function joinQ(c){c.st='queue';R.q.push(c);const i=R.q.length-1;c.path=c.cafe||c.sn?[{x:slotX(i),y:6.3},{x:slotX(i),y:5.5,q:1}]:[{x:4.3,y:2.7},{x:4.3,y:5.5},{x:slotX(i),y:5.5,q:1}]}
 function reslot(){R.q.forEach((c,i)=>setSlot(c,i))}
 function leaveC(c,sit){
- if(c.snk)return snackExit(c);
- if(sit){const k=R.seats.indexOf(null);if(k>=0){R.seats[k]=c.id;c.seat=k;const s=SEATS[k];c.st='sit';c.sitT=6+Math.random()*5;c.path=[{x:c.x,y:6.3},{x:s.x,y:6.3},{x:s.x,y:s.y}];return}}
+ if(sit){const k=R.seats.indexOf(null);if(k>=0){R.seats[k]=c.id;c.seat=k;c.st='sit';
+  if(c.sn){const s=snSeat(k);R.L.done++;c.sitT=8+Math.random()*5;c.path=[{x:c.x,y:6.3},{x:4.3,y:6.3},{x:4.3,y:s.ty-.4},{x:s.x,y:s.ty-.4},{x:s.x,y:s.y}];return}
+  const s=SEATS[k];c.sitT=6+Math.random()*5;c.path=[{x:c.x,y:6.3},{x:s.x,y:6.3},{x:s.x,y:s.y}];return}
+  if(c.sn){R.L.takeout++;c.bub={s:'자리가 없네, 포장해 갈게요!',t:2}}}
  c.st='leave';c.path=c.y>5?[{x:c.x,y:6.3},{x:11.8,y:6.3}]:[{x:c.x,y:2.7},{x:9.8,y:2.7},{x:9.8,y:6.3},{x:11.8,y:6.3}]}
 const SEATS=[{x:.35,y:3.3},{x:2.05,y:3.3},{x:.35,y:5},{x:2.05,y:5}];
 const atCounter=c=>c&&R.q[0]===c&&!c.path.length&&c.y>5.3;
@@ -600,7 +599,8 @@ const fIc=id=>({twigim:'s-twigim',sundae:'s-sundae'})[id]||'f-'+id;
 const oUnit=k=>k.startsWith('m:')?'잔':k.startsWith('f:')?F(k.slice(2)).unit:'개';
 function orderText(o){const cnt={};o.forEach(k=>cnt[k]=(cnt[k]||0)+1);return Object.keys(cnt).map(k=>`${oName(k)} ${cnt[k]}${oUnit(k)}`).join(', ')}
 function startCK(c){
- if(c.snk){CK={c,snack:1,step:'pay',given:{},tries:0,touched:false,hist:[],total:c.bill};Object.assign(CK,payFor(c.bill));c.bub={s:CK.card?'카드로 할게요':`${won(CK.pay)} 낼게요`,t:2.4};R.dirty=1;return}
+ if(c.sn){const o=snackOrder(c);if(!o.length){R.q.shift();c.bub={s:'음… 먹고 싶은 게 없네요',t:1.8};R.L.none++;leaveC(c);reslot();return}
+  c.order=o;CK={c,sn:1,step:'pos',lines:[],given:{},tries:0,touched:false,hist:[],made:o.map(()=>0),ing:[],cook:null,recipe:!S.seen['s'+o[0].slice(2)]};c.bub={s:orderText(o)+' 주세요!',t:3};rPanel();return}
  if(c.cafe){
   const o=cafeOrder(c);
   if(!o.length){R.q.shift();c.bub={s:'음… 너무 비싸요',t:1.8};R.L.none++;leaveC(c);reslot();return}
@@ -644,7 +644,11 @@ const uIc=u=>u.startsWith('d:')?ic(D(u.slice(2)).cup==='H'?'cupH':'cupI'):ic(u);
 const uName=u=>u.startsWith('d:')?D(u.slice(2)).name:G(u).name;
 const uPrice=u=>u.startsWith('d:')?D(u.slice(2)).price:price(u);
 function albaServe(c){
- if(c.snk){if(CK&&CK.c!==c)return;const T=c.bill;if(payFor(T).card)R.L.card+=T;else R.L.cash+=T;R.L.rev+=T;S.cash+=T;toast('알바생이 계산했어요');tipAndLeave(c,T,true);return}
+ if(c.sn){if(!CK||CK.c!==c)startCK(c);if(!CK||CK.c!==c)return;let total=0;
+  if(!CK.paid)c.order.forEach((k,j)=>{if(CK.made[j])return;const f=F(k.slice(2));if(hasF(f)){f.ing.forEach(x=>takeStock(x));R.L.cogs+=foodCost(f);R.L.sold[k]=(R.L.sold[k]||0)+1;total+=price(k)}else R.L.out[k]=(R.L.out[k]||0)+1});
+  else{c.order.forEach((k,j)=>{if(CK.made[j])return;const f=F(k.slice(2));if(hasF(f)){f.ing.forEach(x=>takeStock(x));R.L.cogs+=foodCost(f);R.L.sold[k]=(R.L.sold[k]||0)+1}else{const p=price(k);R.L.refund+=p;S.cash-=p;R.L.out[k]=(R.L.out[k]||0)+1}});total=CK.total}
+  if(!CK.paid){R.L.rev+=total;S.cash+=total;if(Math.random()<.35)R.L.card+=total;else R.L.cash+=total}
+  toast('알바생이 주문을 처리했어요');tipAndLeave(c,total,true,true);return}
  if(c.cafe){
   if(!CK||CK.c!==c)startCK(c);if(!CK||CK.c!==c)return;
   let total=0;c.order.forEach(k=>{if(k.startsWith('m:')){const m=M(k.slice(2));if(m.ing.every(hasIng)){m.ing.forEach(x=>{if(!freeIng(x))takeStock(x)});R.L.cogs+=drinkCost(m);R.L.drinks++;R.L.sold[k]=(R.L.sold[k]||0)+1;total+=price(k)}else{R.L.out[k]=(R.L.out[k]||0)+1}}else{R.L.cogs+=G(k).cost;R.L.sold[k]=(R.L.sold[k]||0)+1;total+=price(k)}});
@@ -663,13 +667,15 @@ function snap(){const o={};SK.forEach(k=>{if(CK[k]!==undefined)o[k]=CK[k]});retu
 function payDone(){
  const c=CK.c;
  if(CK.card)R.L.card+=CK.total;else R.L.cash+=CK.total;
- if(CK.snack){R.L.rev+=CK.total;S.cash+=CK.total;tipAndLeave(c,CK.total,false);return}
+ if(CK.sn){R.L.rev+=CK.total;S.cash+=CK.total;CK.paid=true;CK.step='make';CK.hist=[];CK.ing=[];sfx.coin();c.bub={s:'맛있게 해 주세요!',t:1.6};rTop();rPanel();return}
  if(CK.cafe){R.L.rev+=CK.total;S.cash+=CK.total;CK.paid=true;CK.step='make';CK.hist=[];CK.cup=null;CK.ing=[];sfx.coin();c.bub={s:'음료 기다릴게요!',t:1.6};rTop();rPanel();return}
  finishConv(c,CK.units);
 }
 function ckAct(a,v){
- if(!CK)return;const c=CK.c;CK.touched=true;
+ if(!CK)return;const c=CK.c;CK.touched=true;if(R)CK.lastT=R.t;
  if(a==='undo'){const h=CK.hist.pop();if(h){const o=JSON.parse(h);if(o.step!=='pay'){delete CK.total;delete CK.pay;delete CK.card}Object.assign(CK,o);sfx.tap();toast('방금 누른 것을 되돌렸어요')}rPanel();return}
+ if(a==='sing'){if(CK.cook)return;CK.hist.push(snap());const k=CK.ing.indexOf(v);k>=0?CK.ing.splice(k,1):CK.ing.push(v);sfx.tap();rPanel();return}
+ if(CK.cook&&['trash','refund','undo'].includes(a))return;
  if(['cup','ing','trash','scan','give','ungive','pos','posx','coupon'].includes(a)&&!(a==='ing'&&!CK.cup)&&!(a==='scan'&&CK.sc.includes(+v)))CK.hist.push(snap());
  if(a==='cup'){CK.cup=v;sfx.tap()}
  else if(a==='ing'){if(!CK.cup){sfx.no();toast('먼저 컵을 골라요!');return}const k=CK.ing.indexOf(v);k>=0?CK.ing.splice(k,1):CK.ing.push(v);sfx.tap()}
@@ -701,6 +707,12 @@ function ckAct(a,v){
   const need=CK.pay-CK.total,g2=Object.keys(CK.given).reduce((s,k)=>s+k*CK.given[k],0);
   if(g2===need){if(CK.tries===0&&need>0)R.L.chOK++;payDone();return}
   CK.tries++;R.L.chBad++;CK.given={};sfx.no();c.bub={s:g2<need?'거스름돈이 모자라요!':'너무 많이 줬어요!',t:1.8};
+ }
+ else if(a==='scook'){
+  const i=CK.made.indexOf(0);if(i<0||CK.cook)return;const f=F(c.order[i].slice(2)),ok=CK.ing.length===f.ing.length&&f.ing.every(x=>CK.ing.includes(x));
+  if(ok){const miss=f.ing.filter(x=>stockN(x)<1);if(miss.length){sfx.no();toast(G(miss[0]).name+'이(가) 다 떨어졌어요! 환불해야 해요');rPanel();return}
+   f.ing.forEach(x=>takeStock(x));CK.cook={t:0,ct:cookT(f),i};CK.hist=[];sfx.tap();c.bub={s:'냄새 좋다~',t:1.2}}
+  else{let w=0;CK.ing.forEach(x=>{if(stockN(x)>0){takeStock(x);w+=G(x).cost}});R.L.dFail++;R.L.dWaste+=w;CK.ing=[];CK.hist=[];sfx.no();c.bub={s:'그건 '+f.name+'이 아니에요!',t:1.8};toast(`재료 ${won(w)}어치를 버렸어요. 레시피를 보고 다시 만들어요!`)}
  }
  else if(a==='mbrew'){
   const i=CK.made.indexOf(0),m=M(c.order[i].slice(2)),ok=CK.cup===m.cup&&CK.ing.length===m.ing.length&&m.ing.every(x=>CK.ing.includes(x));
@@ -787,7 +799,7 @@ function rPlan(){
  const tabs=snack?[['order','재료 주문'],['menu','메뉴 가격'],['staff','직원·인건비'],['up','가게 꾸미기']]:cafe?[['order','재료·디저트'],['menu','메뉴 가격'],['up','가게 꾸미기']]:[['order','주문·가격'],['up','가게 꾸미기']];
  if(!tabs.some(t=>t[0]===S.tab))S.tab='order';
  let h=`<h2>${SHOPS[S.cur].name} <small>${S.day}일째 아침 준비</small></h2>${newsHtml(S.cur)}
- ${snack&&sh.hist.length===0&&S.tab==='order'?think(['분식집은 <b>테이블</b>에 손님이 앉아서 먹고 가요. 테이블이 빨리 비어야 다음 손님이 앉을 수 있어요(<b>회전율</b>).','주문 받기 → 주방에서 동시에 요리 → 서빙 → 다 먹으면 계산대에서 계산 → 빈 그릇 치우기!']):''}
+ ${snack&&sh.hist.length===0&&S.tab==='order'?think(['분식집은 손님 주문을 포스기에 찍고 → 돈을 받고 → <b>재료를 직접 넣어</b> 요리해요. 떡볶이 = 떡 + 어묵 + 떡볶이 소스를 냄비에 넣고 끓이기!','다 먹은 손님은 <b>테이블</b>에 잠깐 앉았다 가요. 테이블이 빨리 비어야 다음 손님이 앉아요(<b>회전율</b>).']):''}
  ${S.day<=2&&!cafe&&S.tab==='order'?think(['① 오늘 팔 물건을 주문해요. 유통기한이 짧은 물건은 남으면 밤에 버려요.','② 판매가를 정해요. 너무 비싸면 안 사고, 싸면 손님이 늘지만 남는 돈이 줄어요.','③ 문을 열고 바코드를 찍고, 거스름돈을 정확히 줘요!']):''}
  ${cafe&&sh.hist.length===0&&S.tab==='order'?think(['카페는 <b>재료</b>로 음료를 만들어 팔아요. 아메리카노 = 원두 1샷 + 물 + 컵. 재료가 떨어지면 음료를 못 만들어 환불해야 해요!','손님 주문을 포스기에 찍고 → 돈을 받고 → 레시피대로 음료를 만들어 내어 줘요.']):''}
  <div class="tabs">${tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>`;
@@ -795,7 +807,7 @@ function rPlan(){
  if(S.tab==='menu')h+=snack?rFMenu():rMenu();
  if(S.tab==='staff')h+=rStaff();
  if(S.tab==='up')h+=rUps();
- h+=`<div class="foot"><div class="fl">주문 합계 <b class="j">${won(oc)}</b> · 남는 통장 <b class="j ${left<0?'down':''}">${won(left)}</b><br><span class="sm">오늘 손님 약 ${custTotal()}${snack?'팀':'명'} · 가게 비용 ${won(SHOPS[S.cur].rent+elecOf(S.cur)+wageOf())}${snack&&wageOf()?` (인건비 ${won(wageOf())} 포함)`:''}</span></div>
+ h+=`<div class="foot"><div class="fl">주문 합계 <b class="j">${won(oc)}</b> · 남는 통장 <b class="j ${left<0?'down':''}">${won(left)}</b><br><span class="sm">오늘 손님 약 ${custTotal()}명 · 가게 비용 ${won(SHOPS[S.cur].rent+elecOf(S.cur)+wageOf())}${snack&&wageOf()?` (인건비 ${won(wageOf())} 포함)`:''}</span></div>
  <button class="sub" data-a="pundo" ${PH.length?'':'disabled'}>↶ 되돌리기</button><button class="sub" data-a="street">← 거리</button>
  <button class="go" data-a="open" ${left<0||tot===0?'disabled':''}>문 열기!</button></div>`;
  return h;
@@ -850,15 +862,14 @@ function rUps(){
 /* 장사 중 */
 function clockTxt(){if(R.t>=DAY)return'마감 중…';const m=9*60+R.t/DAY*720,h=m/60|0,mm=(m%60/10|0)*10;return `${h<12?'오전':'오후'} ${h>12?h-12:h}:${String(mm).padStart(2,'0')}`}
 function rBiz(){
- if(isSnack())return rSnackBiz();
  return `<div class="bz"><span class="clk" id="clk">${clockTxt()}</span><div class="prog"><i id="prog" style="width:${Math.min(100,R.t/DAY*100)}%"></i></div><button class="sub" data-a="spd">${R.speed===1?'2배속':'보통 속도'}</button><button class="sub" data-a="pause">${R.paused?'계속하기':'잠깐 멈춤'}</button></div>
  <div class="ss"><span>줄 선 손님 <b id="qN">${R.q.length}</b>명</span><span>오늘 매출 <b id="revT">${won(R.L.rev)}</b></span><span>계산한 손님 <b>${R.L.served}</b>명</span></div>
- ${CK&&CK.cafe?rCafeCK():rCK()}`;
+ ${CK&&CK.sn?rSnackCK():CK&&CK.cafe?rCafeCK():rCK()}`;
 }
 function custHead(c){return c.reg?`<div class="drk">${avatar(c.look,44)}<div><b class="j" style="font-size:20px">단골 ${c.name}</b>${hearts((S.dex[c.reg]||{}).h||0)}</div></div>`:''}
 const ub=(t='↶ 하나 되돌리기')=>`<button class="sub" data-a="undo" ${CK.hist.length?'':'disabled'}>${t}</button>`;
 function rPay(){
- if(CK.card)return `<h3>카드 결제</h3><div class="pay"><div>계산할 돈<b>${won(CK.total)}</b></div><div>결제 방법<b>카드</b></div></div><div class="st">${CK.cafe||CK.snack?'':ub('↶ 바코드 다시 찍기')}<button class="go" data-a="card">카드 결제 승인</button></div>`;
+ if(CK.card)return `<h3>카드 결제</h3><div class="pay"><div>계산할 돈<b>${won(CK.total)}</b></div><div>결제 방법<b>카드</b></div></div><div class="st">${CK.cafe||CK.sn?'':ub('↶ 바코드 다시 찍기')}<button class="go" data-a="card">카드 결제 승인</button></div>`;
  const need=CK.pay-CK.total,gv=Object.keys(CK.given).reduce((s,k)=>s+k*CK.given[k],0),show=S.helper||CK.tries>=2;
  return `<h3>거스름돈 주기 <button class="sub" style="min-height:34px;font-size:15px" data-a="helper">계산 도우미 ${S.helper?'끄기':'켜기'}</button></h3>
  <div class="pay"><div>계산할 돈<b>${won(CK.total)}</b>${CK.discAmt?`<span class="sm">쿠폰 −${won(CK.discAmt)}</span>`:''}</div><div>손님이 낸 돈<b>${won(CK.pay)}</b></div>
@@ -933,10 +944,10 @@ function rReport(){
  if(ws)tips.push(`유통기한이 지나 ${G(ws[0]).name} ${ws[1]}개를 버렸어요. 팔릴 만큼만 주문해야 손해가 줄어요.`);
  if(ex)tips.push(`${oName(ex[0])} 가격이 비싸서 ${ex[1]}번 안 샀어요. 값을 조금 내려 볼까요?`);
  const sn=id==='snack',turn=sn&&L.tables?Math.round(L.done/L.tables*10)/10:0;
- if(sn){if(L.burnt)tips.push(`음식이 ${L.burnt}번 탔어요. 타이머를 잘 보고 다 되면 바로 꺼내요!`);
-  if(L.doorLeft)tips.push(`자리가 없어서 기다리다 간 팀이 ${L.doorLeft}팀이에요. 빨리 서빙하고 그릇을 치우면 회전율이 올라가요.`);
-  if(L.wage)tips.push(`인건비 ${won(L.wage)}을 냈어요. 알바생 덕분에 더 받은 손님 매출이 인건비보다 많아야 이득이에요!`)}
- if(L.angry)tips.push(sn?`기다리다 화가 나서 간 팀이 ${L.angry}팀이에요. 주문을 빨리 받고 여러 음식을 동시에 만들어 보세요.`:`기다리다 화가 나서 간 손님이 ${L.angry}명이에요. 더 빨리 하거나 알바생을 고용해 보세요.`);
+ if(sn){if(L.dFail)tips.push(`레시피와 다르게 만들어서 재료를 ${L.dFail}번 버렸어요. 레시피를 보고 재료를 넣어요!`);
+  if(L.takeout)tips.push(`테이블이 꽉 차서 ${L.takeout}명이 포장해 갔어요. 테이블을 늘리면 더 많은 손님이 앉아요.`);
+  if(L.wage)tips.push(`인건비 ${won(L.wage)}을 냈어요. 알바생 덕분에 더 번 돈이 인건비보다 많아야 이득이에요!`)}
+ if(L.angry)tips.push(sn?`기다리다 화가 나서 간 손님이 ${L.angry}명이에요. 레시피를 외우면 더 빨리 만들 수 있어요.`:`기다리다 화가 나서 간 손님이 ${L.angry}명이에요. 더 빨리 하거나 알바생을 고용해 보세요.`);
  if(L.chBad)tips.push(`거스름돈 실수가 ${L.chBad}번 있었어요. 낸 돈 − 계산할 돈 = 거스름돈!`);
  if(L.net<0)tips.push('오늘은 손해예요. 매출이 있어도 원가와 가게 비용이 더 크면 손해가 나요.');
  else if(!tips.length)tips.push('멋진 하루! 매출에서 비용을 다 빼고도 돈이 남았어요. 이게 진짜 번 돈, 순이익이에요.');
@@ -960,11 +971,11 @@ function rReport(){
  ${L.disc?`<p class="sm">단골 쿠폰으로 ${won(L.disc)}을 깎아 줬어요. 공짜 한 잔은 손해 같지만 단골이 더 자주 와요!</p>`:''}
  ${L.others.length||L.loanInt||L.mb?`<table class="led"><tr class="h"><td>사업 전체</td><td></td></tr>
   <tr><td>${sp.short} 순이익</td><td>${won(L.net)}</td></tr>
-  ${L.others.map(x=>`<tr><td>${SHOPS[x.id].short} (${x.boss?`점장 운영 · 손님 약 ${x.served}${x.id==='snack'?'팀':'명'} · 매출 ${won(x.rev)} · 점장 수당 ${won(x.pay)}`:'문 닫음 · 임대료·전기요금만 나감'}${x.waste?` · 버린 것 ${won(x.waste)}`:''})</td><td class="${x.net>=0?'up':'down'}">${x.net>=0?'+':''}${won(x.net)}</td></tr>`).join('')}
+  ${L.others.map(x=>`<tr><td>${SHOPS[x.id].short} (${x.boss?`점장 운영 · 손님 약 ${x.served}명 · 매출 ${won(x.rev)} · 점장 수당 ${won(x.pay)}`:'문 닫음 · 임대료·전기요금만 나감'}${x.waste?` · 버린 것 ${won(x.waste)}`:''})</td><td class="${x.net>=0?'up':'down'}">${x.net>=0?'+':''}${won(x.net)}</td></tr>`).join('')}
   ${L.loanInt?`<tr><td>대출 이자</td><td class="down">−${won(L.loanInt)}</td></tr>`:''}
   <tr class="t"><td>오늘 사업 전체 순이익</td><td class="${L.total>=0?'up':'down'}">${L.total>=0?'+':''}${won(L.total)}</td></tr></table>`:''}
- ${sn?`<div class="lv"><b class="j" style="font-size:20px">테이블 회전율 ${turn}회</b><div class="sm">회전율 = 먹고 간 팀 ${L.done}팀 ÷ 테이블 ${L.tables}개. 한 테이블에 손님이 평균 ${turn}번 바뀌었어요. 회전율이 높을수록 같은 가게에서 더 많이 팔아요!</div></div>
- <div class="kp"><div>온 손님<b>${L.cust}팀 (${L.persons}명)</b></div><div>먹고 간 팀<b>${L.done}팀</b></div><div>화나서 간 팀<b>${L.angry}팀</b></div><div>자리 없어 간 팀<b>${L.doorLeft+L.closed}팀</b></div><div>탄 음식<b>${L.burnt}개</b></div><div>남은 음식<b>${L.leftover}개</b></div><div>거스름돈 한 번에 정답<b>${L.chOK}번</b></div><div>만난 단골<b>${L.regs}명</b></div></div>`:`<div class="kp"><div>온 손님<b>${L.cust}명</b></div><div>계산한 손님<b>${L.served}명</b></div><div>화나서 간 손님<b>${L.angry}명</b></div><div>그냥 간 손님<b>${L.none}명</b></div><div>거스름돈 한 번에 정답<b>${L.chOK}번</b></div>${L.drinks||L.dFail?`<div>만든 음료<b>${L.drinks}잔</b></div>`:''}<div>만난 단골<b>${L.regs}명</b></div></div>`}
+ ${sn?`<div class="lv"><b class="j" style="font-size:20px">테이블 회전율 ${turn}회</b><div class="sm">회전율 = 자리에 앉아 먹은 손님 ${L.done}명 ÷ 테이블 ${L.tables}개. 한 테이블에 손님이 평균 ${turn}번 바뀌었어요. 회전율이 높을수록 같은 가게에서 더 많이 팔아요!</div></div>
+ <div class="kp"><div>온 손님<b>${L.cust}명</b></div><div>앉아서 먹은 손님<b>${L.done}명</b></div><div>포장해 간 손님<b>${L.takeout}명</b></div><div>화나서 간 손님<b>${L.angry}명</b></div><div>만든 음식<b>${L.drinks}개</b></div><div>잘못 만든 음식<b>${L.dFail}번</b></div><div>거스름돈 한 번에 정답<b>${L.chOK}번</b></div><div>만난 단골<b>${L.regs}명</b></div></div>`:`<div class="kp"><div>온 손님<b>${L.cust}명</b></div><div>계산한 손님<b>${L.served}명</b></div><div>화나서 간 손님<b>${L.angry}명</b></div><div>그냥 간 손님<b>${L.none}명</b></div><div>거스름돈 한 번에 정답<b>${L.chOK}번</b></div>${L.drinks||L.dFail?`<div>만든 음료<b>${L.drinks}잔</b></div>`:''}<div>만난 단골<b>${L.regs}명</b></div></div>`}
  ${keys.length?`<table class="it"><tr><th>메뉴·물건</th><th>팔림</th><th>${sn?'재료 없어 못 팖':id==='cafe'?'못 팖':'품절'}</th><th>비싸서 안 삼</th><th>버림</th></tr>${keys.map(k=>`<tr><td>${ic(oIc(k))}${oName(k)}</td><td>${L.sold[k]||0}</td><td>${L.out[k]||0}</td><td>${L.exp[k]||0}</td><td>${(L.wasteBy||{})[k]||0}</td></tr>`).join('')}</table>`:''}
  <div class="news"><div class="nw">${ic(w.ic)}<div><b>내일 날씨: ${w.n}</b>편의점: ${w.t}${S.shops.cafe.own?`<br>카페: ${w.ct}`:''}${S.shops.snack.own?`<br>분식집: ${w.st}`:''}</div></div>${e?`<div class="nw ev">${ic('coin')}<div><b>내일은 ${e.n}!</b>${e.t}${S.shops.snack.own?`<br>분식집: ${e.stx}`:''}</div></div>`:''}</div>
  <div class="foot"><div class="fl">통장 <b class="j">${won(S.cash)}</b>${S.loan?` · 대출 <span class="down">${won(S.loan)}</span>`:''}</div><button class="go" data-a="next">상점가로 →</button></div>`;
@@ -973,201 +984,69 @@ function rReport(){
 /* ===== 분식집 ===== */
 const TPOS=[[.6,1.5],[2.7,1.5],[.6,3.15],[2.7,3.15],[.6,4.8],[2.7,4.8]];
 const seatXY=(i,k)=>{const t=TPOS[i];return [[t[0]-.6,t[1]+.05],[t[0]+.9,t[1]+.05],[t[0]+.15,t[1]+.8]][k]};
-const grace=()=>SH().up.timer?18:10;
-const stFree=type=>R.st.findIndex(s=>s.type===type&&!s.dish);
+const snSeat=k=>{const s=seatXY(k>>1,k&1);return{x:s[0],y:s[1],ty:TPOS[k>>1][1]}};
 const hasF=f=>f.ing.every(x=>stockN(x)>0);
-function cntO(o){const m={};o.forEach(k=>{const d=k.slice(2);m[d]=(m[d]||0)+1});return m}
-const ready=c=>{const m=cntO(c.order);return Object.keys(m).every(d=>(R.pass[d]||0)>=m[d])};
-const groups=()=>R.people.filter(c=>c.snk&&!c.mate&&c.st!=='leave');
-function snackInit(){
- const u=SH().up;Object.assign(R,{door:[],pass:{},dirty:1,albaS:0,cookS:0});
- R.tables=Array.from({length:tableN()},()=>({st:'free',g:null,dT:0,dishes:[]}));R.L.tables=R.tables.length;
- R.st=[];const add=(type,n)=>{for(let k=0;k<n;k++)R.st.push({type,dish:null,t:0,done:false,over:0,cost:0})};
- add('stove',u.stove3?3:2);add('board',u.board2?2:1);if(u.fryer)add('fryer',1);if(u.steamer)add('steamer',1);
-}
-function snackSpawn(){
- const e=EV[S.ev]||{},reg=pickReg(),r=Math.random(),n=r<.35?1:r<.8?2:3;
- const c={id:++uid,snk:1,look:reg?reg.look:LOOKS[rnd(LOOKS.length)],reg:reg&&reg.id,name:reg&&reg.name,x:11.6,y:6.3,path:[],st:'g',gs:'walkIn',size:n,mates:[],order:[],pat:0,patMax:(55+Math.random()*20)*(e.rich?1.1:1),pause:0,bub:null};
- for(let j=1;j<n;j++){const m={id:++uid,snk:1,mate:1,look:LOOKS[rnd(LOOKS.length)],x:11.6+j*.6,y:6.3,path:[],st:'mate',pause:0,bub:null};c.mates.push(m);R.people.push(m)}
- R.people.push(c);R.L.cust++;R.L.persons+=n;R.door.push(c);doorPaths();R.dirty=1;
-}
-function doorPaths(){R.door.forEach((c,k)=>{const x=Math.max(.2,8.6-k*1.9);
- [c,...c.mates].forEach((p,j)=>{const last=p.path[p.path.length-1],pt={x:x+j*.6,y:6.2,dw:1};
-  if(last&&last.dw)last.x=pt.x;else p.path=(p.x>9.7?[{x:9.8,y:6.3}]:[]).concat([pt])})})}
-function snackArrive(c){
- if(c.mate)return;
- if(c.gs==='walkIn')c.gs='door';
- else if(c.gs==='walkSeat'){c.gs='read';c.readT=2+Math.random()*2.5;R.dirty=1}
-}
-function snackExit(p){p.st='leave';p.path=p.x<4.6&&p.y<5.9?[{x:4.3,y:p.y},{x:4.3,y:6.6},{x:11.8,y:6.6}]:[{x:p.x,y:6.6},{x:11.8,y:6.6}]}
-function groupLeave(c){[c,...c.mates].forEach(snackExit)}
-function seatGroup(c,i){
- const t=R.tables[i],ty=TPOS[i][1];t.st='busy';t.g=c;t.dishes=[];c.ti=i;c.gs='walkSeat';
- [c,...c.mates].forEach((p,k)=>{const s=seatXY(i,k);p.path=[{x:4.3,y:6.2},{x:4.3,y:ty-.4},{x:s[0],y:ty-.4},{x:s[0],y:s[1]}]});
-}
-function freeTable(c){if(c.ti!=null){const t=R.tables[c.ti];if(t&&t.g===c){t.st='free';t.g=null}}if(OT&&OT.c===c)OT=null}
-function needMap(sts){
- const need={};groups().forEach(c=>{if(sts.includes(c.gs))c.order.forEach(k=>{const d=k.slice(2);need[d]=(need[d]||0)+1})});
- for(const d in need)need[d]=Math.max(0,need[d]-(R.pass[d]||0)-R.st.filter(s=>s.dish===d).length);
- return need}
-function genOrder(c){
- const e=EV[S.ev]||{},fs=fmenu(),need=needMap(['order','food']),res={},o=[];
- for(const d in need)F(d).ing.forEach(x=>res[x]=(res[x]||0)+need[d]);
+const cookT=f=>{const u=SH().up;return f.at==='stove'?(u.stove3?1.6:3):f.at==='board'?(u.board2?1.2:2.2):f.at==='fryer'?2.5:1.8};
+const COOKV={stove:'끓이기',board:'김밥 말기',fryer:'튀기기',steamer:'찌기'};
+const POT={stove:'냄비',board:'김밥 도마',fryer:'튀김 바구니',steamer:'찜기'};
+function snackOrder(c){
+ const e=EV[S.ev]||{},fs=fmenu(),res={},o=[];
  const can=f=>f.ing.every(x=>stockN(x)-(res[x]||0)>=1),add=f=>{o.push('f:'+f.id);f.ing.forEach(x=>res[x]=(res[x]||0)+1)};
- const miss=f=>{R.L.out['f:'+f.id]=(R.L.out['f:'+f.id]||0)+1};
- const reg=c.reg&&REG(c.reg),fav=reg&&F(reg.fav.snack);let n=c.size;
- if(fav&&fs.includes(fav)){if(can(fav)){add(fav);n--}else miss(fav)}
- const one=()=>{let f=pickW(fs,foodW);if(!can(f)){miss(f);const ok=fs.filter(can);if(!ok.length)return;f=pickW(ok,foodW)}
-  if(Math.random()<accept('f:'+f.id))add(f);else R.L.exp['f:'+f.id]=(R.L.exp['f:'+f.id]||0)+1};
- for(let k=0;k<n;k++)one();
- if(o.length&&((c.size>=2&&Math.random()<.3)||(e.rich&&Math.random()<.6)))one();
+ const reg=c.reg&&REG(c.reg),fav=reg&&F(reg.fav.snack);let n=Math.random()<.65?1:2;if(e.rich&&Math.random()<.5)n++;
+ if(fav&&fs.includes(fav)){if(can(fav)){add(fav);n--}else R.L.out['f:'+fav.id]=(R.L.out['f:'+fav.id]||0)+1}
+ for(let k=0;k<n;k++){let f=pickW(fs,foodW);
+  if(!can(f)){R.L.out['f:'+f.id]=(R.L.out['f:'+f.id]||0)+1;const ok=fs.filter(can);if(!ok.length)continue;f=pickW(ok,foodW)}
+  if(Math.random()<accept('f:'+f.id))add(f);else R.L.exp['f:'+f.id]=(R.L.exp['f:'+f.id]||0)+1}
  return o.sort();
 }
-function takeOrder(c,auto){c.gs='food';c.bill=c.order.reduce((s,k)=>s+price(k),0);c.readyT=0;c.bub={s:'빨리 주세요~',t:1.6};sfx.beep();if(auto)toast(`알바생이 테이블 ${c.ti+1} 주문을 받았어요`);R.dirty=1}
-function putOn(d,auto){const f=F(d),i=stFree(f.at);if(i<0||!hasF(f))return false;f.ing.forEach(x=>takeStock(x));Object.assign(R.st[i],{dish:d,t:0,done:false,over:0,cost:foodCost(f)});if(!auto)sfx.tap();R.dirty=1;return true}
-function takeOut(i){const s=R.st[i];if(!s||!s.dish||!s.done)return;R.pass[s.dish]=(R.pass[s.dish]||0)+1;s.dish=null;s.done=false;sfx.tap();R.dirty=1}
-function serveT(c,auto){
- if(!ready(c))return;const m=cntO(c.order),L=R.L;
- for(const d in m){R.pass[d]-=m[d];L.sold['f:'+d]=(L.sold['f:'+d]||0)+m[d];L.cogs+=m[d]*foodCost(F(d))}
- c.gs='eat';c.eatT=11+Math.random()*6;c.fastSvc=c.pat<c.patMax*.5;c.bub={s:'잘 먹겠습니다!',t:1.8};R.tables[c.ti].dishes=c.order.slice();
- sfx.coin();if(auto)toast(`알바생이 테이블 ${c.ti+1}에 서빙했어요`);R.dirty=1;
+function finishCook(){
+ const c=CK.c,i=CK.cook.i,k=c.order[i],f=F(k.slice(2));
+ R.L.cogs+=foodCost(f);R.L.sold[k]=(R.L.sold[k]||0)+1;R.L.drinks++;S.seen['s'+f.id]=1;
+ CK.made[i]=1;CK.cook=null;CK.ing=[];CK.hist=[];
+ const nx=CK.made.indexOf(0);CK.recipe=nx>=0&&!S.seen['s'+c.order[nx].slice(2)];
+ sfx.coin();c.bub={s:'와, 맛있겠다!',t:1.4};R.dirty=1;
 }
-function finishEat(c){
- const t=R.tables[c.ti];t.st='dirty';t.dT=0;t.g=null;R.L.done++;
- c.mates.forEach(snackExit);c.gs='pay';c.st='queue';c.noPat=1;c.pat=c.fastSvc?0:c.patMax*.6;
- R.q.push(c);const i=R.q.length-1;c.path=[{x:4.3,y:c.y},{x:4.3,y:5.5},{x:slotX(i),y:5.5,q:1}];c.bub={s:'잘 먹었습니다!',t:1.8};R.dirty=1;
-}
-function cleanT(i){const t=R.tables[i];if(t.st!=='dirty')return;t.st='free';t.dishes=[];sfx.tap();R.dirty=1}
-function groupAngry(c){
- const L=R.L;
- if(c.gs==='door'){const i=R.door.indexOf(c);if(i>=0)R.door.splice(i,1);L.doorLeft++;SH().rep-=.06;c.bub={s:'자리가 안 나네…',t:2}}
- else{L.angry++;SH().rep-=.12;c.bub={s:'너무 오래 기다렸어요!',t:2}}
- if(c.reg){const d=S.dex[c.reg];if(d&&d.h>0)d.h--}
- freeTable(c);groupLeave(c);doorPaths();sfx.no();R.dirty=1;
-}
-function snackTick(gd){
- const sh=SH(),L=R.L,gr=grace();
- R.st.forEach(s=>{if(!s.dish)return;const f=F(s.dish);
-  if(!s.done){s.t+=gd;if(s.t>=f.ct){s.done=true;s.over=0;R.dirty=1;sh.up.timer?sfx.star():sfx.beep()}return}
-  s.over+=gd;
-  if(STN[s.type][2]&&s.over>=gr){L.burnt++;L.dWaste+=s.cost;toast(`${jo(f.name,'이','가')} 탔어요! 재료를 버렸어요`);s.dish=null;s.done=false;sfx.no();R.dirty=1}});
- if(R.t<DAY){let fi;while(R.door.length&&(fi=R.tables.findIndex(t=>t.st==='free'))>=0){seatGroup(R.door.shift(),fi);doorPaths();R.dirty=1}}
- else if(R.door.length){R.door.splice(0).forEach(c=>{c.bub={s:'문 닫을 시간이네…',t:2};L.closed++;groupLeave(c)});R.dirty=1}
- groups().forEach(c=>{
-  if(c.st==='queue')return;
-  if(c.gs==='read'){c.readT-=gd;if(c.readT<=0){c.order=genOrder(c);
-    if(!c.order.length){c.bub={s:'음… 시킬 게 없네요',t:2};L.none++;freeTable(c);groupLeave(c);R.dirty=1;return}
-    c.gs='order';c.callT=0;c.bub={s:'주문이요!',t:2.5};sfx.door();R.dirty=1}return}
-  if(c.gs==='door'||c.gs==='order'||c.gs==='food'){
-   c.pat+=gd*(OT&&OT.c===c?.25:1);
-   if(c.gs==='order')c.callT+=gd;
-   if(c.gs==='food'){const rd=ready(c);if(rd&&!c.readyT)R.dirty=1;c.readyT=rd?(c.readyT||0)+gd:0}
-   if(c.pat>=c.patMax)groupAngry(c);return}
-  if(c.gs==='eat'){c.eatT-=gd;if(c.eatT<=0)finishEat(c)}
- });
- R.tables.forEach(t=>{if(t.st==='dirty')t.dT+=gd});
- if(sh.alba){R.albaS+=gd;if(R.albaS>=1.5){R.albaS=0;
-  const di=R.tables.findIndex(t=>t.st==='dirty'&&t.dT>3);
-  if(di>=0)cleanT(di);
-  else{const gs=groups(),r=gs.find(c=>c.gs==='food'&&c.readyT>2.5);
-   if(r)serveT(r,true);
-   else{const o=gs.find(c=>c.gs==='order'&&c.callT>6&&!(OT&&OT.c===c));if(o)takeOrder(o,true)}}}}
- if(sh.cook){R.cookS+=gd;if(R.cookS>=1.2){R.cookS=0;
-  const i=R.st.findIndex(s=>s.dish&&s.done&&s.over>1);
-  if(i>=0)takeOut(i);else{const need=needMap(['food']);for(const d in need)if(need[d]>0&&putOn(d,true))break}}}
-}
-function snackClose(){
- const L=R.L;for(const d in R.pass){const n=R.pass[d];if(n>0){L.leftover+=n;L.dWaste+=n*foodCost(F(d))}}
- R.st.forEach(s=>{if(s.dish){L.leftover++;L.dWaste+=s.cost}});
-}
-function snackLive(){
- const gr=grace();
- R.st.forEach((s,i)=>{const p=$('#kp'+i),t=$('#kt'+i);if(!p||!t||!s.dish)return;const f=F(s.dish);
-  if(!s.done){p.style.width=Math.min(100,s.t/f.ct*100)+'%';t.textContent=Math.ceil(f.ct-s.t)+'초 남음'}
-  else{p.style.width='100%';t.textContent=STN[s.type][2]?`${Math.max(0,Math.ceil(gr-s.over))}초 뒤에 타요!`:'다 됐어요!'}});
- R.tables.forEach((tb,i)=>{const c=tb.g,q=$('#tq'+i);if(!c||!q)return;const pl=Math.max(0,1-c.pat/c.patMax);q.style.width=pl*100+'%';q.style.background=pl>.5?'#3fb56a':pl>.25?'#ffb020':'#ff5a5f'});
-}
-function snAct(a,v){
- if(!R)return;const L=R.L;
- if(a==='tut'){S.seen.snackTut=1;save()}
- else if(a==='tord'){const c=R.tables[+v].g;if(c&&c.gs==='order'){OT={c,lines:[],hist:[],tries:0};sfx.tap()}}
- else if(a==='ocl')OT=null;
- else if(OT&&a==='opad'){OT.hist.push(JSON.stringify(OT.lines));OT.lines.push(v);sfx.beep()}
- else if(OT&&a==='opx'){OT.hist.push(JSON.stringify(OT.lines));OT.lines.splice(+v,1);sfx.tap()}
- else if(OT&&a==='oundo'){const h=OT.hist.pop();if(h){OT.lines=JSON.parse(h);sfx.tap();toast('방금 적은 것을 되돌렸어요')}}
- else if(OT&&a==='ook'){const c=OT.c;
-  if(c.gs!=='order')OT=null;
-  else if([...OT.lines].sort().join()!==[...c.order].sort().join()){OT.tries++;L.orderBad++;sfx.no();c.bub={s:'주문한 거랑 달라요!',t:2};toast('주문서를 손님 주문과 다시 비교해 봐요!')}
-  else{OT=null;takeOrder(c)}}
- else if(a==='kput'){if(!putOn(v)){sfx.no();toast('빈자리가 없거나 재료가 없어요')}}
- else if(a==='kout')takeOut(+v);
- else if(a==='kcan'){const s=R.st[+v];if(s&&s.dish&&!s.done){F(s.dish).ing.forEach(x=>addStock(x,1));s.dish=null;sfx.tap();toast('음식을 내리고 재료를 돌려놨어요')}}
- else if(a==='tserve'){const c=R.tables[+v].g;if(c&&c.gs==='food')serveT(c)}
- else if(a==='tclean')cleanT(+v);
- else if(a==='tdrop'){const p=v.split(':'),c=R.tables[+p[0]].g,d=p[1];
-  if(c&&c.gs==='food'){const k=c.order.indexOf('f:'+d);if(k>=0){c.order.splice(k,1);c.bill-=price('f:'+d);L.out['f:'+d]=(L.out['f:'+d]||0)+1;SH().rep-=.05;c.bub={s:'아쉽지만 괜찮아요',t:2};sfx.tap()}
-   if(!c.order.length){L.none++;freeTable(c);groupLeave(c)}}}
- R.dirty=0;rPanel();
-}
-/* 분식집 화면 */
-function rSnackBiz(){
- const c0=CK&&CK.c;
- let h=`<div class="bz"><span class="clk" id="clk">${clockTxt()}</span><div class="prog"><i id="prog" style="width:${Math.min(100,R.t/DAY*100)}%"></i></div><button class="sub" data-a="spd">${R.speed===1?'2배속':'보통 속도'}</button><button class="sub" data-a="pause">${R.paused?'계속하기':'잠깐 멈춤'}</button></div>
- <div class="ss"><span>자리 기다리는 팀 <b id="qN">${R.door.length}</b></span><span>오늘 매출 <b id="revT">${won(R.L.rev)}</b></span><span>먹고 간 팀 <b>${R.L.done}</b></span></div>`;
- if(!S.seen.snackTut)h+=`<div class="think">${ic('bear')}<div><p>① 손님이 “주문이요!” 하면 <b>주문 받기</b>를 누르고 주문서에 똑같이 적어요.</p><p>② 주방에 음식을 올리면 타이머가 돌아요. 여러 개를 <b>동시에</b> 만들 수 있어요. 다 되면 바로 <b>꺼내기</b>! 늦으면 타요.</p><p>③ 음식이 다 모이면 <b>서빙하기</b> → 다 먹은 손님은 계산대에서 계산 → 빈 그릇 <b>치우기</b>.</p><button class="sub" data-a="tut">알겠어요!</button></div></div>`;
- if(c0)h+=`<div class="ck" style="margin-bottom:10px">${custHead(c0)}<div class="sm" style="margin-bottom:4px">계산대: 테이블 손님이 다 먹고 계산하러 왔어요 (${orderText(c0.order)})</div>${rPay()}</div>`;
- if(OT)h+=rOrderPad();
- h+=`<h3>테이블 <span class="tag">${R.tables.filter(t=>t.st!=='free').length}/${R.tables.length} 사용 중</span></h3><div class="tbs">${R.tables.map(rTable).join('')}</div>`+rKitchen();
- return h;
-}
-function rTable(t,i){
- const c=t.g;let cls='free',body='<span class="sm">빈 테이블</span>';
- if(t.st==='dirty'){cls='dirty';body=`<span class="sm">빈 그릇이 남았어요</span><button class="sub" data-a="tclean" data-v="${i}">그릇 치우기</button>`}
- else if(c){
-  const pb=`<div class="pb"><i id="tq${i}" style="width:${Math.max(0,1-c.pat/c.patMax)*100}%"></i></div>`,who=`${c.reg?`<span class="up">단골 ${c.name}</span> · `:''}${c.size}명`;
-  if(c.gs==='walkSeat'||c.gs==='read')body=`<span class="sm">${who} · 메뉴 보는 중…</span>`;
-  else if(c.gs==='order'){cls='call';body=`<span class="sm">${who}</span><b class="j">“주문이요!”</b>${pb}<button class="go" data-a="tord" data-v="${i}">주문 받기</button>`}
-  else if(c.gs==='food'){const m=cntO(c.order),rd=ready(c),miss=Object.keys(m).filter(d=>(R.pass[d]||0)<m[d]&&!hasF(F(d))&&!R.st.some(s=>s.dish===d));
-   if(rd)cls='ready';
-   body=`<span class="sm">${who} · 음식 기다리는 중</span><div class="dl">${Object.keys(m).map(d=>`<span class="${(R.pass[d]||0)>=m[d]?'ok':''}">${ic(fIc(d))}${F(d).name} ${m[d]}</span>`).join('')}</div>${pb}
-   <button class="go g2" data-a="tserve" data-v="${i}" ${rd?'':'disabled'}>서빙하기</button>${miss.map(d=>`<button class="sub" data-a="tdrop" data-v="${i}:${d}">${F(d).name} 재료 없음 · 빼 주기</button>`).join('')}`}
-  else if(c.gs==='eat')body=`<span class="sm">${who}</span><b class="j">맛있게 먹는 중</b>`;
+function rSnackCK(){
+ const c=CK.c;let h='';
+ if(CK.step==='pos'){
+  const run=CK.lines.reduce((s,k)=>s+price(k),0);
+  h=`<h3>주문 받기 <span class="tag">포스기에 주문을 찍어요</span></h3>
+  <div class="drk">${ic('bear')}<div><b class="j" style="font-size:20px">“${orderText(c.order)} 주세요!”</b></div></div>
+  <div class="scan">${fmenu().map(f=>`<button class="sc" data-a="pos" data-v="f:${f.id}">${ic(fIc(f.id))}<span>${f.name}</span><em>${won(price('f:'+f.id))}</em></button>`).join('')}</div>
+  <div class="rc">${CK.lines.map((k,i)=>`<div><span>${oName(k)}</span><span>${won(price(k))} <button class="x" data-a="posx" data-v="${i}" aria-label="빼기">✕</button></span></div>`).join('')||'<div class="sm">메뉴를 눌러 주문을 찍어요</div>'}<div class="t"><span>합계</span><span>${won(run)}</span></div></div>
+  <div class="st" style="margin-top:8px">${ub()}<button class="go" data-a="posok" ${CK.lines.length?'':'disabled'}>주문 확인</button></div>`;
  }
- return `<div class="tb ${cls}"><b>테이블 ${i+1}</b>${body}</div>`;
-}
-function rOrderPad(){
- const c=OT.c;
- return `<div class="ck" style="margin-bottom:10px"><h3>주문서 <span class="tag">테이블 ${c.ti+1}</span></h3>${custHead(c)}
- <div class="drk">${ic('bear')}<div><b class="j" style="font-size:20px">“${orderText(c.order)} 주세요!”</b>${OT.tries?'<div class="down">손님 주문과 주문서를 하나씩 비교해 봐요.</div>':''}</div></div>
- <div class="scan">${fmenu().map(f=>`<button class="sc" data-a="opad" data-v="f:${f.id}">${ic(fIc(f.id))}<span>${f.name}</span><em>${won(price('f:'+f.id))}</em></button>`).join('')}</div>
- <div class="rc">${OT.lines.map((k,j)=>`<div><span>${oName(k)}</span><span>${won(price(k))} <button class="x" data-a="opx" data-v="${j}" aria-label="빼기">✕</button></span></div>`).join('')||'<div class="sm">메뉴를 눌러 주문서에 적어요</div>'}<div class="t"><span>합계</span><span>${won(OT.lines.reduce((s,k)=>s+price(k),0))}</span></div></div>
- <div class="st" style="margin-top:8px"><button class="sub" data-a="oundo" ${OT.hist.length?'':'disabled'}>↶ 하나 되돌리기</button><button class="sub" data-a="ocl">나중에 받기</button><button class="go" data-a="ook" ${OT.lines.length?'':'disabled'}>주문 확인</button></div></div>`;
-}
-function rKitchen(){
- const gr=grace(),need=needMap(['food']),si={},tc={};R.st.forEach(s=>tc[s.type]=(tc[s.type]||0)+1);
- const st=R.st.map((s,i)=>{si[s.type]=(si[s.type]||0)+1;const nm=STN[s.type][0]+(tc[s.type]>1?' '+si[s.type]:'');
-  if(!s.dish)return `<div class="ks"><b>${nm}</b>${ic(STN[s.type][1]).replace('class="i"','class="i" style="opacity:.25"')}<span class="sm">비어 있어요</span></div>`;
-  const f=F(s.dish),burn=STN[s.type][2];
-  return `<div class="ks ${s.done?(burn?'hot':'done'):''}"><b>${nm}</b>${ic(fIc(s.dish))}<span>${f.name}</span><div class="prog"><i id="kp${i}" style="width:${s.done?100:s.t/f.ct*100}%"></i></div><span class="sm" id="kt${i}">${s.done?(burn?`${Math.max(0,Math.ceil(gr-s.over))}초 뒤에 타요!`:'다 됐어요!'):Math.ceil(f.ct-s.t)+'초 남음'}</span>${s.done?`<button class="go g2" data-a="kout" data-v="${i}">꺼내기</button>`:`<button class="sub" data-a="kcan" data-v="${i}">내리기</button>`}</div>`}).join('');
- const pass=Object.keys(R.pass).filter(d=>R.pass[d]>0);
- return `<h3>주방 <span class="tag">여러 음식을 동시에 만들어요</span></h3><div class="kit">${st}</div>
- <div class="dl"><span>완성대</span>${pass.length?pass.map(d=>`<span class="ok">${ic(fIc(d))}${F(d).name} ${R.pass[d]}</span>`).join(''):'<span>아직 비어 있어요</span>'}</div>
- <h3>음식 만들기 <span class="tag">눌러서 주방에 올려요</span></h3>
- <div class="scan">${fmenu().map(f=>{const free=stFree(f.at)>=0,ok=hasF(f),n=need[f.id]||0;
-  return `<button class="sc" data-a="kput" data-v="${f.id}" ${free&&ok?'':'disabled'}>${ic(fIc(f.id))}<span>${f.name}</span><em>${n?`<b class="down">${n}${f.unit} 필요</b>`:'주문 없음'}</em>${!ok?'<small>재료 없음</small>':!free?`<small>${STN[f.at][0]} 꽉 참</small>`:`<em>${STN[f.at][0]} ${f.ct}초</em>`}</button>`}).join('')}</div>
- <div class="sm" style="margin:6px 0 12px">남은 재료: ${sIngs().map(x=>`${x.name} ${stockN(x.id)}`).join(' · ')}</div>`;
+ else if(CK.step==='pay')h=rPay();
+ else{
+  const i=CK.made.indexOf(0),left=CK.made.filter(x=>x===0).length;
+  const chips=c.order.map((k,j)=>`<span class="${CK.made[j]===1?'ok':''} ${j===i?'cur':''}">${ic(oIc(k))}${oName(k)} ${CK.made[j]===1?'완료':CK.made[j]===2?'환불':''}</span>`).join('');
+  if(i>=0){
+   const f=F(c.order[i].slice(2)),miss=f.ing.filter(x=>stockN(x)<1),ck=CK.cook;
+   h=`<h3>요리하기 <span class="tag">${left}개 남음</span></h3><div class="dl">${chips}</div>
+   <div class="drk">${ic(fIc(f.id))}<div><b class="j" style="font-size:22px">${f.name}</b><div class="sm">${POT[f.at]}에 재료를 넣고 ${COOKV[f.at]} · 재료 원가 ${won(foodCost(f))}</div></div></div>`;
+   if(ck)h+=`<div class="lv"><b class="j" style="font-size:22px">${f.at==='board'?'돌돌 마는 중…':f.at==='fryer'?'지글지글 튀기는 중…':f.at==='steamer'?'모락모락 찌는 중…':'보글보글 끓는 중…'}</b><div class="prog" style="height:18px"><i id="cookP" style="width:${Math.min(100,ck.t/ck.ct*100)}%"></i></div></div>`;
+   else h+=`${CK.recipe?`<div class="sm" style="margin-bottom:6px">레시피: <b>${f.ing.map(x=>G(x).name).join(' + ')}</b> → ${COOKV[f.at]} <button class="sub" style="min-height:34px" data-a="recipe">숨기기</button></div>`:'<button class="sub" data-a="recipe" style="margin-bottom:6px">레시피 보기</button>'}
+   ${miss.length?`<div class="down" style="margin-bottom:6px">${miss.map(x=>G(x).name).join(', ')}이(가) 다 떨어졌어요! 이 음식은 만들 수 없어요.</div>`:''}
+   <div class="ings">${sIngs().map(x=>{const n=stockN(x.id);return `<button class="ig ${CK.ing.includes(x.id)?'on':''}" data-a="sing" data-v="${x.id}">${ic(x.ic)}${x.name}<small class="${n?'':'down'}">남은 ${n}</small></button>`}).join('')}</div>
+   <div class="mug">${POT[f.at]} 속: ${CK.ing.length?CK.ing.map(x=>ic(G(x).ic)+G(x).name).join(' + '):'<span class="sm">재료를 눌러 넣어요</span>'}</div>
+   <div class="st">${ub()}<button class="sub" data-a="trash">처음부터</button>${miss.length?`<button class="sub" data-a="refund">${won(price(c.order[i]))} 환불하기</button>`:''}<button class="go" data-a="scook" ${CK.ing.length?'':'disabled'}>${COOKV[f.at]}!</button></div>`;
+  }
+  else h=`<h3>다 됐어요!</h3><div class="dl">${chips}</div><div class="st"><button class="go g2" data-a="serve">주문하신 음식 나왔습니다!</button></div>`;
+ }
+ const pl=Math.max(0,1-c.pat/c.patMax);
+ return `<div class="ck">${custHead(c)}${h}<div class="sm" style="margin-top:8px">손님 인내심 <span id="patT">${Math.round(pl*100)}</span>%</div></div>`;
 }
 function rSnackOrder(){
  const n=custTotal(),fs=fmenu(),tw=fs.reduce((s,f)=>s+foodW(f),0),need={};
- fs.forEach(f=>f.ing.forEach(x=>need[x]=(need[x]||0)+Math.min(n,tableN()*2.6)*1.9*foodW(f)/tw));
+ fs.forEach(f=>f.ing.forEach(x=>need[x]=(need[x]||0)+n*1.35*foodW(f)/tw));
  const hint=sIngs().map(i=>`${i.name} 약 ${Math.ceil(need[i.id]||0)}${i.unit}`).join(' · ');
- return `${think([`오늘 손님이 ${n}팀쯤(한 팀에 1~3명) 올 거예요. 테이블이 ${tableN()}개라 다 받기는 어려울 수 있어요. 필요한 재료는 대략: ${hint}.`,'밥·김밥 속재료·순대는 오늘 다 못 쓰면 밤에 버려요. 떡·어묵은 2일, 달걀은 3일 가요.'])}<div class="grid">${sIngs().map(iCard).join('')}</div>`;
+ return `${think([`오늘 손님이 ${n}명쯤 오면 필요한 재료는 대략: ${hint}.`,'밥·김밥 속재료·순대는 오늘 다 못 쓰면 밤에 버려요. 떡·어묵은 2일, 달걀은 3일 가요.'])}<div class="grid">${sIngs().map(iCard).join('')}</div>`;
 }
 function rFMenu(){
  const ls=SH().last||{};
  return `${think('음식 한 그릇의 원가는 들어간 재료 값을 모두 더한 거예요. 판매가에서 원가를 빼면 하나 팔 때 남는 돈!')}
  <div class="grid">${fmenu().map(f=>{const k='f:'+f.id,p=price(k),c=foodCost(f),gn=p-c,r=p/f.base,w=foodW(f)/f.pop;
-  return `<div class="oc"><div class="oh">${ic(fIc(f.id))}<div><b>${f.name}</b><span class="sm">${STN[f.at][0]}에서 ${f.ct}초${STN[f.at][2]?' · 늦게 꺼내면 타요':''}</span></div></div>
+  return `<div class="oc"><div class="oh">${ic(fIc(f.id))}<div><b>${f.name}</b><span class="sm">${f.ing.map(x=>G(x).name).join(' + ')} → ${COOKV[f.at]}</span></div></div>
   <div class="sm">원가 = ${f.ing.map(x=>`${G(x).name} ${won(G(x).cost)}`).join(' + ')} = <b>${won(c)}</b></div>
   ${SH().last?`<div class="sm">지난번 ${(ls.sold||{})[k]||0}${f.unit} 팔림${(ls.out||{})[k]?` · <span class="down">재료 없어 ${ls.out[k]}번 못 팖</span>`:''}${(ls.exp||{})[k]?` · 비싸서 ${ls.exp[k]}번 안 시킴`:''}</div>`:''}
   ${w>=1.4?'<div class="sm up">오늘 인기 예상!</div>':w<=.6?'<div class="sm down">오늘은 덜 찾을 것 같아요</div>':''}
@@ -1175,19 +1054,16 @@ function rFMenu(){
   <div class="sm ${gn>0?'up':'down'}">1${f.unit} 팔면 ${gn>=0?won(gn)+' 남아요':won(-gn)+' 손해!'}${r>1.15?' · <span class="down">비싸서 안 시킬 수도</span>':''}</div></div>`}).join('')}</div>`;
 }
 function rStaff(){
- const sh=SH(),n=(sh.alba?1:0)+(sh.cook?1:0);
- const card=(k,name,t)=>`<div class="oc"><div class="oh">${avatar(ALBA,48)}<div><b>${name}</b><span class="sm">${t}</span></div></div><div class="row"><span>일급 <b>${won(WAGE)}</b></span>${sh[k]?'<span class="up j">일하는 중</span>':'<span class="sm">고용 안 함</span>'}</div><div class="st"><button class="sub" data-a="${k}">${sh[k]?'쉬게 하기':'고용하기'}</button></div></div>`;
- return `${think(['<b>인건비</b>는 일하는 사람에게 주는 돈이에요. 알바생 한 명의 일급은 3만 원이에요.','알바생이 있으면 더 많은 손님을 받을 수 있지만, 늘어난 매출이 인건비보다 커야 이득이에요. 장부에서 꼭 비교해 봐요!'])}
- <div class="grid">${card('alba','홀 알바생','내가 바쁠 때 주문 받기·서빙·그릇 치우기·계산을 대신해 줘요')}${card('cook','주방 알바생','주문 들어온 음식을 주방에 올리고, 다 되면 타기 전에 꺼내 줘요')}</div>
- <div class="lv"><b class="j" style="font-size:20px">오늘 인건비 = ${n}명 × ${won(WAGE)} = ${won(n*WAGE)}</b><div class="sm">${n?'장사가 끝나면 장부에서 인건비만큼 빠져나가요.':'알바생 없이 혼자 하면 인건비는 0원! 대신 내가 더 바빠요.'}</div></div>`;
+ const sh=SH(),n=sh.alba?1:0;
+ return `${think(['<b>인건비</b>는 일하는 사람에게 주는 돈이에요. 알바생 한 명의 일급은 3만 원이에요.','알바생이 있으면 손님을 놓치지 않지만, 알바생 덕분에 더 번 돈이 인건비보다 커야 이득이에요. 장부에서 꼭 비교해 봐요!'])}
+ <div class="grid"><div class="oc"><div class="oh">${avatar(ALBA,48)}<div><b>알바생</b><span class="sm">계산대 손님을 4초 넘게 그냥 두면 주문·계산·요리를 대신해 줘요</span></div></div><div class="row"><span>일급 <b>${won(WAGE)}</b></span>${sh.alba?'<span class="up j">일하는 중</span>':'<span class="sm">고용 안 함</span>'}</div><div class="st"><button class="sub" data-a="alba">${sh.alba?'쉬게 하기':'고용하기'}</button></div></div></div>
+ <div class="lv"><b class="j" style="font-size:20px">오늘 인건비 = ${n}명 × ${won(WAGE)} = ${won(n*WAGE)}</b><div class="sm">${n?'장사가 끝나면 장부에서 인건비만큼 빠져나가요.':'알바생 없이 혼자 하면 인건비는 0원!'}</div></div>`;
 }
 
 /* ===== 조작 연결 ===== */
-const CKA=['cup','ing','trash','recipe','brew','scan','card','give','ungive','change','helper','undo','pos','posx','coupon','posok','mbrew','refund','plate','serve'];
+const CKA=['sing','scook','cup','ing','trash','recipe','brew','scan','card','give','ungive','change','helper','undo','pos','posx','coupon','posok','mbrew','refund','plate','serve'];
 const PLA=['o+','o5','o10','o-','p+','p-','buy','alba','cook','wall','floor','prop'];
-const SNA=['tut','tord','opad','opx','oundo','ocl','ook','kput','kout','kcan','tserve','tclean','tdrop'];
 function act(a,v){
- if(SNA.includes(a))return snAct(a,v);
  if(CKA.includes(a))return ckAct(a,v);
  if(a==='tab'){S.tab=v;sfx.tap();save();rPanel();return}
  if(a==='stab'){S.stab=v;sfx.tap();save();rPanel();return}
@@ -1435,7 +1311,7 @@ function counterAndPeople(onCounter,extras,staffL){
  onCounter();
  drawPeople(front);propsFront();
  ppl.forEach(c=>{
-  if((c.st==='queue'&&!c.noPat)||(c.snk&&!c.mate&&c.st!=='leave'&&['door','order','food'].includes(c.gs))){const pl=Math.max(0,1-c.pat/c.patMax),q=P(c.x+.3,c.y+.2,2.05),bw=U*.8;g.fillStyle='rgba(0,0,0,.25)';rr(q[0]-bw/2,q[1],bw,7,3);g.fill();g.fillStyle=pl>.5?'#3fb56a':pl>.25?'#ffb020':'#ff5a5f';rr(q[0]-bw/2,q[1],bw*pl,7,3);g.fill()}
+  if(c.st==='queue'){const pl=Math.max(0,1-c.pat/c.patMax),q=P(c.x+.3,c.y+.2,2.05),bw=U*.8;g.fillStyle='rgba(0,0,0,.25)';rr(q[0]-bw/2,q[1],bw,7,3);g.fill();g.fillStyle=pl>.5?'#3fb56a':pl>.25?'#ffb020':'#ff5a5f';rr(q[0]-bw/2,q[1],bw*pl,7,3);g.fill()}
   if(c.name&&!(c.bub&&c.bub.t>0))label(c.x+.3,c.y+.2,2.35,c.name,'#ff5a7a',.26);
   if(c.bub&&c.bub.t>0)cbub(c.x+.3,c.y+.2,2.3,c.bub.s);
  });
@@ -1448,50 +1324,38 @@ function drawFx(dt){fx=fx.filter(f=>{f.t+=dt;if(f.t<0)return true;const k=Math.m
 function drawShop(dt){const wx=sky();poly([[-.6,-.6,-.36],[34,-.6,-.36],[34,34,-.36],[-.6,34,-.36]],WX[wx].g);weather(wx,dt);room(wx);isSnack()?drawSnack(wx):isCafe()?drawCafe(wx):drawConv(wx);drawFx(dt)}
 
 /* 분식집 그리기 */
-function stXY(i){const s=R.st[i],k=R.st.slice(0,i).filter(x=>x.type===s.type).length;return s.type==='stove'?4.7+k*1.2:s.type==='board'?(k?3.35:8.45):s.type==='fryer'?2.2:1.05}
 function steam(x,y,z,n){if(RM)return;g.fillStyle='rgba(255,255,255,.7)';for(let k=0;k<n;k++){const f=(tt*.7+k/n)%1,q=P(x+Math.sin(tt*2+k)*.08,y,z+f*1.1);g.globalAlpha=.75*(1-f);g.beginPath();g.arc(q[0],q[1],U*(.1+f*.12),0,7);g.fill()}g.globalAlpha=1}
 function drawSnack(wx){
- const sh=SH(),u=sh.up,stn=R?R.st:[];
- /* 재료 선반·메뉴판 */
+ const sh=SH(),u=sh.up;
  box(.2,0,1.6,2.2,.45,.07,'#a86f38');box(.2,0,2.35,2.2,.45,.07,'#a86f38');
  sIngs().forEach((it,k)=>{const n=stockN(it.id),f=Math.min(4,Math.ceil(n/8)),x=.3+(k%5)*.42,z=k<5?1.67:2.42;box(x,.08,z,.32,.3,.42,'#eef3f8');if(f)box(x+.03,.11,z+.02,.26,.24,.09*f,it.col)});
  box(4.7,.02,1.75,2.4,.08,1.05,'#2f3b33');
  {const fs=Math.max(9,U*.21|0);g.font=`${fs}px Jua, sans-serif`;g.fillStyle='#fff';g.textBaseline='middle';g.textAlign='left';const q0=P(5.1,.1,2.62);g.fillText('〈차림표〉',q0[0],q0[1]);['tbk','kimbap','ramyeon'].forEach((id,k)=>{const q=P(5.1,.1,2.36-k*.22);g.fillText(`${F(id).name} ${price('f:'+id).toLocaleString()}원`,q[0],q[1])})}
- /* 조리 기구 */
- const spots=R?stn.map((s,i)=>({s,x:stXY(i)})):[{s:{type:'stove'},x:4.7},{s:{type:'stove'},x:5.9},...(u.stove3?[{s:{type:'stove'},x:7.1}]:[]),{s:{type:'board'},x:8.45},...(u.board2?[{s:{type:'board'},x:3.35}]:[]),...(u.fryer?[{s:{type:'fryer'},x:2.2}]:[]),...(u.steamer?[{s:{type:'steamer'},x:1.05}]:[])];
- spots.forEach(({s,x})=>{const f=s.dish&&F(s.dish);
-  if(s.type==='stove'){box(x,.1,0,1.1,.9,.95,'#b9c0c9');poly([[x+.15,.25,.951],[x+.95,.25,.951],[x+.95,.85,.951],[x+.15,.85,.951]],'#3a3a42');
-   if(f){const burnt=s.done&&s.over>grace()*.6;box(x+.2,.28,.95,.7,.55,.16,'#2b2b33');poly([[x+.26,.33,1.112],[x+.84,.33,1.112],[x+.84,.78,1.112],[x+.26,.78,1.112]],burnt&&Math.sin(tt*10)>0?'#5a1a10':f.col);
-    if(f.id==='tbk'||f.id==='rabokki')for(let j=0;j<3;j++)box(x+.32+j*.16,.45+(j%2)*.12,1.11,.12,.06,.04,'#fff4dc');
-    if(f.id==='ramyeon'||f.id==='rabokki')fy(x+.3,x+.8,1.113,1.13,.6,'#ffd36b');steam(x+.55,.55,1.2,s.done?4:2)}
+ /* 지금 만드는 음식 */
+ const mi=CK&&CK.sn&&CK.step==='make'?CK.made.indexOf(0):-1,cf=mi>=0?F(CK.c.order[mi].slice(2)):null,ck=CK&&CK.cook;
+ const spots=[['stove',4.7],['stove',5.9],['board',8.45]];if(u.stove3)spots[1][0]='stove';if(u.fryer)spots.push(['fryer',2.2]);if(u.steamer)spots.push(['steamer',1.05]);
+ let used=false;
+ spots.forEach(([type,x])=>{const act=cf&&cf.at===type&&!used;if(act)used=true;const ings=act?CK.ing:[];
+  if(type==='stove'){box(x,.1,0,1.1,.9,.95,'#b9c0c9');poly([[x+.15,.25,.951],[x+.95,.25,.951],[x+.95,.85,.951],[x+.15,.85,.951]],'#3a3a42');
+   if(act){box(x+.2,.28,.95,.7,.55,.16,'#2b2b33');if(ck){poly([[x+.26,.33,1.112],[x+.84,.33,1.112],[x+.84,.78,1.112],[x+.26,.78,1.112]],cf.col);steam(x+.55,.55,1.2,4)}else ings.forEach((id,j)=>box(x+.28+j*.18,.42,1.1,.14,.2,.06,G(id).col))}
    else{g.strokeStyle='#ff7a2f';const q=P(x+.55,.55,.96);g.lineWidth=2;g.beginPath();g.ellipse(q[0],q[1],U*.25,U*.13,0,0,7);g.stroke()}}
-  else if(s.type==='board'){box(x,.1,0,1.1,.9,.95,'#e9e1d6');box(x+.12,.22,.95,.86,.62,.05,'#d9a066');
-   if(f){if(s.done){for(let j=0;j<4;j++)box(x+.2+j*.17,.42,1,.13,.18,.12,'#1f2a22')}else{box(x+.25,.38,1,.6,.22,.14,'#1f2a22');fy(x+.25,x+.85,1.06,1.12,.6,'#ffd34d')}}}
-  else if(s.type==='fryer'){box(x,.1,0,1.1,.9,.95,'#9aa2ad');poly([[x+.12,.22,.951],[x+.98,.22,.951],[x+.98,.86,.951],[x+.12,.86,.951]],'#d9a030');
-   if(f){box(x+.25,.3,.9,.6,.45,.2,'rgba(200,205,215,.85)');for(let j=0;j<3;j++)box(x+.32+j*.16,.4,1.02,.12,.12,.08,s.done&&s.over>grace()*.6?'#6a3a10':'#eab050');steam(x+.55,.55,1.15,2)}}
-  else{box(x,.1,0,1.1,.9,.95,'#c9ced6');box(x+.18,.22,.95,.74,.62,.42,'#e9eef3');box(x+.24,.28,1.37,.62,.5,.05,'#b9c0c9');if(f)steam(x+.55,.55,1.45,3)}
+  else if(type==='board'){box(x,.1,0,1.1,.9,.95,'#e9e1d6');box(x+.12,.22,.95,.86,.62,.05,'#d9a066');
+   if(act){if(ck){box(x+.25,.38,1,.6,.22,.14,'#1f2a22');fy(x+.25,x+.85,1.06,1.12,.6,'#ffd34d')}else ings.forEach((id,j)=>box(x+.2+j*.22,.3+j*.05,1,.5-j*.12,.4,.03+j*.02,G(id).col))}}
+  else if(type==='fryer'){box(x,.1,0,1.1,.9,.95,'#9aa2ad');poly([[x+.12,.22,.951],[x+.98,.22,.951],[x+.98,.86,.951],[x+.12,.86,.951]],'#d9a030');
+   if(act){box(x+.25,.3,.9,.6,.45,.2,'rgba(200,205,215,.85)');if(ck){for(let j=0;j<3;j++)box(x+.32+j*.16,.4,1.02,.12,.12,.08,'#eab050');steam(x+.55,.55,1.15,2)}}}
+  else{box(x,.1,0,1.1,.9,.95,'#c9ced6');box(x+.18,.22,.95,.74,.62,.42,'#e9eef3');box(x+.24,.28,1.37,.62,.5,.05,'#b9c0c9');if(act&&ck)steam(x+.55,.55,1.45,3)}
+  if(act&&ck)label(x+.55,.55,1.95,COOKV[type]+'…','#ff9a3c',.3);
  });
- /* 테이블 */
- const tables=(R?R.tables:Array.from({length:tableN()},()=>({st:'free',dishes:[]}))).map((t,i)=>{const [tx,ty]=TPOS[i];return{x:tx+.45,y:ty+.4,draw:()=>{
-  box(tx+.4,ty+.32,0,.1,.1,.65,'#6b4a2b');box(tx,ty,.65,.9,.75,.08,'#c98a4b');
-  const ds=t.st==='dirty'?t.dishes:t.g&&t.g.gs==='eat'?t.dishes:[];
-  ds.slice(0,4).forEach((k,j)=>{const px=tx+.08+(j%2)*.42,py=ty+.06+(j>>1)*.34;box(px,py,.73,.32,.28,.04,t.st==='dirty'?'#d0d4da':'#ffffff');if(t.st!=='dirty')box(px+.06,py+.05,.77,.2,.18,.06,F(k.slice(2)).col);else box(px+.1,py+.08,.77,.1,.08,.01,'#c9a07a')})}}});
- const stools=[];(R?R.tables:[]).forEach((t,i)=>[0,1,2].forEach(k=>{const s=seatXY(i,k);stools.push({x:s[0]-.1,y:s[1]-.1,draw:()=>box(s[0]+.12,s[1]+.08,0,.36,.3,.42,'#d0502a')})}));
- if(!R)TPOS.slice(0,tableN()).forEach((t,i)=>[0,1,2].forEach(k=>{const s=seatXY(i,k);stools.push({x:s[0]-.1,y:s[1]-.1,draw:()=>box(s[0]+.12,s[1]+.08,0,.36,.3,.42,'#d0502a')})}));
- const staff=[{x:7.45,y:1.2,look:keeper(),st:'staff'}];if(sh.cook)staff.push({x:5.3,y:1.2,look:Object.assign({},ALBA,{shirt:'#ff9a3c'}),st:'staff'});if(sh.alba)staff.push({x:8.7,y:3.5,look:ALBA,st:'staff'});
- counterAndPeople(()=>{const ps=R?Object.keys(R.pass).flatMap(d=>Array(Math.max(0,R.pass[d])).fill(d)):[];ps.slice(0,6).forEach((d,k)=>{const x=5.15+k*.45;box(x,4.55,1.15,.36,.36,.04,'#ffffff');box(x+.07,4.62,1.19,.22,.22,.08,F(d).col)})},tables.concat(stools),staff);
- if(R){stn.forEach((s,i)=>{if(!s.dish)return;const x=stXY(i),f=F(s.dish),burn=STN[s.type][2],gr=grace();
-   if(!s.done)label(x+.55,.55,1.95,Math.ceil(f.ct-s.t)+'초','#45536a',.3);
-   else if(burn)label(x+.55,.55,1.95+(RM?0:Math.abs(Math.sin(tt*6))*.15),`완성! ${Math.max(0,Math.ceil(gr-s.over))}초`,s.over>gr*.6?'#d93a40':'#3fa34d',.32);
-   else label(x+.55,.55,1.95,'완성!','#3fa34d',.32)});
-  R.tables.forEach((t,i)=>{const [tx,ty]=TPOS[i],c=t.g;let s=null,col='#9aa2ad';
-   if(t.st==='dirty'){s='치워 주세요';col='#7a7f88'}else if(c&&c.gs==='order'){s='주문이요!';col='#ff5a5f'}else if(c&&c.gs==='food'){s=ready(c)?'서빙해요!':'요리 기다려요';col=ready(c)?'#3fb56a':'#ff9a3c'}
-   label(tx+.45,ty+.35,s?1.55:1.05,s?`${i+1} ${s}`:`${i+1}`,s?col:'#b9a58a',s?.27:.24)})}
+ const tables=TPOS.slice(0,tableN()).map(([tx,ty])=>({x:tx+.45,y:ty+.4,draw:()=>{box(tx+.4,ty+.32,0,.1,.1,.65,'#6b4a2b');box(tx,ty,.65,.9,.75,.08,'#c98a4b')}}));
+ const stools=[];for(let k=0;k<tableN()*2;k++){const s=snSeat(k);stools.push({x:s.x-.1,y:s.y-.1,draw:()=>box(s.x+.12,s.y+.08,0,.36,.3,.42,'#d0502a')});
+  if(R&&R.seats[k]!=null){const tk=k>>1,[tx,ty]=TPOS[tk],px=tx+.08+(k&1)*.45;tables[tk]&&(tables[tk].plates=(tables[tk].plates||0)+1);stools.push({x:tx+.5,y:ty+.45,draw:()=>{box(px,ty+.2,.73,.34,.3,.04,'#ffffff');box(px+.07,ty+.26,.77,.2,.18,.06,'#e8402a')}})}}
+ const staff=[{x:7.45,y:1.2,look:keeper(),st:'staff'}];if(sh.alba)staff.push({x:8.7,y:3.5,look:ALBA,st:'staff'});
+ counterAndPeople(()=>{if(CK&&CK.sn&&CK.made)CK.c.order.forEach((k,j)=>{if(CK.made[j]!==1)return;const x=5.15+j*.45;box(x,4.55,1.15,.36,.36,.04,'#ffffff');box(x+.07,4.62,1.19,.22,.22,.08,F(k.slice(2)).col)})},tables.concat(stools),staff);
 }
 /* ===== 시간 흐름 ===== */
 function move(c,dt){
  if(c.bub)c.bub.t-=dt;
- if(c.st==='sitting'){c.sitT-=dt;if(c.sitT<=0){R.seats[c.seat]=null;c.st='leave';c.path=[{x:c.x,y:6.3},{x:11.8,y:6.3}]}return}
+ if(c.st==='sitting'){c.sitT-=dt;if(c.sitT<=0){R.seats[c.seat]=null;c.st='leave';c.path=c.sn?[{x:c.x,y:c.y-.45},{x:4.3,y:c.y-.45},{x:4.3,y:6.3},{x:11.8,y:6.3}]:[{x:c.x,y:6.3},{x:11.8,y:6.3}]}return}
  if(c.pause>0){c.pause-=dt;if(c.pause<=0&&c.stopId){resolveStop(c,c.stopId);c.stopId=null}return}
  if(!c.path.length)return arrive(c);
  const p=c.path[0],dx=p.x-c.x,dy=p.y-c.y,d=Math.hypot(dx,dy),st=2.4*dt;
@@ -1499,8 +1363,7 @@ function move(c,dt){
  else{c.x+=dx/d*st;c.y+=dy/d*st}
 }
 function arrive(c){
- if(c.snk&&c.st!=='leave')return snackArrive(c);
- if(c.st==='enter'){if(c.cafe||c.basket.length||c.drink)joinQ(c);else{R.L.none++;SH().rep-=.03;c.bub=c.bub&&c.bub.t>0?c.bub:{s:'살 게 없네…',t:1.6};leaveC(c)}}
+ if(c.st==='enter'){if(c.cafe||c.sn||c.basket.length||c.drink)joinQ(c);else{R.L.none++;SH().rep-=.03;c.bub=c.bub&&c.bub.t>0?c.bub:{s:'살 게 없네…',t:1.6};leaveC(c)}}
  else if(c.st==='sit')c.st='sitting';
  else if(c.st==='leave')c.gone=true;
 }
@@ -1514,14 +1377,14 @@ function update(dt){
  R.q.slice().forEach(c=>{if(c.noPat||(c.path.length&&c.y<5.3))return;c.pat+=gd*(CK&&CK.c===c&&CK.touched?.25:1);if(c.pat>=c.patMax)angry(c)});
  const f=R.q[0];
  if(atCounter(f)&&!CK)startCK(f);
- if(SH().alba&&atCounter(f)&&!(CK&&CK.touched)){R.albaT+=gd;if(R.albaT>4){R.albaT=0;albaServe(f)}}else R.albaT=0;
- if(isSnack()){snackTick(gd);if(!R)return}
+ if(SH().alba&&atCounter(f)&&!(CK&&CK.touched&&!(CK.sn&&!CK.cook&&R.t-(CK.lastT||0)>8))){R.albaT+=gd;if(R.albaT>4){R.albaT=0;albaServe(f)}}else R.albaT=0;
+ if(CK&&CK.sn&&CK.cook){CK.cook.t+=gd;const cp=$('#cookP');if(cp)cp.style.width=Math.min(100,CK.cook.t/CK.cook.ct*100)+'%';if(CK.cook.t>=CK.cook.ct)finishCook()}
  if(R.dirty&&!busyP){R.dirty=0;rPanel()}
  if(R.t>=DAY&&!R.people.some(c=>c.st!=='sitting'&&c.st!=='sit'&&c.st!=='leave')&&!R.q.length){R.people=[];endDay();return}
  uiT+=dt;if(uiT>.2){uiT=0;
   const el=$('#clk');if(el)el.textContent=clockTxt();
   const pg=$('#prog');if(pg)pg.style.width=Math.min(100,R.t/DAY*100)+'%';
-  const qn=$('#qN');if(qn)qn.textContent=isSnack()?R.door.length:R.q.length;if(isSnack())snackLive();const rv=$('#revT');if(rv)rv.textContent=won(R.L.rev);
+  const qn=$('#qN');if(qn)qn.textContent=R.q.length;const rv=$('#revT');if(rv)rv.textContent=won(R.L.rev);
   const pt=$('#patT');if(pt&&CK)pt.textContent=Math.round(Math.max(0,1-CK.c.pat/CK.c.patMax)*100);
  }
 }
