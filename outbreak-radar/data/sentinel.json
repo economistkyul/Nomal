@@ -1855,19 +1855,19 @@
    "20261210162425037",
    "20261217180856243"
   ],
-  "lastRun": "2026-12-22 04:09",
+  "lastRun": "2026-12-22 16:33",
   "sources": [
    {
     "id": "bulletin",
     "name": "질병청 주간소식지",
-    "status": "error",
-    "detail": "주간소식지 목록에서 글을 찾지 못함 (fetch failed [UND_ERR_CONNECT_TIMEOUT Connect Timeout Error (attempted address: dportal.kdca.go.kr:443, timeout: 10000ms)] (https://dportal.kdca.go.kr/pot/bbs/BD_selectBbsList.do?q_bbsSn=1010)) — 수동 실행 때 글 주소를 넣어 주세요"
+    "status": "ok",
+    "detail": "새 글 없음(최신 2026년 50주차)"
    },
    {
     "id": "press",
     "name": "질병청 독감 보도자료",
     "status": "error",
-    "detail": "fetch failed [UND_ERR_CONNECT_TIMEOUT Connect Timeout Error (attempted address: www.kdca.go.kr:443, timeout: 10000ms)] (https://www.kdca.go.kr/bbs/kdca/41/artclList.do)"
+    "detail": "인플루엔자 보도자료를 찾지 못함"
    },
    {
     "id": "regional",
