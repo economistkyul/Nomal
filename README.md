@@ -11,3 +11,4 @@
 - `brain-dojo/` 곰곰 두뇌 도장 — 바둑·체스·오목·벽바둑·흑과백·결합 등 12가지 두뇌 보드게임을 컴퓨터와 두며 10급에서 초단까지 키우는 게임, 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/brain-dojo/
 - `gomgom-english/` 곰곰 영어전화 — 동물 친구들과 화상통화·전화통화로 영어를 말해 보는 어린이 회화 앱(주제 18개, 3단계 난이도, 부모와 역할극·셋이 통화, 복습, 통화 약속, 부모가 API 키를 넣으면 Claude AI 자유 통화·물어보기·코칭), 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/gomgom-english/
 - `gap-dashboard/` 국가 경제지표와 가계 지표 현황 — 국가·기업 지표와 가계 지표를 같은 기간으로 나란히 보는 대시보드, 한국은행 ECOS·KOSIS 원자료로 매주 자동 갱신 · https://economistkyul.github.io/Nomal/gap-dashboard/
+- `sejong-food/` 세종 맛집 지도 — 정부세종청사 근처 맛집을 종류별로 네이버 지도에서 찾는 기본형 페이지(AI 워크샵 실습 예시) · https://economistkyul.github.io/Nomal/sejong-food/
