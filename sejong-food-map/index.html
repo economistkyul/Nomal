@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>세종 맛집 지도</title>
+<meta name="description" content="정부세종청사 근처 맛집 10곳. 가게를 누르면 네이버 지도에서 열립니다.">
+<meta name="theme-color" content="#0b5d43">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="세종맛집">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+:root{--ink:#14261f;--sub:#55675f;--line:#d7e0db;--bg:#eef3f0;--card:#fff;--green:#0b5d43;--red:#c9382a;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--card);word-break:keep-all;-webkit-text-size-adjust:100%;display:grid;grid-template:auto minmax(220px,44%) minmax(0,1fr)/minmax(0,1fr);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #f0a92b;outline-offset:2px}
+header{background:var(--green);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:20px;font-weight:800;letter-spacing:-.03em}
+header p{font-size:13px;opacity:.88;margin-top:2px}
+#install{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:var(--green);font-weight:700;font-size:14px}
+#install[hidden]{display:none}
+#map{position:relative;overflow:hidden;background:var(--bg);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#map.drag{cursor:grabbing}
+#tiles img{position:absolute;max-width:none;pointer-events:none;filter:saturate(.55) brightness(1.04)}
+.ring{position:absolute;border:1.5px dashed rgba(11,93,67,.5);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.ring span{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);background:#fff;color:var(--green);font-size:11px;font-weight:700;padding:1px 6px;border-radius:8px;white-space:nowrap}
+.hq{position:absolute;transform:translate(-50%,-50%);background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.pin{position:absolute;transform:translate(calc(-50% + var(--dx,0px)),calc(-100% - 8px));display:flex;background:var(--green);border:2px solid #fff;border-radius:12px;box-shadow:0 2px 8px rgba(10,40,30,.35)}
+.pin::after{content:"";position:absolute;left:calc(50% - var(--dx,0px));bottom:-9px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--green);border-bottom:0}
+.pin a{min-width:36px;height:36px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;-webkit-user-drag:none}
+.pin a+a{border-left:1px solid rgba(255,255,255,.4)}
+.pin a.off{display:none}
+.ctl{position:absolute;right:10px;top:10px;display:grid;border-radius:10px;overflow:hidden;box-shadow:0 1px 6px rgba(10,40,30,.3)}
+.ctl button{width:44px;height:44px;border:0;background:#fff;font-size:20px;font-weight:600}
+.ctl button+button{border-top:1px solid var(--line)}
+.ctl .all{font-size:13px}
+.att{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.88);font-size:11px;padding:2px 6px}
+.att a{text-decoration:underline}
+#note{position:absolute;left:10px;bottom:10px;max-width:70%;background:#fff;border-radius:8px;padding:6px 10px;font-size:12px}
+#side{overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+#chips{position:sticky;top:0;z-index:1;background:var(--card);display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line);overflow-x:auto}
+#chips button{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;font-weight:600}
+#chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+ul{list-style:none;padding:0}
+li a{display:grid;grid-template-columns:32px 1fr auto;gap:2px 12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+li a:hover,li a:active{background:var(--bg)}
+.n{grid-row:1/5;width:32px;height:32px;border-radius:9px;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center}
+.nm{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.d{font-size:14px;font-weight:600;color:var(--green);font-variant-numeric:tabular-nums;padding-top:2px}
+.m,.h,.ad{grid-column:2/4;font-size:14px;line-height:1.5}
+.h,.ad{color:var(--sub);font-size:13px}
+.h b{color:var(--red);font-weight:700}
+#foot{padding:14px 16px;font-size:12px;line-height:1.6;color:var(--sub)}
+dialog{margin:auto;border:0;border-radius:16px;padding:22px;width:min(360px,calc(100vw - 32px));color:var(--ink)}
+dialog::backdrop{background:rgba(10,30,22,.5)}
+dialog h2{font-size:18px;margin-bottom:10px}
+dialog ol{padding-left:20px;line-height:1.8;font-size:15px}
+dialog p{font-size:14px;line-height:1.6;color:var(--sub);margin-top:10px}
+dialog button{width:100%;min-height:46px;margin-top:18px;border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:700}
+@media(min-width:820px){body{grid-template:auto minmax(0,1fr)/400px minmax(0,1fr)}header{grid-column:1/3}#side{grid-row:2;grid-column:1}#map{grid-row:2;grid-column:2}}
+@media(max-height:480px) and (max-width:819px){body{grid-template:auto minmax(0,1fr)/1fr 1fr}header{grid-column:1/3}#map{grid-row:2}}
+</style>
+</head>
+<body>
+<header><div><h1>세종 맛집 지도</h1><p>누르면 네이버 지도로 열려요</p></div><button id="install">앱 설치</button></header>
+<section id="map" aria-label="정부세종청사 주변 맛집 지도">
+  <div id="tiles"></div><div id="over"></div>
+  <div class="ctl"><button data-z="1" aria-label="확대">+</button><button data-z="-1" aria-label="축소">−</button><button class="all" data-z="0">전체</button></div>
+  <div id="note" hidden>배경 지도를 불러오지 못했어요. 가게 위치와 링크는 그대로 쓸 수 있어요.</div>
+  <div class="att">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
+</section>
+<main id="side"><div id="chips" role="group" aria-label="음식 종류"></div><ul id="list"></ul>
+<p id="foot">거리는 청사 중앙동에서 잰 직선거리입니다. 영업시간은 2026년 12월 23일에 확인한 정보로, 바뀔 수 있으니 방문 전에 네이버 지도에서 확인하세요.</p></main>
+<dialog id="dlg"><h2>휴대폰에 설치하기</h2><div id="how"></div><button id="close">확인</button></dialog>
+<script>
+/* ───── 가게 목록: 여기만 고치면 지도와 목록이 함께 바뀝니다 ─────
+   name 이름 / q 네이버 검색어 / cat 한식·양식·그 외 / kind 종류 / menu 소개
+   hours 영업시간 / closed 휴무 요일(0=일 … 6=토) / addr 주소 / lat,lng 좌표 */
+const PLACES=[
+{name:"소쿠리밥상",q:"세종 소쿠리밥상",cat:"한식",kind:"한식",menu:"시래기 코다리찜과 생선구이, 반찬 셀프바",hours:"11:00–21:00",closed:[0],addr:"한누리대로 411 KT&G세종타워 A동 3층",lat:36.50138,lng:127.25889},
+{name:"르가든블루",q:"세종 르가든블루",cat:"양식",kind:"양식",menu:"뚝배기 파스타와 스테이크, 피자",hours:"11:00–22:00",closed:[0,6],addr:"한누리대로 411 KT&G세종타워 A동 1층",lat:36.50115,lng:127.25882},
+{name:"옥된장 세종어진점",q:"옥된장 세종어진점",cat:"한식",kind:"한식",menu:"우렁이 넉넉한 삼겹 된장전골, 룸 있음",hours:"평일 11:00–22:00, 주말 11:00–21:00",closed:[],addr:"한누리대로 499",lat:36.50810,lng:127.26111},
+{name:"밥상차려주는집",q:"세종 밥상차려주는집",cat:"한식",kind:"한정식",menu:"반찬이 상째 나오는 한상차림, 단체석과 룸",hours:"11:00–21:00",closed:[],addr:"가름로 232 세종비즈니스센터 A동",lat:36.49557,lng:127.26475},
+{name:"올리부스",q:"세종 올리부스",cat:"양식",kind:"이탈리안",menu:"감자수프, 빠네 파스타, 스테이크 크림리소토",hours:"11:00–15:00, 17:00–20:30",closed:[],addr:"가름로 232 세종비즈니스센터 B동 113호",lat:36.49563,lng:127.26491},
+{name:"자유의언덕 어진점",q:"자유의언덕 어진점",cat:"그 외",kind:"일식",menu:"연어덮밥, 돈가스, 카레 등 일본 가정식",hours:"11:00–21:00",closed:[0,6],addr:"가름로 232 세종비즈니스센터",lat:36.49539,lng:127.26516},
+{name:"하인선생 세종점",q:"하인선생 세종점",cat:"그 외",kind:"중식",menu:"북경오리와 코스 요리, 손님 모시기 좋은 곳",hours:"11:30–22:00",closed:[],addr:"다솜로 50 어뮤즈스퀘어 C동 2층",lat:36.49462,lng:127.25974},
+{name:"밥꽃한상",q:"세종 밥꽃한상",cat:"한식",kind:"한식",menu:"떡갈비와 나물 반찬이 나오는 1인 한상",hours:"11:00–15:00, 17:00–21:00",closed:[0],addr:"도움8로 91",lat:36.50420,lng:127.27163},
+{name:"한마음정육식당",q:"세종 한마음정육식당",cat:"한식",kind:"고기",menu:"부담 없는 값의 돼지고기 구이, 점심 불고기",hours:"11:00–23:00",closed:[],addr:"다솜1로 151 보석빌딩 1층",lat:36.51126,lng:127.25545},
+{name:"메콩타이 세종나성점",q:"메콩타이 세종나성점",cat:"그 외",kind:"태국·베트남",menu:"양지쌀국수, 분짜, 파인애플 볶음밥",hours:"",closed:[],addr:"나성로 133-9, 204·205호",lat:36.49038,lng:127.25811}
+];
+const HQ={lat:36.50242,lng:127.26525};           // 정부세종청사 중앙동
+const naver=p=>"https://map.naver.com/p/search/"+encodeURIComponent(p.q);
+
+const $=s=>document.querySelector(s),R=Math.PI/180;
+function dist(a,b){const x=(b.lng-a.lng)*R*Math.cos((a.lat+b.lat)/2*R),y=(b.lat-a.lat)*R;return Math.hypot(x,y)*6371000}
+PLACES.forEach(p=>p.dist=dist(HQ,p));PLACES.sort((a,b)=>a.dist-b.dist);PLACES.forEach((p,i)=>p.no=i+1);
+const fmt=m=>m<995?Math.round(m/10)*10+"m":(m/1000).toFixed(1)+"km";
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function link(p){const a=el("a");a.href=naver(p);a.target="_blank";a.rel="noopener";return a}
+
+/* 목록 */
+let cat="전체";
+const days="일월화수목금토";
+function closedText(p){return p.closed.length?(p.closed.length==2?"토·일":days[p.closed[0]]+"요일")+" 휴무":""}
+function drawList(){
+  const ul=$("#list");ul.textContent="";
+  PLACES.filter(p=>cat=="전체"||p.cat==cat).forEach(p=>{
+    const a=link(p),h=el("span","h");
+    if(p.closed.includes(new Date().getDay()))h.append(el("b","","오늘 휴무 "));
+    h.append([p.hours||"영업시간은 네이버 지도에서 확인",closedText(p)].filter(Boolean).join(" · "));
+    a.append(el("span","n",p.no),el("span","nm",p.name),el("span","d",fmt(p.dist)),el("span","m",p.kind+" · "+p.menu),h,el("span","ad",p.addr));
+    const li=el("li");li.append(a);ul.append(li)});
+  $("#side").scrollTop=0;
+}
+["전체","한식","양식","그 외"].forEach(c=>{const b=el("button","",c=="그 외"?"일식·중식·아시안":c);b.setAttribute("aria-pressed",c==cat);
+  b.onclick=()=>{cat=c;[...$("#chips").children].forEach(x=>x.setAttribute("aria-pressed",x==b));drawList();PLACES.forEach(p=>p.pin.classList.toggle("off",cat!="전체"&&p.cat!=cat));groups.forEach(g=>g.el.style.display=g.items.some(p=>!p.pin.classList.contains("off"))?"":"none");redraw()};$("#chips").append(b)});
+
+/* 지도: 외부 라이브러리 없이 그림 */
+const map=$("#map"),tilesEl=$("#tiles"),over=$("#over"),MIN=12,MAX=18;
+let Z=14,C=proj(HQ),W=0,H=0,raf=0;                // C: 0~1 메르카토르 중심
+function proj(p){const s=Math.sin(p.lat*R);return{x:p.lng/360+.5,y:.5-Math.log((1+s)/(1-s))/(4*Math.PI)}}
+const S=()=>256*2**Z,scr=q=>({x:(q.x-C.x)*S()+W/2,y:(q.y-C.y)*S()+H/2});
+const rings=[500,1000,1500].map(m=>{const e=el("div","ring");e.append(el("span","",fmt(m)));over.append(e);return{m,e}});
+const hq=el("div","hq","청사 중앙동");over.append(hq);
+const groups=[];                                   // 100m 안쪽 가게는 핀 하나로 묶음
+PLACES.forEach(p=>{let g=groups.find(g=>dist(g.items[0],p)<100);if(!g){g={items:[],el:el("div","pin")};groups.push(g);over.append(g.el)}g.items.push(p);
+  p.pin=link(p);p.pin.textContent=p.no;p.pin.setAttribute("aria-label",p.name+", 네이버 지도에서 열기");p.pin.title=p.name;p.pin.draggable=false;g.el.append(p.pin)});
+groups.forEach(g=>{const n=g.items.length;g.q=proj({lat:g.items.reduce((s,p)=>s+p.lat,0)/n,lng:g.items.reduce((s,p)=>s+p.lng,0)/n})});
+const cache=new Map();let ok=0,bad=0;
+function draw(){raf=0;
+  const tz=Math.max(MIN,Math.min(19,Math.round(Z))),n=2**tz,ts=S()/n,x0=C.x*n-W/2/ts,y0=C.y*n-H/2/ts,keep=new Set();
+  for(let x=Math.floor(x0);x<x0+W/ts;x++)for(let y=Math.floor(y0);y<y0+H/ts;y++){
+    const k=tz+"/"+x+"/"+y;keep.add(k);let i=cache.get(k);
+    if(!i){i=new Image();i.alt="";i.onload=()=>{ok++;$("#note").hidden=true};i.onerror=()=>{i.style.visibility="hidden";if(++bad>2&&!ok)$("#note").hidden=false};i.src="https://tile.openstreetmap.org/"+k+".png";cache.set(k,i);tilesEl.append(i)}
+    i.style.cssText+=`;left:${(x-x0)*ts}px;top:${(y-y0)*ts}px;width:${ts+.5}px;height:${ts+.5}px`}
+  cache.forEach((i,k)=>{if(!keep.has(k)){i.remove();cache.delete(k)}});
+  const at=(e,q)=>{const s=scr(q);e.style.left=s.x+"px";e.style.top=s.y+"px"},h=proj(HQ);
+  at(hq,h);rings.forEach(r=>{at(r.e,h);r.e.style.width=r.e.style.height=2*r.m/(40075017*Math.cos(HQ.lat*R))*S()+"px"});
+  groups.forEach(g=>at(g.el,g.q));
+  // 겹치는 핀은 꼭짓점을 그대로 둔 채 몸통만 옆으로 밀어냄
+  const c=scr(h),box=[{x:c.x,y:c.y,w:78,h:26,max:0,dx:0}];
+  groups.forEach(g=>{const s=scr(g.q),w=g.items.filter(p=>!p.pin.classList.contains("off")).length*37+4;if(w>4)box.push({g,x:s.x,y:s.y-28,w,h:40,max:w/2-11,dx:0})});
+  for(let k=0;k<6;k++)box.forEach((a,i)=>box.slice(i+1).forEach(b=>{const gap=(b.x+b.dx)-(a.x+a.dx),o=(a.w+b.w)/2+3-Math.abs(gap);
+    if(o>0&&Math.abs(a.y-b.y)<(a.h+b.h)/2){const d=gap<0?-1:1,mv=(q,v)=>q.dx=Math.max(-q.max,Math.min(q.max,q.dx+v));mv(a,-d*o/2);mv(b,d*o/2)}}));
+  box.forEach(b=>b.g&&b.g.el.style.setProperty("--dx",b.dx+"px"))}
+const redraw=()=>{raf=raf||requestAnimationFrame(draw)};
+function zoomAt(z,px=W/2,py=H/2){z=Math.max(MIN,Math.min(MAX,z));const a={x:C.x+(px-W/2)/S(),y:C.y+(py-H/2)/S()};Z=z;C={x:a.x-(px-W/2)/S(),y:a.y-(py-H/2)/S()};redraw()}
+function fit(){const q=groups.map(g=>g.q),xs=q.map(a=>a.x),ys=q.map(a=>a.y),x=[Math.min(...xs),Math.max(...xs)],y=[Math.min(...ys),Math.max(...ys)];
+  Z=Math.min(16,Math.log2(Math.min((W-120)/(x[1]-x[0]),(H-90)/(y[1]-y[0]))/256));C={x:(x[0]+x[1])/2,y:(y[0]+y[1])/2-20/S()};redraw()}
+const pts=new Map();let moved=0;
+const loc=e=>{const r=map.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+map.addEventListener("pointerdown",e=>{if(e.target.closest(".ctl,.att"))return;if(!pts.size)moved=0;pts.set(e.pointerId,loc(e));map.classList.add("drag")});
+addEventListener("pointermove",e=>{const o=pts.get(e.pointerId);if(!o)return;const p=loc(e),two=[...pts.entries()].find(([i])=>i!=e.pointerId);
+  moved+=Math.hypot(p.x-o.x,p.y-o.y);
+  if(two){const q=two[1],d0=Math.hypot(o.x-q.x,o.y-q.y),d1=Math.hypot(p.x-q.x,p.y-q.y);C.x-=(p.x-o.x)/2/S();C.y-=(p.y-o.y)/2/S();if(d0>10&&d1>10)zoomAt(Z+Math.log2(d1/d0),(p.x+q.x)/2,(p.y+q.y)/2)}
+  else{C.x-=(p.x-o.x)/S();C.y-=(p.y-o.y)/S()}
+  pts.set(e.pointerId,p);redraw()});
+["pointerup","pointercancel"].forEach(t=>addEventListener(t,e=>{pts.delete(e.pointerId);if(!pts.size)map.classList.remove("drag")}));
+map.addEventListener("click",e=>{if(moved>8&&e.target.closest(".pin")){e.preventDefault()}},true);
+map.addEventListener("dragstart",e=>e.preventDefault());
+map.addEventListener("wheel",e=>{e.preventDefault();const p=loc(e);zoomAt(Z-Math.max(-1,Math.min(1,e.deltaY/300)),p.x,p.y)},{passive:false});
+$(".ctl").onclick=e=>{const z=e.target.dataset.z;if(z=="0")fit();else if(z)zoomAt(Z+ +z)};
+let first=true;new ResizeObserver(()=>{W=map.clientWidth;H=map.clientHeight;if(first&&W){first=false;fit()}else redraw()}).observe(map);
+drawList();
+
+/* 앱 설치: 매니페스트도 이 파일 안에서 만듦 */
+const ICON="data:image/png;base64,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",ICON192=$('link[rel=icon]').href;
+if(/^https?:$/.test(location.protocol)){
+  const u=location.origin+location.pathname,m={id:u,name:"세종 맛집 지도",short_name:"세종맛집",lang:"ko",start_url:u,scope:new URL("./",u).href,display:"standalone",background_color:"#ffffff",theme_color:"#0b5d43",
+    icons:[{src:ICON192,sizes:"192x192",type:"image/png"},{src:ICON,sizes:"512x512",type:"image/png"},{src:ICON,sizes:"512x512",type:"image/png",purpose:"maskable"}]};
+  const l=el("link");l.rel="manifest";l.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(m));document.head.append(l)}
+let ask=null;const btn=$("#install"),ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)btn.hidden=true;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e});
+addEventListener("appinstalled",()=>btn.hidden=true);
+btn.onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt();return}
+  const steps=!/^https?:$/.test(location.protocol)?["이 파일을 https 주소에 올립니다","휴대폰에서 그 주소를 엽니다","앱 설치를 다시 누릅니다"]
+   :/KAKAOTALK|NAVER|Instagram|FBAN|FBAV/i.test(ua)?["메뉴에서 ‘다른 브라우저로 열기’를 누릅니다",ios?"Safari에서 공유 버튼을 누릅니다":"Chrome에서 앱 설치를 누릅니다"].concat(ios?["‘홈 화면에 추가’를 누릅니다"]:[])
+   :ios?["Safari 공유 버튼을 누릅니다","‘홈 화면에 추가’를 누릅니다","오른쪽 위 ‘추가’를 누릅니다"]
+   :["브라우저 메뉴(⋮)를 엽니다","‘홈 화면에 추가’ 또는 ‘앱 설치’를 누릅니다"];
+  const ol=el("ol");steps.forEach(s=>ol.append(el("li","",s)));$("#how").replaceChildren(ol);$("#dlg").showModal()};
+$("#close").onclick=()=>$("#dlg").close();
+</script>
+</body>
+</html>
