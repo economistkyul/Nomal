@@ -26,12 +26,12 @@ function mouthStop(){clearInterval(mt);setMouth(0)}
 function setMouth(n){document.querySelectorAll('.char').forEach(c=>c.dataset.m=n)}
 function stopListen(){if(rec){const r=rec;rec=null;try{r.abort()}catch(e){}}}
 /* 결과: {alts:[들린 말들]} | {none:true} | {off:true} */
-function listen(onLive){
+function listen(onLive,lang='en-US'){
   stopListen();
   return new Promise(res=>{
     if(micOff)return res({off:true});
     const r=rec=new SR();let alts=[],live='',done=false,err='',tm;
-    r.lang='en-US';r.interimResults=true;r.maxAlternatives=5;r.continuous=false;
+    r.lang=lang;r.interimResults=true;r.maxAlternatives=5;r.continuous=false;
     const fin=o=>{if(done)return;done=true;clearTimeout(tm);if(rec===r)rec=null;res(o)};
     r.onresult=e=>{const x=e.results[e.results.length-1];live=[...e.results].map(q=>q[0].transcript).join(' ').trim();
       if(x.isFinal)alts=[live,...[...x].map(a=>a.transcript.trim())].filter((a,i,l)=>a&&l.indexOf(a)===i);

@@ -1,8 +1,8 @@
-const C='gomgom-english-v1';
-const CORE=['./','./index.html','./style.css','./data.js','./chars.js','./speech.js','./app.js','./manifest.json','./icon-192.png','./icon-512.png'];
+const C='gomgom-english-v2';
+const CORE=['./','./index.html','./style.css','./data.js','./chars.js','./speech.js','./app.js','./ai.js','./anthropic-sdk.js','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('gomgom-english')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET')return;
+  if(e.request.method!=='GET'||new URL(e.request.url).hostname==='api.anthropic.com')return;
   e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true})));
 });

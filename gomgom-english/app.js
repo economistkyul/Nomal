@@ -39,7 +39,7 @@ function home(){
    <div class="row"><button class="go" data-a="ring|${c.id}|video">${ic('video')}화상통화</button><button class="go alt" data-a="ring|${c.id}|phone">${ic('phone')}전화</button></div>
    <button class="link" data-a="prac|${c.id}">통화 전에 2분 연습하기</button></div></header>
    <section class="week"><div><b>이번 주 ${weekCount()}/${S.days.length}번</b><span>${st?`${st}주 연속으로 약속을 지켰어요`:'약속한 날에 통화하면 별이 켜져요'}</span></div><ol>${wk.map(d=>`<li class="${S.log[dkey(d)]?'on':''} ${dkey(d)===t?'today':''} ${S.days.includes(d.getDay())?'plan':''}">${ic('star')}<span>${DN[d.getDay()]}</span></li>`).join('')}</ol></section>
-   <main>${UNITS.map((u,i)=>`<section class="unit"><div class="uh"><svg class="face" viewBox="40 0 320 370">${ART[u.pal]}</svg><h2>${u.t}</h2><span>${u.c.filter(x=>S.done[x.id]).length}/${u.c.length}</span></div><div class="nodes">${u.c.map(x=>`<button data-a="topic|${x.id}" class="${S.done[x.id]?'done':''} ${x.id===c.id?'next':''}"><em>${x.i}</em><b>${x.t}</b><small>${S.done[x.id]?`${S.done[x.id].n}번 통화함`:x.id===c.id?'다음 통화':'새 통화'}</small></button>`).join('')}</div></section>`).join('')}</main>`);
+   ${aiHome()}<main>${UNITS.map((u,i)=>`<section class="unit"><div class="uh"><svg class="face" viewBox="40 0 320 370">${ART[u.pal]}</svg><h2>${u.t}</h2><span>${u.c.filter(x=>S.done[x.id]).length}/${u.c.length}</span></div><div class="nodes">${u.c.map(x=>`<button data-a="topic|${x.id}" class="${S.done[x.id]?'done':''} ${x.id===c.id?'next':''}"><em>${x.i}</em><b>${x.t}</b><small>${S.done[x.id]?`${S.done[x.id].n}번 통화함`:x.id===c.id?'다음 통화':'새 통화'}</small></button>`).join('')}</div></section>`).join('')}</main>`);
   hold($('#gear'),parent);
 }
 function hold(el,fn){let t;const off=()=>{clearTimeout(t);el.classList.remove('holding')};el.addEventListener('pointerdown',()=>{el.classList.add('holding');t=setTimeout(()=>{off();fn()},1500)});['pointerup','pointerleave','pointercancel'].forEach(k=>el.addEventListener(k,off));el.addEventListener('click',()=>toast('부모님 메뉴는 2초 동안 꾹 눌러요'));el.addEventListener('contextmenu',e=>e.preventDefault());el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.repeat)fn()})}
@@ -65,7 +65,7 @@ const goBack=()=>{if(history.state&&history.state.c){backing=true;history.back()
 addEventListener('popstate',()=>{if(backing){backing=false;if(inCall&&!history.state)history.pushState({c:1},'');return}if(inCall)leave()});
 let cam=null,lock=null,clock=0;
 function camOff(){if(cam){cam.getTracks().forEach(t=>t.stop());cam=null}}
-function leave(){run++;ringOff();hush();camOff();clearInterval(clock);mouthStop();document.body.classList.remove('listening');if(lock){lock.release().catch(()=>{});lock=null}inCall=false;over.hidden=true;render()}
+function leave(){run++;ringOff();hush();camOff();clearInterval(clock);mouthStop();document.body.classList.remove('listening','thinking');if(lock){lock.release().catch(()=>{});lock=null}inCall=false;over.hidden=true;render()}
 acts.hang=()=>{sound('end');leave();goBack()};
 acts.done=()=>{leave();goBack()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&inCall)hush()});
@@ -121,6 +121,7 @@ async function turn(t,pal,id,opt){
         k=understand(t,c.v,true);heard=c.say}
       else{k=understand(t,cards[0].v,true);heard=''}
     }else{heard=r.alts[0];k=understand(t,r.alts,miss>=2||(dad&&miss>=1))}
+    if(k.kind==='miss'&&!dad&&r.alts&&aiOn()){status(`${josa(PALS[pal].ko,'이','가')} 생각하고 있어요`);let j=null;try{j=await judge(t,r.alts,pal)}catch(e){}guard(id);if(j&&j.alert){flag(r.alts[0]);$('#alert').hidden=false}if(j&&j.fits&&clean(j.say)){u={kind:'ok',full:true,ai:clean(j.say),better:clean(j.better)};break}}
     if(k.kind==='ok'){u=k;break}
     first=false;
     if(k.kind==='again'){await say(easy?t.e:t.q,pal,true);guard(id);continue}
@@ -130,17 +131,17 @@ async function turn(t,pal,id,opt){
     else{const w=cards[0].w;u=t.s==='yn'?{yn:0,soft:true}:t.s==='ask'?{ans:t.r,soft:true}:w?{w,soft:true}:{w:{x:'...'},soft:true}}
     guard(id);
   }
-  showCards(false);const m=modelOf(t,u);
+  showCards(false);const m=u.ai?u.better:modelOf(t,u);
   if(!dad){if(heard){S.words+=norm(heard).split(' ').filter(Boolean).length}
     opt.rec.push({q:t.q,said:heard,m:m||t.m,first,soft:!!u.soft});
     if(t.save&&u.w&&!u.soft)(t.save[0]==='_'?opt.story:S.facts)[t.save]=t.save[0]==='_'?(fill(t.m,u.w).match(/(?:was|lived|found) (.*)\./)||[])[1]:{x:u.w.x,s:u.w.s||u.w.x,a:u.w.a||u.w.x};save()}
   sound('ok');
-  let react=u.soft?(t.s==='yn'?'I see! ':'Good try! '+(t.s==='ask'?u.ans:'')):t.s==='yn'?t.r[u.yn]:t.s==='ask'?u.ans:fill(t.r,u.w||{x:''});
+  let react=u.ai?u.ai:u.soft?(t.s==='yn'?'I see! ':'Good try! '+(t.s==='ask'?u.ans:'')):t.s==='yn'?t.r[u.yn]:t.s==='ask'?u.ans:fill(t.r,u.w||{x:''});
   if(react==='STORY')react=tale(opt.story);
   caption(react,'');status('');await say(react,pal);guard(id);
   /* 낱말로만 답했으면 문장으로 한 번 더 */
   if(!dad&&S.level>1&&!u.soft&&!u.full&&m&&!m.includes('...')){caption('You can say: '+m,'문장으로 한 번 더 말해 볼까요?');live('');await say('You can say: '+m,pal);guard(id);const r=await hear(id);if(r.alts){S.words+=norm(r.alts[0]).split(' ').length;const ok=cover(m,r.alts).rate>=.5;opt.rec.push({q:'',said:r.alts[0],m,first:ok});const g=ok?rnd(['Perfect!','Great sentence!','Well said!']):'Nice try!';caption(g,'');await say(g,pal)}guard(id)}
-  if(!dad&&S.level===3&&t.why&&!u.soft){const w=fill(t.why,u.w);caption(w,'');live('');await say(w,pal);guard(id);const r=await hear(id);if(r.alts){S.words+=norm(r.alts[0]).split(' ').length;opt.rec.push({q:w,said:r.alts[0],m:'',first:true})}const g=rnd(['I see! Thank you for telling me.','Oh, really? That is interesting!','Wow! I did not know that!']);caption(g,'');await say(g,pal);guard(id)}
+  if(!dad&&S.level===3&&t.why&&!u.soft){const w=fill(t.why,u.w);caption(w,'');live('');await say(w,pal);guard(id);const r=await hear(id);if(r.alts){S.words+=norm(r.alts[0]).split(' ').length;opt.rec.push({q:w,said:r.alts[0],m:'',first:true})}let g='';if(r.alts&&aiOn()){status('');try{const j=await judge({q:w,m:'any reason'},r.alts,pal);if(j.alert){flag(r.alts[0]);$('#alert').hidden=false}g=clean(j.say)}catch(e){}guard(id)}g=g||rnd(['I see! Thank you for telling me.','Oh, really? That is interesting!','Wow! I did not know that!']);caption(g,'');await say(g,pal);guard(id)}
 }
 function tale(s){const t=`Once upon a time, there was ${s._hero||'a dragon'}. It lived ${s._where||'in space'}. It was ${s._trait||'brave'}. One day, it found ${s._found||'treasure'}. It was very ${s._feel||'happy'}. The end!`;if(s._hero){S.stories.unshift({d:dkey(),t});S.stories=S.stories.slice(0,30)}return t}
 function recall(c){
@@ -149,16 +150,20 @@ function recall(c){
   const k=rnd(ks),f=S.facts[k],w=['animal','fruit','toy'].includes(k)?f.s:f.x;
   return{q:`I remember! You like ${w}. Do you still like ${w}?`,ko:'네가 좋아한다고 했던 거 기억해! 아직도 좋아해?',e:`${cap(w)}! Yes or no?`,s:'yn',m:['Yes, I do.',"No, I don't."],r:['I knew it! We are good friends!','Oh, you changed your mind! That is okay!']};
 }
-acts.answer=async(cid,mode)=>{
-  ringOff();const id=++run,c=byId(cid),p=PALS[c.pal],phone=mode==='phone',duoOn=together,rec=[],story={},t0=Date.now();
+function callUI(pal,mode,id,t0,ai){
+  const p=PALS[pal],phone=mode==='phone';
   app.className='call '+(phone?'phone':'video');
-  app.innerHTML=`${bgSVG(c.pal)}<div class="stage">${phone?'<i class="rip"></i><i class="rip b"></i>':''}${charSVG(c.pal)}</div><div class="who"><h1>${p.n}</h1><p id="clock">0:00</p></div>${phone?'':`<div class="self"><video id="cam" autoplay playsinline muted></video><span id="camno">${esc(S.name||'나')}</span></div>`}
-  <div class="dock"><div id="who" hidden></div><div id="cards" hidden></div><p id="live" hidden></p><div id="cap" ${phone?'hidden':''}></div><p id="status"></p>
-  <div class="bar"><button class="round sm" data-a="repeat" aria-label="다시 듣기">${ic('again')}<span>다시</span></button>${phone?`<button class="round sm" data-a="capt" aria-label="글자 보기">${ic('text')}<span>글자</span></button>`:`<button class="round sm" data-a="camt" aria-label="카메라 켜고 끄기">${ic('video')}<span>내 화면</span></button>`}<button class="round mic" data-a="mic" aria-label="말하기">${ic('mic')}</button><button class="round sm" data-a="hint" aria-label="도움말">${ic('bulb')}<span>도움</span></button><button class="round sm no" data-a="hang" aria-label="끊기">${ic('phone')}<span>끊기</span></button></div>
+  app.innerHTML=`${bgSVG(pal)}<div class="stage">${phone?'<i class="rip"></i><i class="rip b"></i>':''}${charSVG(pal)}</div><div class="who"><h1>${p.n}${ai?' <b class="aib">AI</b>':''}</h1><p id="clock">0:00</p></div>${phone?'':`<div class="self"><video id="cam" autoplay playsinline muted></video><span id="camno">${esc(S.name||'나')}</span></div>`}
+  <div class="dock"><div id="who" hidden></div><p id="alert" class="alert" hidden>엄마나 아빠에게 지금 이야기해 주세요.</p><div id="cards" hidden></div><p id="live" hidden></p><div id="cap" ${phone?'hidden':''}></div><p id="status"></p>
+  <div class="bar"><button class="round sm" data-a="repeat" aria-label="다시 듣기">${ic('again')}<span>다시</span></button>${phone?`<button class="round sm" data-a="capt" aria-label="글자 보기">${ic('text')}<span>글자</span></button>`:`<button class="round sm" data-a="camt" aria-label="카메라 켜고 끄기">${ic('video')}<span>화면</span></button>`}${ai?`<button class="round sm" data-a="askko" aria-label="한국어로 물어보기">${ic('text')}<span>한국어</span></button>`:''}<button class="round mic" data-a="mic" aria-label="말하기">${ic('mic')}</button><button class="round sm" data-a="hint" aria-label="도움말">${ic('bulb')}<span>도움</span></button><button class="round sm no" data-a="hang" aria-label="끊기">${ic('phone')}<span>끊기</span></button></div>
   <button id="said" data-a="said" hidden>말했어요</button></div>`;
   clock=setInterval(()=>{const s=(Date.now()-t0)/1000|0,e=$('#clock');if(e)e.textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`},1000);
   if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{if(id===run)lock=l;else l.release()}).catch(()=>{});
   if(!phone&&S.cam)camOn(id);
+}
+acts.answer=async(cid,mode)=>{
+  ringOff();const id=++run,c=byId(cid),p=PALS[c.pal],phone=mode==='phone',duoOn=together,rec=[],story={},t0=Date.now();
+  callUI(c.pal,mode,id,t0,false);
   try{
     const hi=S.name?p.hi.replace(/^(Hello there|Hi there|Hello|Hi)/,`Hello, ${S.name}`):p.hi;
     caption(hi,'');await say(hi,c.pal);guard(id);
@@ -180,12 +185,12 @@ function levelCheck(rate){
 function finish(c,mode,rec,ms,duoOn){
   camOff();clearInterval(clock);const isNew=!S.done[c.id],q=rec.filter(r=>r.q),rate=q.filter(r=>r.first&&!r.soft).length/Math.max(1,q.length);
   S.done[c.id]={n:(S.done[c.id]?.n||0)+1,at:Date.now()};addDeck(c.keys);mark('call');
-  const up=levelCheck(rate);S.calls.unshift({d:dkey(),id:c.id,mode,duo:duoOn,sec:ms/1000|0,rate,rec:rec.map(r=>({q:r.q,said:r.said,m:r.m,first:r.first}))});S.calls=S.calls.slice(0,40);save();sound('win');
+  const up=c.ai?'':levelCheck(rate);S.calls.unshift({d:dkey(),id:c.id,t:c.t,mode,duo:duoOn,sec:ms/1000|0,rate,rec:rec.map(r=>({q:r.q,said:r.said,m:r.m,first:r.first}))});S.calls=S.calls.slice(0,40);save();sound('win');
   const said=rec.filter(r=>r.said);
-  app.className='result';app.innerHTML=`<div class="top"><div class="pal">${charSVG(c.pal)}</div><div><h1>통화 끝! 잘했어요</h1><p>${isNew?`새 스티커를 받았어요`:'또 통화해 줘서 고마워요'}</p><div class="stick">${c.i}</div></div></div>
+  app.className='result';app.innerHTML=`<div class="top"><div class="pal">${charSVG(c.pal)}</div><div><h1>통화 끝! 잘했어요</h1><p>${c.ai?'AI 친구와 자유롭게 이야기했어요':isNew?`새 스티커를 받았어요`:'또 통화해 줘서 고마워요'}</p><div class="stick">${c.i}</div></div></div>
   <div class="nums"><div><b>${Math.max(1,Math.round(ms/60000))}분</b><span>통화 시간</span></div><div><b>${said.length}번</b><span>영어로 말함</span></div><div><b>${S.words}</b><span>지금까지 말한 단어</span></div></div>${up?`<p class="up">${up}</p>`:''}
-  <h2>오늘 말한 문장</h2><ul class="keys">${rec.filter(r=>r.m||r.said).map(r=>`<li>${r.m?`<button data-a="speak|${esc(r.m)}|${c.pal}" aria-label="듣기">${ic('play')}</button>`:''}<div><b lang="en">${esc(r.m||r.said)}</b>${r.said?`<span>내가 한 말: ${esc(r.said)}</span>`:''}</div></li>`).join('')}</ul>
-  <button class="go big" data-a="done">좋아요</button>`;scrollTo(0,0);
+  <section id="coach"></section><h2>오늘 말한 문장</h2><ul class="keys">${rec.filter(r=>r.m||r.said).map(r=>`<li>${r.m?`<button data-a="speak|${esc(r.m)}|${c.pal}" aria-label="듣기">${ic('play')}</button>`:''}<div><b lang="en">${esc(r.m||r.said)}</b>${r.said?`<span>내가 한 말: ${esc(r.said)}</span>`:''}</div></li>`).join('')}</ul>
+  <button class="go big" data-a="done">좋아요</button>`;scrollTo(0,0);coach(c,rec,S.calls[0]);
 }
 
 /* 문장 말하기 연습(연습, 복습, 역할극이 함께 씀) */
@@ -263,16 +268,17 @@ function parent(){
   <label>친구 목소리<select id="f-voice"><option value="">자동으로 고르기</option>${voices.map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===S.voice?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select></label></form>
   <div class="row"><button class="go" data-a="psave">저장</button><a class="go alt" href="${esc(calURL())}" target="_blank" rel="noopener">구글 캘린더에 약속 넣기</a></div>
   <p class="tip">앱을 닫아 두면 스스로 전화를 걸 수 없어요. 캘린더에 약속을 넣으면 시간에 맞춰 태블릿이나 휴대전화가 알려 줘요. 요일이나 시간을 바꿨다면 저장한 뒤 넣어 주세요.</p>
-  <h3>최근 통화</h3>${cs.length?cs.map(c=>`<details><summary>${c.d} · ${byId(c.id)?.t} · ${c.mode==='phone'?'전화':'화상'} ${Math.max(1,Math.round(c.sec/60))}분 · 한 번에 대답 ${Math.round(c.rate*100)}%</summary><ul>${c.rec.map(r=>`<li>${r.q?`<span lang="en">${esc(r.q)}</span><br>`:''}<b lang="en">${esc(r.said||'(카드로 답함)')}</b></li>`).join('')}</ul></details>`).join(''):'<p>아직 통화 기록이 없어요.</p>'}
-  <h3>알아 두세요</h3><p class="tip">친구들은 정해진 주제 안에서 대답하는 캐릭터이고, 실제 사람이나 AI가 아니에요. 카메라 화면은 이 기기에서만 보이고 저장되거나 전송되지 않아요. 아이 목소리는 글자로 바꾸려고 브라우저의 음성 인식 서비스(크롬은 구글)로 보내질 수 있어요. 통화 기록은 이 기기에만 저장돼요.</p>
+  ${aiPanel()}<h3>최근 통화</h3>${cs.length?cs.map(c=>`<details><summary>${c.d} · ${esc(c.t||byId(c.id)?.t)} · ${c.mode==='phone'?'전화':'화상'} ${Math.max(1,Math.round(c.sec/60))}분${c.id==='ai'?'':` · 한 번에 대답 ${Math.round(c.rate*100)}%`}</summary>${c.coach?`<p class="tip"><b>AI 요약:</b> ${esc(c.coach)}</p>`:''}<ul>${c.rec.map(r=>`<li>${r.q?`<span lang="en">${esc(r.q)}</span><br>`:''}<b lang="en">${esc(r.said||'(카드로 답함)')}</b></li>`).join('')}</ul></details>`).join(''):'<p>아직 통화 기록이 없어요.</p>'}
+  <h3>알아 두세요</h3><p class="tip">친구들은 실제 사람이 아니에요. 주제 통화는 정해진 대화로 움직이고, AI를 켜면 자유 통화와 못 알아들은 대답을 AI가 도와요. 카메라 화면은 이 기기에서만 보이고 저장되거나 전송되지 않아요. 아이 목소리는 글자로 바꾸려고 브라우저의 음성 인식 서비스(크롬은 구글)로 보내질 수 있어요. 통화 기록은 이 기기에만 저장돼요.</p>
   <button class="link danger" data-a="wipe">모든 기록 지우기</button>`)}
 acts.psave=()=>{const lv=S.level;readForm();if(lv!==S.level)S.rates=[];S.auto=$('#f-auto').checked;S.voice=$('#f-voice').value;save();acts.shut();render();toast('저장했어요')};
-let wipeAt=0;acts.wipe=b=>{if(Date.now()-wipeAt<5000){S=fresh();save();acts.shut();render();start()}else{wipeAt=Date.now();b.textContent='정말 지울까요? 한 번 더 누르면 모두 지워져요'}};
+let wipeAt=0;acts.wipe=b=>{if(Date.now()-wipeAt<5000){S=fresh();save();A=aiFresh();cli=null;aiSave();acts.shut();render();start()}else{wipeAt=Date.now();b.textContent='정말 지울까요? 한 번 더 누르면 모두 지워져요'}};
 function start(){if(S.set)return;sheet(`<h2>곰곰 영어전화 준비하기</h2><p>부모님이 한 번만 정해 주세요. 나중에 바꿀 수 있어요.</p>${form()}<button class="go big" data-a="first">시작하기</button>`);$('.scrim').removeAttribute('data-a');$('.sheet .x').hidden=true}
 acts.first=()=>{readForm();acts.shut();render()};
 
 /* 약속 시간이 되면 앱이 열려 있을 때 전화가 온다 */
 let snooze='';
 setInterval(()=>{const n=nextDate(),k=dkey();if(!S.set||inCall||!over.hidden||snooze===k||!n||n.i||S.log[k])return;const late=Date.now()-n.d;if(late>=0&&late<36e5){snooze=k;together=false;acts.ring(nextCall().id,'video')}},5000);
-render();start();
+/* 첫 화면은 ai.js까지 읽은 뒤 그린다 */
+addEventListener('DOMContentLoaded',()=>{render();start()});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
