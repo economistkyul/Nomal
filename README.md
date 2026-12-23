@@ -9,4 +9,5 @@
 - `gomgom-tycoon/` 곰곰 상점가 — 편의점·카페·분식집을 사서 운영하며 원가·이익·거스름돈·재고·이자·투자·회전율·인건비를 배우는 경제 게임(분식집은 재료를 직접 넣어 요리)(단골 도감·옷장·가게 꾸미기), 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/gomgom-tycoon/
 - `block-studio/` 곰곰 블록 공방 — 설명서를 보고 블록을 하나씩 끼워 완성하는 3D 블록 조립 게임(작품 23개, 6~3,277피스, 테크닉 빔 작품, 도움·설명서·도전·마스터 4가지 모드), 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/block-studio/
 - `brain-dojo/` 곰곰 두뇌 도장 — 바둑·체스·오목·벽바둑·흑과백·결합 등 12가지 두뇌 보드게임을 컴퓨터와 두며 10급에서 초단까지 키우는 게임, 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/brain-dojo/
+- `gomgom-english/` 곰곰 영어전화 — 동물 친구들과 화상통화·전화통화로 영어를 말해 보는 어린이 회화 앱(주제 18개, 3단계 난이도, 부모와 역할극·셋이 통화, 복습, 통화 약속), 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/gomgom-english/
 - `gap-dashboard/` 국가 경제지표와 가계 지표 현황 — 국가·기업 지표와 가계 지표를 같은 기간으로 나란히 보는 대시보드, 한국은행 ECOS·KOSIS 원자료로 매주 자동 갱신 · https://economistkyul.github.io/Nomal/gap-dashboard/
