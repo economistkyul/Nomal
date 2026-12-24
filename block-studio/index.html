@@ -188,7 +188,7 @@ button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
-import { MODELS, PAL, TIERS, partKey, parsePart } from './models.js';
+import { MODELS, MODELS_VER, PAL, TIERS, SPIN, partKey, parsePart } from './models.js';
 
 const H = 1.2;
 const $ = id => document.getElementById(id);
@@ -244,10 +244,74 @@ function merge(list) {
   g.computeBoundingSphere(); g.computeBoundingBox();
   return g;
 }
-function brickGeo(w, d, t) {
-  const k = (t ? 'T' : '') + w + 'x' + d; if (GEO[k]) return GEO[k];
+const COL = {}; for (const k in PAL) COL[k] = new THREE.Color(PAL[k][0]);
+function geoKey(b) { return (b.k || (b.t ? 'T' : '')) + b.w + 'x' + b.d; }
+function sh(g, v) { g.userData.shade = v; return g; }
+// 기어 한 개 (축은 y, 가운데가 원점)
+function gearParts(n, thick) {
+  const R = n / 2 - .1, out = [];
+  out.push(sh(new THREE.CylinderGeometry(R - .12, R - .12, thick, 24), 1));
+  const teeth = Math.max(8, n * 8);
+  for (let i = 0; i < teeth; i++) {
+    const a = i / teeth * Math.PI * 2, tg = new THREE.BoxGeometry(.2, thick, Math.min(.5, Math.PI * 2 * R / teeth * .55));
+    tg.translate(R - .1, 0, 0); tg.rotateY(a); out.push(sh(tg, 1));
+  }
+  if (n >= 3) for (let i = 0; i < 6; i++) { const hole = new THREE.CylinderGeometry(.16, .16, thick + .02, 10); hole.translate(Math.cos(i * 1.047) * R * .55, 0, Math.sin(i * 1.047) * R * .55); out.push(sh(hole, .25)); }
+  const c1 = new THREE.BoxGeometry(.38, thick + .03, .12), c2 = new THREE.BoxGeometry(.12, thick + .03, .38);
+  out.push(sh(c1, .12), sh(c2, .12));
+  return out;
+}
+// 부품을 놓을 방향으로 돌리고 칸 안 제자리로 옮기기
+function placeParts(list, axis, cx, cy, cz) {
+  for (const g of list) { if (axis === 'x') g.rotateZ(Math.PI / 2); else if (axis === 'z') g.rotateX(Math.PI / 2); g.translate(cx, cy, cz); }
+  return list;
+}
+function specialParts(k, w, d) {
+  const n = Math.max(w, d), s = Math.min(w, d), along = w >= d ? 'x' : 'z', across = w >= d ? 'z' : 'x';
+  const cx = w / 2, cz = d / 2, cy = H / 2;
+  if (k === 'ax') {
+    const a = new THREE.BoxGeometry(.46, n - .1, .15), b = new THREE.BoxGeometry(.15, n - .1, .46);
+    return placeParts([sh(a, 1), sh(b, 1)], along, cx, cy, cz);
+  }
+  if (k === 'pn') {
+    const body = new THREE.CylinderGeometry(.22, .22, .98, 14), col = new THREE.CylinderGeometry(.3, .3, .1, 14);
+    const slit = new THREE.BoxGeometry(.05, .4, .46); slit.translate(0, .32, 0);
+    return placeParts([sh(body, 1), sh(col, 1), sh(slit, .2)], 'z', cx, cy, cz);
+  }
+  if (k === 'gf') return placeParts(gearParts(n, .32), 'y', cx, cy, cz);
+  if (k === 'gu') return placeParts(gearParts(n, .32), across, cx, cy, cz);
+  if (k === 'ty') {
+    const R = n / 2, out = [];
+    out.push(sh(new THREE.CylinderGeometry(R - .05, R - .05, s - .1, 32), .13));
+    for (let i = 0; i < 18; i++) { const tr = new THREE.BoxGeometry(.5, s - .02, .34); tr.translate(R - .12, 0, 0); tr.rotateY(i / 18 * Math.PI * 2); out.push(sh(tr, .09)); }
+    out.push(sh(new THREE.CylinderGeometry(R * .55, R * .55, s + .04, 24), 1));
+    for (let i = 0; i < 5; i++) { const h = new THREE.CylinderGeometry(R * .12, R * .12, s + .08, 10); h.translate(Math.cos(i * 1.2566) * R * .32, 0, Math.sin(i * 1.2566) * R * .32); out.push(sh(h, .3)); }
+    out.push(sh(new THREE.BoxGeometry(.4, s + .1, .13), .1), sh(new THREE.BoxGeometry(.13, s + .1, .4), .1));
+    return placeParts(out, across, cx, R, cz);
+  }
+  if (k === 'rk') {
+    const out = [sh(new THREE.BoxGeometry(n - .06, .45, s * .8), 1)];
+    for (let i = 0; i < n * 2; i++) { const t = new THREE.BoxGeometry(.18, .28, s * .8); t.translate(-n / 2 + .25 + i * .5, .33, 0); out.push(sh(t, 1)); }
+    const g = placeParts(out, 'y', 0, 0, 0);
+    if (along === 'z') g.forEach(x => x.rotateY(Math.PI / 2));
+    g.forEach(x => x.translate(cx, .3, cz));
+    return g;
+  }
+  if (k === 'sh') {
+    const out = [sh(new THREE.CylinderGeometry(.28, .28, n * .5, 16), 1)];
+    out[0].translate(0, -n * .2, 0);
+    const rod = new THREE.CylinderGeometry(.1, .1, n * .5, 10); rod.translate(0, n * .2, 0); out.push(sh(rod, .85));
+    for (let i = 0; i < 7; i++) { const r = new THREE.CylinderGeometry(.36, .36, .07, 14); r.translate(0, -n * .4 + i * n * .12, 0); out.push(sh(r, .7)); }
+    for (const e of [-1, 1]) { const ey = new THREE.CylinderGeometry(.22, .22, .3, 12); ey.rotateX(Math.PI / 2); ey.translate(0, e * (n / 2 - .25), 0); out.push(sh(ey, 1)); }
+    return placeParts(out, along, cx, cy, cz);
+  }
+  return [];
+}
+function brickGeo(w, d, t, sk) {
+  const k = (sk || (t ? 'T' : '')) + w + 'x' + d; if (GEO[k]) return GEO[k];
   const parts = [];
-  if (t) {
+  if (sk) parts.push(...specialParts(sk, w, d));
+  else if (t) {
     // 테크닉 빔: 윗면 돌기 없이 옆으로 구멍
     const b = new THREE.BoxGeometry(w - .06, H - .1, d - .06); b.translate(w / 2, H / 2, d / 2); parts.push(b);
     const along = w >= d, n = Math.max(w, d);
@@ -268,11 +332,12 @@ function brickGeo(w, d, t) {
 class BrickSet {
   constructor(m, ox, oz, shadow) {
     this.m = m; this.ox = ox; this.oz = oz; this.group = new THREE.Group(); this.by = {};
-    m.bricks.forEach((b, i) => { const k = (b.t ? 'T' : '') + b.w + 'x' + b.d; (this.by[k] ||= []).push(i); });
+    m.bricks.forEach((b, i) => { const k = geoKey(b); (this.by[k] ||= []).push(i); });
     this.inst = {};
     for (const k in this.by) {
       const b0 = m.bricks[this.by[k][0]];
-      const im = new THREE.InstancedMesh(brickGeo(b0.w, b0.d, b0.t), IMAT, this.by[k].length);
+      const im = new THREE.InstancedMesh(brickGeo(b0.w, b0.d, b0.t, b0.k), IMAT, this.by[k].length);
+      im.userData.spin = SPIN[b0.k] ? b0.k : null; im.userData.ids = [];
       im.castShadow = shadow; im.receiveShadow = true; im.frustumCulled = false; im.count = 0;
       this.inst[k] = im; this.group.add(im);
     }
@@ -280,14 +345,33 @@ class BrickSet {
   update(pred) {
     const mx = new THREE.Matrix4(), col = new THREE.Color();
     for (const k in this.by) {
-      const im = this.inst[k]; let n = 0;
+      const im = this.inst[k]; let n = 0; im.userData.ids = [];
       for (const i of this.by[k]) {
         if (!pred(i)) continue; const b = this.m.bricks[i];
-        mx.makeTranslation(b.x + this.ox, b.y * H, b.z + this.oz); im.setMatrixAt(n, mx); im.setColorAt(n, col.set(PAL[b.c][0])); n++;
+        mx.makeTranslation(b.x + this.ox, b.y * H, b.z + this.oz); im.setMatrixAt(n, mx); im.setColorAt(n, COL[b.c]); n++;
+        if (im.userData.spin) im.userData.ids.push(i);
       }
       im.count = n; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
     }
     return this;
+  }
+  // 완성하면 기어와 바퀴가 돌아간다 (맞물린 기어는 반대 방향, 작은 기어가 더 빨리)
+  spin(time) {
+    const mx = new THREE.Matrix4(), r = new THREE.Matrix4(), t1 = new THREE.Matrix4(), t2 = new THREE.Matrix4();
+    let any = false;
+    for (const k in this.inst) {
+      const im = this.inst[k]; if (!im.userData.spin || !im.userData.ids.length) continue; any = true;
+      im.userData.ids.forEach((i, n) => {
+        const b = this.m.bricks[i], big = Math.max(b.w, b.d), kind = b.k;
+        const cy = kind === 'ty' ? big / 2 : H / 2, cx = b.w / 2, cz = b.d / 2;
+        const dir = kind === 'ty' ? -1 : ((b.x + b.z + b.y) % 2 ? 1 : -1), ang = time * 1.6 * dir / big;
+        if (kind === 'gf') r.makeRotationY(ang); else if (b.w >= b.d) r.makeRotationZ(ang); else r.makeRotationX(ang);
+        t1.makeTranslation(b.x + this.ox + cx, b.y * H + cy, b.z + this.oz + cz); t2.makeTranslation(-cx, -cy, -cz);
+        mx.multiplyMatrices(t1, r).multiply(t2); im.setMatrixAt(n, mx);
+      });
+      im.instanceMatrix.needsUpdate = true;
+    }
+    return any;
   }
 }
 function lights(scene, span) {
@@ -319,11 +403,11 @@ icR.setPixelRatio(1);
 const ICON = {};
 function partIcon(key) {
   if (ICON[key]) return ICON[key];
-  const { a, b, c, t } = parsePart(key);
+  const { a, b, c, t, k: sk } = parsePart(key);
   icR.setSize(128, 128);
   const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xffffff, 0x998866, 1.6));
   const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(3, 6, 4); sc.add(dl);
-  const mesh = new THREE.Mesh(brickGeo(b, a, t), MAT[c]); mesh.position.set(-b / 2, -H / 2, -a / 2); sc.add(mesh);
+  const mesh = new THREE.Mesh(brickGeo(b, a, t, sk), MAT[c]); const hh = sk === 'ty' ? b : H; mesh.position.set(-b / 2, -hh / 2, -a / 2); sc.add(mesh);
   const s = Math.max(b, 2.2);
   const cam = new THREE.OrthographicCamera(-s * .62, s * .62, s * .62, -s * .62, .1, 100);
   cam.position.set(5, 5.2, 7); cam.lookAt(0, 0, 0);
@@ -347,24 +431,32 @@ function thumb(m) {
 }
 
 // ───────── 홈 ─────────
+const META_KEY = 'gomgom-block-studio-meta-' + MODELS_VER;
+let META = {}; try { META = JSON.parse(localStorage.getItem(META_KEY)) || {}; } catch (e) {}
+function meta(m) {
+  if (m.ready) { if (!META[m.id]) { META[m.id] = [m.bricks.length, m.steps.length]; try { localStorage.setItem(META_KEY, JSON.stringify(META)); } catch (e) {} } return META[m.id]; }
+  return META[m.id] || null;
+}
+function fmt(n) { return n.toLocaleString(); }
 function tierOpen(t) { if (S.all || t === 1) return true; return MODELS.filter(m => m.tier === t - 1 && S.done[m.id]).length >= 1; }
 function starStr(n) { return '⭐'.repeat(n) + '☆'.repeat(3 - n); }
 function renderHome() {
   const doneN = Object.keys(S.done).length;
   $('stats').innerHTML = `<div class="stat">🏆 완성한 작품 <b>${doneN}</b> / ${MODELS.length}</div><div class="stat">🧱 지금까지 끼운 블록 <b>${S.total.toLocaleString()}</b>개</div>`;
   let h = '';
-  for (const t of [1, 2, 3, 4, 5, 6]) {
+  for (const t of Object.keys(TIERS).map(Number)) {
     const ms = MODELS.filter(m => m.tier === t); const open = tierOpen(t);
-    const lo = Math.min(...ms.map(m => m.bricks.length)), hi = Math.max(...ms.map(m => m.bricks.length));
-    h += `<section class="tier"><h2>${t}단계 · ${TIERS[t]} <small>${lo}~${hi}개 블록${open ? '' : ` · 🔒 ${t - 1}단계 작품 1개를 완성하면 열려요`}</small></h2><div class="cards">`;
+    const ns = ms.map(m => meta(m)).filter(Boolean).map(x => x[0]);
+    const rng = ns.length === ms.length ? `${fmt(Math.min(...ns))}~${fmt(Math.max(...ns))}개 블록` : '';
+    h += `<section class="tier"><h2>${t}단계 · ${TIERS[t]} <small>${rng}${open ? '' : ` · 🔒 ${t - 1}단계 작품 1개를 완성하면 열려요`}</small></h2><div class="cards">`;
     for (const m of ms) {
-      const d = S.done[m.id], p = S.prog[m.id];
-      const pct = p ? Math.round(p.placed.length / m.bricks.length * 100) : 0;
+      const d = S.done[m.id], p = S.prog[m.id], mt = meta(m) || (p ? meta((m.bricks, m)) : null);
+      const pct = p && mt ? Math.round(p.placed.length / mt[0] * 100) : 0;
       h += `<button class="card ${open ? '' : 'lock'} ${p ? 'doing' : ''}" data-id="${m.id}">
         <img data-th="${m.id}" alt="">${open ? '' : '<div class="lk">🔒</div>'}
         ${d ? `<div class="st">${starStr(d.stars)}</div>` : ''}
         <div class="nm">${open ? m.name : '???'}</div>
-        <div class="meta">블록 ${m.bricks.length}개 · ${m.steps.length}단계${p ? ` · ${pct}% 만드는 중` : ''}</div>
+        <div class="meta" data-meta="${m.id}">${mt ? `블록 ${fmt(mt[0])}개 · ${fmt(mt[1])}단계` : '블록 세는 중…'}${p ? ` · ${pct}% 만드는 중` : ''}</div>
         ${p ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ''}
       </button>`;
     }
@@ -383,11 +475,19 @@ function fillThumbs() {
   const imgs = [...document.querySelectorAll('img[data-th]')];
   const my = ++thumbQ;
   let i = 0;
+  // 열린 단계는 그림까지, 잠긴 단계는 블록 수만 천천히 센다
+  const missing = MODELS.some(m => !META[m.id]);
   const go = () => {
-    if (my !== thumbQ || i >= imgs.length) return;
+    if (my !== thumbQ) return;
+    if (i >= imgs.length) {
+      const m = MODELS.find(x => !META[x.id]);
+      if (m) { meta((m.bricks, m)); setTimeout(go, 30); } else if (missing) renderHome();
+      return;
+    }
     const img = imgs[i++]; const m = MODELS.find(x => x.id === img.dataset.th);
-    img.src = thumb(m);
-    setTimeout(go, THUMB[m.id] && i < 6 ? 0 : 16);
+    if (!tierOpen(m.tier)) { setTimeout(go, 0); return; }
+    const had = !!THUMB[m.id]; img.src = thumb(m); meta(m);
+    setTimeout(go, had ? 0 : 30);
   };
   go();
 }
@@ -494,7 +594,7 @@ function advanceStep(silent) {
   if (G.step >= G.steps.length) { finish(); return; }
   const s = curStep();
   for (const i of s.ids) {
-    const b = m.bricks[i], me = new THREE.Mesh(brickGeo(b.w, b.d, b.t), MAT[b.c]);
+    const b = m.bricks[i], me = new THREE.Mesh(brickGeo(b.w, b.d, b.t, b.k), MAT[b.c]);
     me.position.set(b.x + G.ox, b.y * H, b.z + G.oz); me.castShadow = true; me.receiveShadow = true; me.visible = false;
     G.scene.add(me); G.meshes[i] = me;
   }
@@ -664,7 +764,7 @@ function nudge(dir) {
 }
 function showPreview(f) {
   G.pend = f;
-  const pv = G.preview; pv.geometry = brickGeo(f.w, f.d, parsePart(G.sel).t);
+  const pv = G.preview; pv.geometry = brickGeo(f.w, f.d, parsePart(G.sel).t, parsePart(G.sel).k);
   pv.material.color.set(PAL[parsePart(G.sel).c][0]);
   pv.position.set(f.x + G.ox, G.layerY, f.z + G.oz); pv.visible = true;
   $('ok').disabled = false; $('pad').hidden = !(G.mode === 'hard' || G.mode === 'master'); dirty = true;
@@ -810,7 +910,7 @@ function frame(now) {
   const hinting = now < G.hintUntil;
   if (hinting || G.wasHint) { anim = true; R.shadowMap.needsUpdate = true; }
   G.wasHint = hinting;
-  if (G.spin) { G.cam.az += dt * .4; anim = true; }
+  if (G.spin) { G.cam.az += dt * .4; anim = true; if (G.mainSet.spin(now / 1000)) R.shadowMap.needsUpdate = true; }
   const showArrow = !G.blind && !G.peek && !G.spin;
   const arrowTick = showArrow && now - lastArrow > 50;
   const doMain = dirty || anim, doInset = doMain || idirty || arrowTick;
@@ -840,7 +940,7 @@ function frame(now) {
   const el = $('inset'); if (G.spin || el.offsetParent === null) return;
   const r = el.getBoundingClientRect();
   const x = r.left + 4, y = Hh - r.bottom + 4, w = r.width - 8, h = r.height - 8;
-  const span = Math.max(m.W, m.D, m.top * H * .9);
+  const span = Math.max(m.W, m.D, Math.min(m.top * H * .9, 40));
   const ity = G.peek ? m.top * H * .45 : Math.min(G.layerY, m.top * H) * .8 + 1;
   icam.aspect = w / h; icam.updateProjectionMatrix();
   const big = span > 18 && !G.peek, idist = big ? Math.max(30, span * .95) : span * 1.45 + 6;
@@ -879,7 +979,7 @@ function finish() {
   const mins = Math.max(1, Math.round(p.time / 60));
   const d = $('done');
   d.innerHTML = `<div class="sheet"><h2>완성!</h2><div class="stars">${starStr(stars)}</div>
-    <p><b>${m.name}</b>을(를) 블록 ${m.bricks.length}개로 다 만들었어요!<br>
+    <p><b>${m.name}</b>을(를) 블록 ${m.bricks.length.toLocaleString()}개로 다 만들었어요!<br>
     약 ${mins}분 · 다시 해 본 횟수 ${p.mist}번 · 힌트 ${p.hint}번</p>
     ${G.mode === 'easy' ? '<p>📘 설명서 모드로 만들면 별 3개를 받을 수 있어요</p>' : ''}
     <div class="btns" style="justify-content:center"><button class="btn" id="dHome">작품 전시장으로</button></div></div>`;

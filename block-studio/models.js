@@ -9,8 +9,22 @@ export const PAL = {
   DR: ['#8a1a1a', '진빨강'], DB: ['#0a3463', '남색']
 };
 
+// 정교한 테크닉 부품: 축·핀·기어·바퀴·톱니 막대·완충기
+// k: 종류, 칸 크기 w×d(그 층에서 차지하는 자리). 바퀴와 세운 기어는 위로 몇 층 높이까지 보인다.
+export const KINDS = {
+  ax: { name: '축', label: (a, b) => `축 ${b}칸` },
+  pn: { name: '핀', label: () => '핀' },
+  gf: { name: '눕힌 기어', label: (a, b) => `눕힌 기어 ${b * 8}` },
+  gu: { name: '세운 기어', label: (a, b) => `세운 기어 ${b * 8}` },
+  ty: { name: '바퀴', label: (a, b) => `바퀴 ${b}` },
+  rk: { name: '톱니 막대', label: (a, b) => `톱니 막대 ${b}` },
+  sh: { name: '완충기', label: (a, b) => `완충기 ${b}` },
+};
+export const SPIN = { gf: 1, gu: 1, ty: 1 };
+
 class Vox {
-  constructor() { this.m = new Map(); }
+  constructor() { this.m = new Map(); this.parts = []; }
+  part(k, x, y, z, w, d, c) { this.parts.push({ k, x, y, z, w, d, c }); }
   set(x, y, z, c) { const k = x + ',' + y + ',' + z; if (c) this.m.set(k, c); else this.m.delete(k); }
   get(x, y, z) { return this.m.get(x + ',' + y + ',' + z); }
   box(a, b, c, d, e, f, col) {
@@ -66,6 +80,14 @@ class Vox {
       this.box(x, y, z, x + th[0], y + th[1], z + th[2], col);
     }
   }
+  // 상자의 모서리 12개만 (테크닉 뼈대)
+  frame(a, b, c, d, e, f, col) {
+    const x0 = Math.min(a, d), x1 = Math.max(a, d), y0 = Math.min(b, e), y1 = Math.max(b, e), z0 = Math.min(c, f), z1 = Math.max(c, f);
+    for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) {
+      const n = (x === x0 || x === x1) + (y === y0 || y === y1) + (z === z0 || z === z1);
+      if (n >= 2) this.set(x, y, z, col);
+    }
+  }
   paint(fn) { for (const [k, c] of this.m) { const [x, y, z] = k.split(',').map(Number); const n = fn(x, y, z, c); if (n !== c) this.set(x, y, z, n); } }
 }
 
@@ -76,8 +98,11 @@ const BEAMS = [[1, 15], [1, 13], [1, 11], [1, 9], [1, 7], [1, 5], [1, 3], [1, 2]
 
 function brickify(v, technic) {
   const SH = technic ? BEAMS : SHAPES;
+  // 특수 부품 자리에는 블록을 채우지 않는다
+  for (const p of v.parts) for (let i = 0; i < p.w; i++) for (let j = 0; j < p.d; j++) v.set(p.x + i, p.y, p.z + j, null);
   let mx = 1e9, my = 1e9, mz = 1e9;
   for (const k of v.m.keys()) { const [x, y, z] = k.split(',').map(Number); mx = Math.min(mx, x); my = Math.min(my, y); mz = Math.min(mz, z); }
+  for (const p of v.parts) { mx = Math.min(mx, p.x); my = Math.min(my, p.y); mz = Math.min(mz, p.z); }
   const layers = new Map();
   let W = 0, D = 0, top = 0;
   for (const [k, c] of v.m) {
@@ -115,10 +140,15 @@ function brickify(v, technic) {
       bricks.push({ x: x0, y, z: z0, w, d, c, t: technic ? 1 : 0 });
     }
   }
+  for (const p of v.parts) {
+    const b = { x: p.x - mx, y: p.y - my, z: p.z - mz, w: p.w, d: p.d, c: p.c, t: 1, k: p.k };
+    W = Math.max(W, b.x + b.w); D = Math.max(D, b.z + b.d); top = Math.max(top, b.y + (p.k === 'ty' ? Math.ceil(Math.max(p.w, p.d) / 1.2) : 1));
+    bricks.push(b);
+  }
   return { bricks, W, D, top };
 }
 
-export function stepSize(n) { return n <= 20 ? 1 : n <= 60 ? 2 : n <= 160 ? 3 : n <= 450 ? 4 : n <= 1200 ? 6 : 8; }
+export function stepSize(n) { return n <= 20 ? 1 : n <= 60 ? 2 : n <= 160 ? 3 : n <= 450 ? 4 : n <= 1200 ? 6 : n <= 4000 ? 8 : 12; }
 function makeSteps(bricks, W, D, K) {
   const byY = new Map();
   bricks.forEach((b, i) => { if (!byY.has(b.y)) byY.set(b.y, []); byY.get(b.y).push(i); });
@@ -492,20 +522,197 @@ const DEFS = [
     for (const x of [12, 30, 48, 66]) for (const z of [1, 20]) v.box(x, 12, z, x + 5, 12, z, 'O');
     v.box(100, 8, 10, 102, 8, 11, 'T'); v.box(0, 8, 2, 2, 12, 2, 'R'); v.box(0, 13, 2, 0, 16, 2, 'K');
   } },
+
+  // 7단계: 테크닉 마스터 (기어·축·핀·바퀴·톱니 막대·완충기)
+  { id: 'gearbox', name: '테크닉 기어 상자', tier: 7, technic: true, plate: 'L', build(v) {
+    v.walls(0, 0, 0, 23, 1, 12, 'D'); v.box(0, 0, 6, 23, 0, 6, 'D');
+    v.box(0, 2, 9, 23, 7, 9, 'K');
+    for (const x of [0, 23]) v.box(x, 2, 0, x, 7, 12, 'D');
+    v.box(0, 8, 0, 23, 8, 0, 'D'); v.box(0, 8, 12, 23, 8, 12, 'D'); v.box(0, 8, 1, 0, 8, 11, 'D'); v.box(23, 8, 1, 23, 8, 11, 'D');
+    // 앞줄 기어: 크기가 다른 기어가 서로 맞물리며 이어진다
+    let x = 1;
+    for (const n of [3, 1, 5, 1, 3, 1, 5, 1, 3]) {
+      if (x + n > 23) break;
+      const cx = x + (n - 1) / 2;
+      v.part('gu', x, 4, 2, n, 1, n === 5 ? 'R' : n === 3 ? 'Y' : 'B');
+      v.part('ax', cx, 4, 3, 1, 7, 'L');
+      x += n;
+    }
+    // 뒷줄: 벽 뒤로 나온 축에 작은 기어
+    for (const cx of [2, 7, 12, 17]) v.part('gu', cx - 1, 4, 10, 3, 1, 'O');
+    // 손잡이(크랭크)
+    v.part('ax', -6, 4, 4, 6, 1, 'R'); v.part('pn', -6, 4, 5, 1, 1, 'B'); v.part('pn', -6, 4, 3, 1, 1, 'B'); v.box(-6, 5, 4, -6, 7, 4, 'R');
+    // 위층: 눕힌 큰 기어(돌림판)와 작은 기어, 톱니 막대
+    v.box(4, 9, 4, 19, 9, 4, 'D'); v.box(4, 9, 9, 19, 9, 9, 'D');
+    v.part('gf', 7, 10, 4, 5, 5, 'Y'); v.part('gf', 12, 10, 6, 1, 1, 'B'); v.part('gf', 13, 10, 5, 3, 3, 'R');
+    v.part('rk', 3, 10, 2, 18, 1, 'K');
+    for (let k = 1; k < 23; k += 2) { v.part('pn', k, 1, -1, 1, 1, 'K'); v.part('pn', k, 1, 13, 1, 1, 'K'); }
+    v.part('sh', 1, 9, 11, 5, 1, 'O'); v.part('sh', 18, 9, 11, 5, 1, 'O');
+  } },
+  { id: 'monster', name: '테크닉 몬스터 트럭', tier: 7, technic: true, plate: 'T', build(v) {
+    for (const tx of [2, 25]) for (const tz of [0, 18]) v.part('ty', tx, 0, tz, 7, 3, 'Y');
+    for (const ax of [5, 28]) { v.part('ax', ax, 2, 3, 1, 7, 'L'); v.part('ax', ax, 2, 11, 1, 7, 'L'); v.part('gu', ax - 1, 2, 10, 3, 1, 'R'); }
+    v.part('ax', 7, 3, 10, 8, 1, 'K'); v.part('ax', 15, 3, 10, 8, 1, 'K'); v.part('gu', 23, 3, 10, 3, 1, 'B');
+    v.box(0, 4, 6, 33, 5, 6, 'K'); v.box(0, 4, 14, 33, 5, 14, 'K');
+    for (const x of [3, 10, 17, 24, 31]) v.box(x, 4, 7, x, 4, 13, 'K');
+    for (let x = 1; x <= 32; x += 3) { v.part('pn', x, 4, 5, 1, 1, 'B'); v.part('pn', x, 4, 15, 1, 1, 'B'); }
+    v.part('rk', 31, 3, 6, 1, 9, 'D');
+    for (const [x, z] of [[3, 1], [3, 19], [26, 1], [26, 19]]) v.part('sh', x, 6, z, 4, 1, 'R');
+    for (const [x0, x1] of [[0, 10], [23, 33]]) { v.box(x0, 7, 0, x1, 7, 3, 'O'); v.box(x0, 7, 17, x1, 7, 20, 'O'); v.box(x0, 7, 4, x0, 7, 16, 'O'); }
+    v.frame(9, 6, 5, 22, 11, 15, 'O'); v.box(9, 6, 5, 22, 6, 15, 'D');
+    v.box(10, 7, 8, 12, 9, 12, 'K'); v.box(16, 8, 9, 16, 9, 11, 'K');
+    v.frame(11, 12, 6, 20, 15, 14, 'R');
+    v.frame(23, 6, 6, 32, 9, 14, 'D'); v.box(24, 6, 7, 31, 6, 13, 'L');
+    for (let x = 25; x <= 30; x += 2) for (const z of [8, 12]) { v.part('pn', x, 7, z, 1, 1, 'R'); v.box(x, 8, z, x, 8, z, 'L'); }
+    v.box(33, 8, 7, 33, 8, 8, 'Y'); v.box(33, 8, 12, 33, 8, 13, 'Y');
+    v.box(0, 12, 5, 0, 12, 15, 'R'); v.box(1, 8, 7, 1, 11, 7, 'D'); v.box(1, 8, 13, 1, 11, 13, 'D');
+  } },
+  { id: 'crawler', name: '테크닉 크롤러 크레인', tier: 7, technic: true, plate: 'T', build(v) {
+    for (const z0 of [0, 15]) {
+      v.box(1, 0, z0, 33, 0, z0 + 4, 'K'); v.box(1, 6, z0, 33, 6, z0 + 4, 'K'); v.box(0, 1, z0, 0, 5, z0 + 4, 'K'); v.box(34, 1, z0, 34, 5, z0 + 4, 'K');
+      for (const x of [2, 8, 14, 20, 26, 31]) { v.part('gu', x, 2, z0 + 1, 3, 1, 'D'); v.part('gu', x, 2, z0 + 3, 3, 1, 'D'); v.part('ax', x + 1, 2, z0 + 2, 1, 1, 'L'); }
+    }
+    v.walls(4, 1, 5, 30, 5, 14, 'D'); v.box(4, 5, 5, 30, 5, 14, 'D'); v.box(5, 5, 6, 29, 5, 13, null);
+    for (let x = 6; x <= 28; x += 4) v.part('ax', x, 3, 5, 1, 10, 'L');
+    v.part('gf', 14, 6, 7, 5, 5, 'K'); v.part('gf', 19, 6, 8, 3, 3, 'Y'); v.part('gf', 22, 6, 9, 1, 1, 'R');
+    v.frame(2, 7, 2, 24, 13, 17, 'Y'); v.box(2, 7, 2, 24, 7, 17, 'Y'); v.box(3, 7, 3, 23, 7, 16, null); v.box(2, 14, 2, 24, 14, 17, 'Y'); v.box(3, 14, 3, 23, 14, 16, null);
+    v.walls(17, 8, 2, 24, 15, 7, 'Y'); v.box(17, 16, 2, 24, 16, 7, 'K');
+    v.paint((x, y, z, c) => (c === 'Y' && y >= 11 && y <= 14 && x >= 18 && x <= 23 && (z === 2 || x === 24)) ? 'S' : c);
+    v.box(-4, 8, 4, 1, 13, 15, 'D'); for (let y = 8; y <= 13; y += 2) v.box(-4, y, 4, 1, y, 15, 'K');
+    for (const z of [6, 13]) { v.part('gu', 5, 10, z, 5, 1, 'R'); v.part('gu', 10, 10, z, 1, 1, 'B'); v.part('gu', 11, 10, z, 3, 1, 'Y'); }
+    v.part('ax', 7, 10, 7, 1, 6, 'K'); v.part('ax', 12, 10, 7, 1, 6, 'L');
+    v.part('rk', 4, 15, 9, 14, 1, 'K'); v.part('sh', 6, 15, 5, 8, 1, 'O'); v.part('sh', 6, 15, 14, 8, 1, 'O');
+    // 격자 붐: 네 모서리 줄과 지그재그 버팀대
+    const L = 46, bx = 24, by = 9;
+    for (let i = 0; i <= L; i++) {
+      const x = bx + Math.round(i * .62), y = by + Math.round(i * .78);
+      for (const z of [7, 12]) { v.set(x, y, z, 'Y'); v.set(x, y + 3, z, 'Y'); }
+      if (i % 4 === 0) { v.box(x, y, 7, x, y + 3, 7, 'Y'); v.box(x, y, 12, x, y + 3, 12, 'Y'); v.box(x, y, 8, x, y, 11, 'Y'); v.box(x, y + 3, 8, x, y + 3, 11, 'Y'); }
+      if (i % 4 === 2) { v.set(x, y + 1, 7, 'Y'); v.set(x, y + 2, 12, 'Y'); v.set(x, y + 1, 9, 'Y'); v.set(x, y + 2, 10, 'Y'); }
+    }
+    const tx = bx + Math.round(L * .62), ty = by + Math.round(L * .78);
+    v.part('gu', tx - 1, ty + 4, 9, 3, 1, 'R'); v.part('gu', tx - 1, ty + 4, 10, 3, 1, 'R'); v.part('ax', tx, ty + 4, 8, 1, 1, 'L'); v.part('ax', tx, ty + 4, 11, 1, 1, 'L');
+    v.line(tx + 1, ty + 3, 9, tx + 1, 4, 9, 'K', [0, 0, 1]);
+    v.box(tx, 1, 8, tx + 2, 3, 11, 'R'); v.box(tx + 1, 0, 9, tx + 1, 0, 10, 'K');
+    v.line(-3, 14, 9, tx - 2, ty + 3, 9, 'K', [0, 0, 1]);
+    v.frame(-2, 14, 8, 1, 20, 11, 'Y');
+  } },
+
+  // 8단계: 세계 랜드마크 (3,000~10,000개)
+  { id: 'pyramid', name: '기자 피라미드', tier: 8, plate: 'T', build(v) {
+    const hs = 36;
+    for (let y = 0; y < hs; y++) {
+      const h = hs - y, c = y % 6 === 5 ? 'Y' : 'T';
+      for (let t = 0; t < 3 && h - t > 0; t++) v.walls(-h + t, y, -h + t, h - 1 - t, y, h - 1 - t, t ? 'T' : c);
+    }
+    v.box(-1, hs, -1, 0, hs, 0, 'Y');
+    v.box(-2, 0, hs, 1, 2, hs, 'D');
+    for (const [cx, cz, hh] of [[44, 18, 12], [44, -6, 9], [44, -24, 7]]) for (let y = 0; y < hh; y++) { const h = hh - y; v.walls(cx - h, y, cz - h, cx + h - 1, y, cz + h - 1, 'T'); }
+    // 스핑크스
+    v.box(-12, 0, 44, -4, 3, 52, 'T'); v.box(-12, 0, 41, -10, 1, 43, 'T'); v.box(-6, 0, 41, -4, 1, 43, 'T');
+    v.box(-11, 4, 46, -5, 8, 51, 'T'); v.box(-10, 9, 47, -6, 9, 50, 'O'); v.box(-12, 4, 46, -12, 9, 51, 'Y');
+    v.set(-9, 7, 52, 'K'); v.set(-7, 7, 52, 'K');
+    v.box(-30, 0, 20, -29, 0, 60, 'S'); v.box(-28, 0, 20, -27, 0, 60, 'G');
+  } },
+  { id: 'tajmahal', name: '타지마할', tier: 8, plate: 'G', build(v) {
+    v.box(-26, 0, -26, 25, 0, 25, 'W'); v.walls(-26, 1, -26, 25, 3, 25, 'W'); v.box(-25, 3, -25, 24, 3, 24, 'W');
+    v.paint((x, y, z, c) => (y >= 1 && y <= 2 && (x + z) % 4 === 0) ? 'T' : c);
+    const B = 13;
+    v.walls(-B, 4, -B, B - 1, 25, B - 1, 'W');
+    for (const k of [[-B, -B], [B - 3, -B], [-B, B - 3], [B - 3, B - 3]]) v.box(k[0], 4, k[1], k[0] + 2, 25, k[1] + 2, null);
+    v.walls(-B, 4, -B + 3, -B, 25, B - 4, 'W'); v.walls(B - 1, 4, -B + 3, B - 1, 25, B - 4, 'W');
+    for (let i = 0; i < 4; i++) {
+      for (let y = 4; y <= 18; y++) { const half = y < 15 ? 3 : 3 - (y - 14); for (let t = -half; t < half; t++) { const p = [[t, -B], [t, B - 1], [-B, t], [B - 1, t]][i]; v.set(p[0], y, p[1], 'DB'); } }
+      for (let y = 6; y <= 20; y += 7) for (const off of [-9, 7]) for (let t = off; t < off + 2; t++) for (let yy = y; yy < y + 4; yy++) { const p = [[t, -B], [t, B - 1], [-B, t], [B - 1, t]][i]; v.set(p[0], yy, p[1], 'DB'); }
+    }
+    v.box(-B, 26, -B, B - 1, 26, B - 1, 'W'); v.walls(-B, 27, -B, B - 1, 27, B - 1, 'W');
+    v.paint((x, y, z, c) => (y === 27 && c === 'W' && (x + z) % 2 === 0) ? null : c);
+    v.disc(0, 0, 6.5, 27, 30, 'W', 1.3);
+    v.ball(0, 37, 0, 10.5, 'W', 1.4, 31);
+    v.box(-1, 45, -1, 0, 48, 0, 'Y'); v.box(0, 49, 0, 0, 50, 0, 'Y');
+    for (const [cx, cz] of [[-9, -9], [9, -9], [-9, 9], [9, 9]]) { v.disc(cx, cz, 2.6, 27, 30, 'W', 1.2); v.ball(cx, 32, cz, 3.4, 'W', 1.2, 31); v.box(Math.floor(cx), 34, Math.floor(cz), Math.floor(cx), 35, Math.floor(cz), 'Y'); }
+    for (const [cx, cz] of [[-23, -23], [23, -23], [-23, 23], [23, 23]]) {
+      v.disc(cx, cz, 2.1, 4, 40, 'W', 1.2);
+      for (const y of [14, 26, 38]) v.disc(cx, cz, 3.0, y, y, 'T', 1.3);
+      v.disc(cx, cz, 2.4, 41, 42, 'W'); v.ball(cx, 43, cz, 2.5, 'W', 0, 43); v.set(Math.floor(cx), 46, Math.floor(cz), 'Y');
+    }
+    v.box(-2, 0, 26, 1, 0, 60, 'S'); v.box(-4, 0, 26, -3, 0, 60, 'L'); v.box(2, 0, 26, 3, 0, 60, 'L');
+    for (let z = 28; z <= 58; z += 5) for (const x of [-7, 6]) { v.box(x, 0, z, x, 1, z, 'N'); v.ball(x + .5, 3, z + .5, 1.8, 'DG'); }
+  } },
+  { id: 'lotte', name: '롯데월드타워', tier: 8, plate: 'L', build(v) {
+    const TOP = 190;
+    for (let y = 0; y <= TOP; y++) {
+      const t = y / TOP, h = 15.5 - 10.5 * Math.pow(t, 1.35), rc = 2.4 + 2 * (1 - t);
+      for (let x = -17; x <= 16; x++) for (let z = -17; z <= 16; z++) {
+        const inside = (px, pz) => { const ax = Math.abs(px), az = Math.abs(pz); if (ax > h || az > h) return false; const dx = ax - (h - rc), dz = az - (h - rc); return !(dx > 0 && dz > 0 && Math.hypot(dx, dz) > rc); };
+        const px = x + .5, pz = z + .5;
+        if (!inside(px, pz)) continue;
+        if (inside(px + 1, pz) && inside(px - 1, pz) && inside(px, pz + 1) && inside(px, pz - 1) && y % 12 !== 0) continue;
+        const seam = (Math.abs(px) < .6 || Math.abs(pz) < .6);
+        v.set(x, y, z, y % 12 === 0 ? 'L' : seam ? 'W' : 'S');
+      }
+    }
+    for (let y = TOP + 1; y <= TOP + 26; y++) {
+      const h = Math.max(1, 5 - (y - TOP) * .17);
+      for (const s of [-1, 1]) { const e = Math.round(s * h) - (s > 0 ? 1 : 0); v.box(e, y, -Math.round(h), e, y, Math.round(h) - 1, (y % 3) ? 'L' : 'W'); v.box(-Math.round(h), y, e, Math.round(h) - 1, y, e, (y % 3) ? 'L' : 'W'); }
+    }
+    v.walls(-24, 0, -24, 23, 5, 23, 'W'); v.box(-24, 6, -24, 23, 6, 23, 'L'); v.box(-16, 6, -16, 15, 6, 15, null);
+    v.paint((x, y, z, c) => (y >= 2 && y <= 4 && c === 'W' && (x + z) % 3 === 0) ? 'S' : c);
+  } },
+  { id: 'burj', name: '부르즈 할리파', tier: 8, plate: 'T', build(v) {
+    const TOP = 245, wings = [Math.PI / 2, Math.PI / 2 + 2.094, Math.PI / 2 + 4.189];
+    for (let y = 0; y <= TOP; y++) {
+      const tier = Math.floor(y / 14);
+      const L = wings.map((_, i) => Math.max(0, 24 - 2.2 * Math.floor((tier + 3 - i) / 3)));
+      const hw = 3.6 - 1.4 * (y / TOP), rc = 5.5 - 2.6 * (y / TOP);
+      const inside = (px, pz) => {
+        if (Math.hypot(px, pz) <= rc) return true;
+        for (let i = 0; i < 3; i++) {
+          const ux = Math.cos(wings[i]), uz = Math.sin(wings[i]), t = px * ux + pz * uz, n = Math.abs(-px * uz + pz * ux);
+          if (t >= 0 && t <= L[i] && n <= hw) return true;
+          if (Math.hypot(px - ux * L[i], pz - uz * L[i]) <= hw) return true;
+        }
+        return false;
+      };
+      const R = 27;
+      for (let x = -R; x <= R; x++) for (let z = -R; z <= R; z++) {
+        const px = x + .5, pz = z + .5;
+        if (!inside(px, pz)) continue;
+        const slab = y % 20 === 0;
+        if (!slab && inside(px + 1, pz) && inside(px - 1, pz) && inside(px, pz + 1) && inside(px, pz - 1)) continue;
+        v.set(x, y, z, slab ? 'L' : (y % 4 === 0 ? 'L' : 'S'));
+      }
+    }
+    for (let y = TOP + 1; y <= TOP + 46; y++) { const r = Math.max(.7, 2.6 - (y - TOP) * .045); v.disc(0, 0, r, y, y, y % 5 ? 'L' : 'W', r > 1.6 ? 1.2 : 0); }
+    v.box(-1, TOP + 47, -1, 0, TOP + 52, 0, 'L');
+    v.walls(-34, 0, -34, 33, 2, 33, 'W'); v.box(-34, 3, -34, 33, 3, 33, 'S'); v.box(-30, 3, -30, 29, 3, 29, null);
+    v.disc(22, 22, 8, 0, 0, 'S'); v.disc(-22, 22, 8, 0, 0, 'S');
+  } },
 ];
 
-export const MODELS = DEFS.map(d => {
+// 큰 작품(1만 개)도 있어서, 블록 목록은 처음 쓸 때 만든다. 개수만 필요한 첫 화면은 n·ns로 미리 셈해 둔다.
+function realize(m, d) {
   const v = new Vox(); d.build(v);
   const { bricks, W, D, top } = brickify(v, d.technic);
   const K = stepSize(bricks.length);
-  const A = makeSteps(bricks, W, D, K), B = makeSteps(bricks, W, D, Math.min(16, K * 2 + 2));
-  return { id: d.id, name: d.name, tier: d.tier, plate: d.plate || 'G', technic: !!d.technic, bricks, steps: A.steps, stepOf: A.stepOf, stepsM: B.steps, stepOfM: B.stepOf, W, D, top };
+  const A = makeSteps(bricks, W, D, K), B = makeSteps(bricks, W, D, Math.min(K > 8 ? 24 : 16, K * 2 + 2));
+  Object.assign(m, { _r: { bricks, steps: A.steps, stepOf: A.stepOf, stepsM: B.steps, stepOfM: B.stepOf, W, D, top } });
+}
+export const MODELS = DEFS.map(d => {
+  const m = { id: d.id, name: d.name, tier: d.tier, plate: d.plate || 'G', technic: !!d.technic, _r: null };
+  for (const k of ['bricks', 'steps', 'stepOf', 'stepsM', 'stepOfM', 'W', 'D', 'top'])
+    Object.defineProperty(m, k, { get() { if (!m._r) realize(m, d); return m._r[k]; } });
+  Object.defineProperty(m, 'ready', { get() { return !!m._r; } });
+  return m;
 });
+export const MODELS_VER = 3;
 
-export const TIERS = { 1: '첫 블록', 2: '꼬마 건축가', 3: '블록 장인', 4: '마스터 빌더', 5: '테크닉 공학자', 6: '전설의 대작' };
+export const TIERS = { 1: '첫 블록', 2: '꼬마 건축가', 3: '블록 장인', 4: '마스터 빌더', 5: '테크닉 공학자', 6: '전설의 대작', 7: '테크닉 마스터', 8: '세계 랜드마크' };
 
-export function partKey(b) { return (b.t ? 'T' : '') + Math.min(b.w, b.d) + 'x' + Math.max(b.w, b.d) + '_' + b.c; }
-export function parsePart(k) {
-  const [sz, c] = k.split('_'); const t = sz[0] === 'T'; const [a, b] = sz.replace('T', '').split('x').map(Number);
-  return { t, a, b, c, label: t ? `빔 ${b}칸` : `${a}×${b}` };
+export function partKey(b) { return (b.k || (b.t ? 'T' : '')) + Math.min(b.w, b.d) + 'x' + Math.max(b.w, b.d) + '_' + b.c; }
+export function parsePart(key) {
+  const [sz, c] = key.split('_'); const mm = sz.match(/^([A-Za-z]*)(\d+)x(\d+)$/);
+  const pre = mm[1], a = +mm[2], b = +mm[3];
+  const k = pre && pre !== 'T' ? pre : null, t = !!pre;
+  return { t, k, a, b, c, label: k ? KINDS[k].label(a, b) : t ? `빔 ${b}칸` : `${a}×${b}` };
 }
