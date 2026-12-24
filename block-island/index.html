@@ -94,7 +94,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 .wk{min-height:52px;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:4px}
 .wk0{box-shadow:none;opacity:.8}.wk em{font-style:normal;font-size:13px;color:var(--soft)}.wk.ok{background:#ffd84d}.wlg{font-size:15px;display:flex;align-items:center;gap:5px}.wlg i{width:18px;height:14px;border-radius:4px;background:#ffc400;border:2px solid #1b1f2e}.wk.ok em{color:#b07a00}
 .wxload{text-align:center;padding:40px 0;color:var(--soft)}
-.wcan{cursor:pointer}.wmb{position:relative}.wzc{position:absolute;left:8px;top:8px;display:flex;gap:6px;align-items:center}.wzc button{width:46px;height:46px;font-size:24px;font-family:"Black Han Sans";box-shadow:0 3px 0 var(--line)}.wzc .wzall{width:auto;padding:0 10px;font-size:16px;font-family:Jua}#wzl{font-family:"Black Han Sans";font-size:16px;background:rgba(255,255,255,.8);border-radius:8px;padding:0 6px}.wst{color:#b07a00}
+.wcan{cursor:pointer}.wpick path{stroke:#ff3b30;stroke-width:4}.wpick{filter:drop-shadow(0 0 6px #ffd23f)}.wmb{position:relative}.wzc{position:absolute;left:8px;top:8px;display:flex;gap:6px;align-items:center}.wzc button{width:46px;height:46px;font-size:24px;font-family:"Black Han Sans";box-shadow:0 3px 0 var(--line)}.wzc .wzall{width:auto;padding:0 10px;font-size:16px;font-family:Jua}#wzl{font-family:"Black Han Sans";font-size:16px;background:rgba(255,255,255,.8);border-radius:8px;padding:0 6px}.wst{color:#b07a00}
 #wexp .ectl button[disabled]{opacity:.45}
 #wexp .fb{text-align:center;min-height:30px}
 .wmb svg{max-height:78vh;touch-action:none;-webkit-user-select:none;user-select:none}
@@ -2042,6 +2042,7 @@ async function wLoad(key){
   const D=WCACHE[id];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;D.p.forEach(c=>{x0=Math.min(x0,c.b[0]);y0=Math.min(y0,c.b[1]);x1=Math.max(x1,c.b[2]);y1=Math.max(y1,c.b[3])});const pad=Math.max(x1-x0,y1-y0)*.03;return {items:D.p.map(p=>({...p})),ctx:[],view:[x0-pad,y0-pad,x1-x0+2*pad,y1-y0+2*pad]}}
 let X=null,xd=null;
 async function wOpen(key){
+  wReset();
   show('wexp');$('wxt').textContent=wTitle(key);$('wxst').innerHTML='<p class="wxload">지도를 펼치는 중…</p>';$('wxo').innerHTML='';$('wxfb').innerHTML='';
   if(key==='N:KOR-'||/^N:KOR-/.test(key))try{if(!WCACHE.KOR){const r=await fetch('map/KOR.json');WCACHE.KOR=await r.json()}}catch(e){}
   let M;try{M=await wLoad(key)}catch(e){$('wxst').innerHTML='<p class="wxload">지도를 불러오지 못했어요. 인터넷을 켜고 다시 열어 봐요</p>';return}
@@ -2053,7 +2054,7 @@ async function wOpen(key){
   $('wxt').textContent=(key==='W'?'':'')+wTitle(key);
   wRefill();wLayout();wDraw();
   const n=pcs.filter(p=>!p.fixed).length,m=pcs.filter(p=>!p.fixed&&p.pl).length;
-  mxMsg(m>=n?`${wTitle(key)} 지도는 다 채웠어요! 아래에서 더 들어가 보거나 '다시 하기'로 연습해요`:m?`${n}곳 중 ${m}곳을 채웠어요. 이어서 해 봐요!`:`경계선이 없어요! 조각 모양과 이웃을 보고 회색 땅 어디에 들어갈지 찾아 끌어다 놓아요. 지도를 누르면 그 안으로 들어갈 수 있어요`)}
+  mxMsg(m>=n?`${wTitle(key)} 지도는 다 채웠어요! 아래에서 더 들어가 보거나 '다시 하기'로 연습해요`:m?`${n}곳 중 ${m}곳을 채웠어요. 이어서 해 봐요!`:`경계선이 없어요! 조각 모양과 이웃을 보고 회색 땅 어디에 들어갈지 찾아 끌어다 놓아요. 끌기가 어려우면 조각을 톡 누르고 지도에서 자리를 톡 눌러도 돼요`)}
 function mxMsg(t,cls=''){$('wxfb').className='fb '+cls;$('wxfb').innerHTML=`<p>${t}</p>`}
 function wRefill(){const left=X.pcs.map((p,i)=>i).filter(i=>!X.pcs[i].pl&&!X.tray.includes(i));X.tray=X.tray.filter(i=>!X.pcs[i].pl);
   left.sort((a,b)=>X.pcs[b].c.a-X.pcs[a].c.a);
@@ -2070,7 +2071,7 @@ function wLayout(){const [vx,vy,vw,vh]=X.view,land=innerWidth>innerHeight*1.1,ga
 const wTol=c=>{const vw=X.view[2];return Math.min(vw*.06,Math.max(vw*.018,.4*Math.min(c.b[2]-c.b[0],c.b[3]-c.b[1])))};
 function wTf(p){if(p.pl)return [0,0,1];const s=p.s,c=p.c,hh=Math.max(p.h*s,X.fs*1.2);return [p.tx+(p.sw-p.w*s)/2-c.b[0]*s,p.ty+(hh-p.h*s)/2-c.b[1]*s,s]}
 function wPiece(p,i){const [ox,oy,s]=wTf(p),c=p.c,pad=X.fs*.6/s,hw=Math.max(p.w+2*pad,X.fs*3/s),hh=Math.max(p.h+2*pad,X.fs*2.6/s),hx=(c.b[0]+c.b[2]-hw)/2,hy=(c.b[1]+c.b[3]-hh)/2;
-  return `<g class="wpc" data-p="${i}" transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(${s.toFixed(4)})"><rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent"/><path d="${c.d}" fill="${p.col}" stroke="#1b1f2e" stroke-width="1.6" vector-effect="non-scaling-stroke" fill-rule="evenodd" stroke-linejoin="round"/><text class="wlb" x="${(c.b[0]+c.b[2])/2}" y="${Math.max(c.b[3],hy+hh-pad)+X.fs*1.15/s}" font-size="${X.fs/s}">${c.f?wFlag(c.f)+' ':''}${c.n}</text></g>`}
+  return `<g class="wpc${X.pick===i?' wpick':''}" data-p="${i}" transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(${s.toFixed(4)})"><rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent"/><path d="${c.d}" fill="${p.col}" stroke="#1b1f2e" stroke-width="1.6" vector-effect="non-scaling-stroke" fill-rule="evenodd" stroke-linejoin="round"/><text class="wlb" x="${(c.b[0]+c.b[2])/2}" y="${Math.max(c.b[3],hy+hh-pad)+X.fs*1.15/s}" font-size="${X.fs/s}">${c.f?wFlag(c.f)+' ':''}${c.n}</text></g>`}
 // 지도 확대: 지도 좌표 P → SVG 좌표 z·P + (tx,ty)
 const wZ=()=>X.zm||(X.zm={z:1,tx:0,ty:0});
 function wClamp(){const m=wZ(),[vx,vy,vw,vh]=X.view;m.z=Math.max(1,Math.min(10,m.z));
@@ -2107,24 +2108,27 @@ $('wxo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 function wTapSlot(i){const p=X.pcs[i];if(p.ch){wOpen(p.ch);return}if(!p.pl&&!p.fixed)mxMsg('여기는 아직 빈칸이에요. 조각 중에서 맞는 걸 찾아 끌어 와요. 두 손가락으로 벌리면 지도가 커져요')}
 // 지도 위 손가락: 한 손가락 = 누르기/옮기기(확대했을 때), 두 손가락 = 확대·축소
 const wPt=new Map();let wPinch=null,wPan=null;
+// 손가락 기록 지우기: 새 터치가 시작될 때, 지도를 새로 열 때. (손을 뗀 신호를 못 받으면 끌기가 막히던 문제)
+function wReset(){wPt.clear();wPinch=null;wPan=null;if(xd){xd=null}}
 $('wxst').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b||!X)return;const m=wZ(),[vx,vy,vw,vh]=X.view,cx=vx+vw/2,cy=vy+vh/2;
   if(b.dataset.z==='all'){m.z=1;m.tx=0;m.ty=0}else wZoomAt(m.z*(b.dataset.z==='in'?1.6:1/1.6),cx,cy);wClamp();wDraw()});
 $('wxst').addEventListener('wheel',e=>{if(!X||!e.target.closest('svg'))return;e.preventDefault();const svg=$('wxst').querySelector('svg'),pt=svgPt(svg,e);wZoomAt(wZ().z*(e.deltaY<0?1.2:1/1.2),pt.x,pt.y);wApplyZ()},{passive:false});
 $('wxst').addEventListener('pointerdown',e=>{if(!X)return;const g=e.target.closest('.wpc');
+  if(e.isPrimary||e.pointerType==='mouse'){if(xd){wReset();wDraw();return}if(wPt.size)wReset()}else{const now=Date.now();for(const [id,q] of wPt)if(now-(q.t||0)>2500)wPt.delete(id)}
   if(!g){const svg=e.target.closest('svg');if(!svg||xd)return;e.preventDefault();const pt=svgPt(svg,e),[vx,vy,vw,vh]=X.view;
     if(pt.x<vx||pt.x>vx+vw||pt.y<vy||pt.y>vy+vh)return;
-    wPt.set(e.pointerId,{x:pt.x,y:pt.y,cx:e.clientX,cy:e.clientY});try{svg.setPointerCapture(e.pointerId)}catch(_){}
+    wPt.set(e.pointerId,{x:pt.x,y:pt.y,cx:e.clientX,cy:e.clientY,t:Date.now()});try{svg.setPointerCapture(e.pointerId)}catch(_){}
     if(wPt.size===2){const [a,b]=[...wPt.values()],m=wZ();wPinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,z:m.z,tx:m.tx,ty:m.ty};wPan=null}
     else if(wPt.size===1){const sl=e.target.closest('[data-s]');wPan={sx:pt.x,sy:pt.y,cx:e.clientX,cy:e.clientY,tx:wZ().tx,ty:wZ().ty,tap:sl?+sl.dataset.s:null,moved:false,svg}}
     return}
-  if(wPt.size)return;
+  if(wPinch)return;wPt.clear();wPan=null;
   e.preventDefault();const svg=g.ownerSVGElement,i=+g.dataset.p,p=X.pcs[i],pt=svgPt(svg,e),[ox,oy,s]=wTf(p),z=wZ().z;
   xd={i,g,svg,lx:(pt.x-ox)/s,ly:(pt.y-oy)/s,sx:pt.x,sy:pt.y,moved:false,z};X.sel=i;g.parentNode.appendChild(g);
   const t=g.querySelector('.wlb');if(t){t.setAttribute('font-size',X.fs/z);t.setAttribute('y',p.c.b[3]+X.fs*1.15/z)}
   g.setAttribute('transform',`translate(${pt.x-xd.lx*z} ${pt.y-xd.ly*z}) scale(${z})`);g.classList.add('dragging');tone([620],.05,.05,.06);
   try{svg.setPointerCapture(e.pointerId)}catch(_){}});
 $('wxst').addEventListener('pointermove',e=>{if(!X)return;
-  if(wPt.has(e.pointerId)){const svg=$('wxst').querySelector('svg');if(!svg)return;const pt=svgPt(svg,e),q=wPt.get(e.pointerId);q.x=pt.x;q.y=pt.y;
+  if(wPt.has(e.pointerId)){const svg=$('wxst').querySelector('svg');if(!svg)return;const pt=svgPt(svg,e),q=wPt.get(e.pointerId);q.x=pt.x;q.y=pt.y;q.t=Date.now();
     const m=wZ();
     if(wPinch&&wPt.size>=2){const [a,b]=[...wPt.values()],d=Math.hypot(a.x-b.x,a.y-b.y)||1,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,P=wPinch,z=Math.max(1,Math.min(10,P.z*d/P.d));
       const px=(P.mx-P.tx)/P.z,py=(P.my-P.ty)/P.z;m.z=z;m.tx=mx-px*z;m.ty=my-py*z;wClamp();wApplyZ()}
@@ -2133,22 +2137,29 @@ $('wxst').addEventListener('pointermove',e=>{if(!X)return;
   if(!xd)return;const pt=svgPt(xd.svg,e);if(Math.hypot(pt.x-xd.sx,pt.y-xd.sy)>4)xd.moved=true;xd.g.setAttribute('transform',`translate(${pt.x-xd.lx*xd.z} ${pt.y-xd.ly*xd.z}) scale(${xd.z})`)});
 function wxEnd(e,cancel){if(!X)return;
   if(wPt.has(e.pointerId)){wPt.delete(e.pointerId);
-    if(wPinch){if(wPt.size<2){wPinch=null;wPan=null;wDraw()}return}
-    const P=wPan;wPan=null;if(P&&!cancel){if(!P.moved&&P.tap!=null)wTapSlot(P.tap);else if(P.moved&&wZ().z>1)wDraw()}return}
+    if(wPinch){if(!wPt.size){wPinch=null;wPan=null;wDraw()}return}
+    const P=wPan;wPan=null;if(P&&!cancel){if(!P.moved&&X.pick!=null&&!X.pcs[X.pick].pl){const k=X.pick;if(P.tap===k)wPlace(k);else if(P.tap!=null&&!X.pcs[P.tap].fixed&&!X.pcs[P.tap].pl){wMiss(k)}else if(P.tap!=null)mxMsg(`그곳은 이미 채운 곳이에요. <b>${X.pcs[k].c.n}</b> 자리는 회색 땅에 있어요`);else mxMsg(`바다를 눌렀어요. <b>${X.pcs[k].c.n}</b> 자리를 땅에서 찾아 톡 눌러요`)}else if(!P.moved&&P.tap!=null)wTapSlot(P.tap);else if(P.moved&&wZ().z>1)wDraw()}return}
   if(!xd)return;const d=xd;xd=null;
   if(cancel){wDraw();return}
   const p=X.pcs[d.i],c=p.c,m=wZ(),pt=svgPt(d.svg,e),z=d.z,dx=(pt.x-d.lx*z-m.tx)/z,dy=(pt.y-d.ly*z-m.ty)/z,dist=Math.hypot(dx,dy),tol=wTol(c),[vx,vy,vw,vh]=X.view;
   const onMap=pt.x>vx&&pt.x<vx+vw&&pt.y>vy&&pt.y<vy+vh;
-  if(dist<=tol){p.pl=true;if(X.hintP===d.i)X.hintP=null;const W=wmS();(W.p[X.key]||(W.p[X.key]=[])).push(c.i);
+  if(dist<=tol){wPlace(d.i);return}
+  if(!d.moved){X.pick=d.i;wDraw();tone([700],.05,.06,.07);mxMsg(`<b>${c.f?wFlag(c.f)+' ':''}${c.n}</b> 조각을 골랐어요. 끌어서 넣거나, 지도에서 들어갈 자리를 톡 눌러요`);return}
+  wDraw();if(!onMap)return;
+  if(dist<=tol*2.2){tone([300],.1,.12,.1);mxMsg(`거의 다 왔어요! <b>${c.n}</b> 모양을 보고 조금만 더 정확하게 놓아 봐요`);return}
+  wMiss(d.i)}
+function wPlace(i){const p=X.pcs[i],c=p.c;p.pl=true;X.pick=null;if(X.hintP===i)X.hintP=null;const W=wmS();(W.p[X.key]||(W.p[X.key]=[])).push(c.i);
     const g=!X.replay&&!p.peek&&!X.names&&!X.bad.has(c.i)?earn(1):0;save();tone([520,660,880],.06,.12,.13);
     wRefill();wLayout();wDraw();mxMsg(`<b>${c.f?wFlag(c.f)+' ':''}${c.n}</b> 딱 맞았어요!${g?` ${COIN_SVG}+${g}`:''}${p.ch?' · 지도에서 누르면 안으로 들어가요':''}`,'good');
-    if(X.pcs.every(q=>q.pl))wDone();return}
-  wDraw();if(!d.moved||!onMap)return;
-  if(dist<=tol*2.2){tone([300],.1,.12,.1);mxMsg(`거의 다 왔어요! <b>${c.n}</b> 모양을 보고 조금만 더 정확하게 놓아 봐요`);return}
+    if(X.pcs.every(q=>q.pl))wDone()}
+function wMiss(i){const c=X.pcs[i].c;
   X.hearts--;X.bad.add(c.i);tone([220,165],.14,.3,.14);wOpts();
   if(X.hearts<=0){mxMsg('하트를 다 썼어요. 채운 곳은 그대로 남아 있어요!','bad');const k=X.key;modal({av:avatar(S.lv,{island:1}),h:'잠깐 쉬어 가요',t:'하트를 다 썼어요',d:'채운 곳은 저장했어요. 다시 들어오면 하트가 3개로 채워져요',b1:'다시 도전!',f1:()=>wOpen(k)});return}
   mxMsg(`그곳은 <b>${c.n}</b> 자리가 아니에요. 모양과 이웃을 잘 보세요 · 하트 ${X.hearts}개 남았어요`,'bad')}
-$('wxst').addEventListener('pointerup',e=>wxEnd(e,false));$('wxst').addEventListener('pointercancel',e=>wxEnd(e,true));
+$('wxst').addEventListener('pointerup',e=>{e.__w=1;wxEnd(e,false)});$('wxst').addEventListener('pointercancel',e=>{e.__w=1;wxEnd(e,true)});
+// 그림이 바뀌는 사이에 손을 떼면 신호가 위 상자까지 오지 않을 수 있어서, 창 전체에서도 받아요
+addEventListener('pointerup',e=>{if(!e.__w&&X&&(xd||wPt.has(e.pointerId)))wxEnd(e,false)});
+addEventListener('pointercancel',e=>{if(!e.__w&&X&&(xd||wPt.has(e.pointerId)))wxEnd(e,true)});
 function wDone(){const W=wmS(),k=X.key,first=!W.c[k],n=X.pcs.filter(p=>!p.fixed).length;W.c[k]=1;
   const bonus=first?3+Math.floor(n/2):Math.min(3,Math.floor(n/3)),g=earn(bonus);award();save();burst();tone([523,659,784,1047,1319],.1,.22,.2);
   const par=wParent(k);
