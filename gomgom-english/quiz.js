@@ -145,6 +145,7 @@ acts.gram=gid=>go((async()=>{const id=begin(),g=GRAMMAR.find(x=>x.id===gid);let 
 
 /* 단어 화면 */
 function words(){
+  warm('benny','w'+vlv());
   const d=dueW().length,o=other(),mine=S.pts[wk0()]||0,his=o.set?(o.pts||{})[wk0()]||0:0,mx=Math.max(mine,his,1),l=vlv(),lw=VOCAB.filter(x=>x.l===l),ld=lw.filter(x=>(S.v[x.w]||{}).b>=2).length,mk=known().length;
   const star=(m,n)=>'★'.repeat(m||0)+'☆'.repeat(n-(m||0));
   shell(`<header class="wtop"><div class="pal">${charSVG(S.adult?'luna':'rex')}</div><div class="card"><p>${S.vl?`단어 ${l}단계 · ${LVNAME[l-1]}`:'먼저 내 단계를 찾아볼까요?'}</p><h1>말하는 단어장</h1>${S.vl?`<div class="prog"><i style="width:${ld/lw.length*100}%"></i></div><p class="sub">이 단계 ${ld}/${lw.length} · 지금까지 만난 낱말 ${mk}개</p>`:''}
