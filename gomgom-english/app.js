@@ -1,9 +1,13 @@
 /* 곰곰 영어전화: 화면과 흐름 */
-const KEY='gomgom-english-v1',$=s=>document.querySelector(s),app=$('#app'),over=$('#over');
+const KEYS={kid:'gomgom-english-v1',dad:'gomgom-english-dad-v1'},$=s=>document.querySelector(s),app=$('#app'),over=$('#over');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fresh=()=>({v:1,set:false,name:'',partner:'아빠',level:1,auto:true,days:[1,3,5],time:'19:30',voice:'',cam:true,facts:{},done:{},prac:{},deck:{},log:{},calls:[],rates:[],stories:[],plays:{},words:0});
-let S=fresh();try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fresh=()=>({ver:2,set:false,name:'',partner:'아빠',level:1,auto:true,days:[1,3,5],time:'19:30',voice:'',cam:true,facts:{},done:{},prac:{},deck:{},log:{},calls:[],rates:[],stories:[],plays:{},words:0,adult:false,mem:[],v:{},vl:0,packs:[],pts:{},xp:0,gem:0,own:[],wear:{},mon:{},best:0,pat:{},gr:{},chest:''});
+/* 아이와 아빠의 기록은 따로 저장한다 */
+let who='kid',S;try{who=localStorage.getItem('gomgom-english-who')==='dad'?'dad':'kid'}catch(e){}
+function loadS(){S=fresh();if(who==='dad')Object.assign(S,{adult:true,partner:'아들',level:2,days:[2,4],time:'21:30'});try{const o=JSON.parse(localStorage.getItem(KEYS[who])||'{}');/* 첫 판에서는 v가 판 번호였다 */if(typeof o.v!=='object')delete o.v;S={...S,...o}}catch(e){}}
+loadS();
+const setWho=w=>{who=w;try{localStorage.setItem('gomgom-english-who',w)}catch(e){}loadS()};
+const save=()=>{try{localStorage.setItem(KEYS[who],JSON.stringify(S))}catch(e){}};
 const dkey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const DN='일월화수목금토',rnd=a=>a[Math.random()*a.length|0],byId=id=>CALLS.find(c=>c.id===id),wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -27,26 +31,26 @@ function addDeck(keys){keys.forEach(([en,ko])=>{if(!S.deck[en])S.deck[en]={ko,bo
 
 /* 화면 */
 let tab='home',run=0,inCall=false,together=false;
-function shell(html,cls=''){app.className=cls;app.innerHTML=html+`<nav>${[['home','video','통화'],['duo','two','같이하기'],['review','cards','복습'],['me','star','내 기록']].map(([k,i,t])=>`<button data-a="tab|${k}" ${k===tab?'aria-current="page"':''}>${ic(i)}<span>${t}</span>${k==='review'&&dueCards().length?`<i>${dueCards().length}</i>`:''}</button>`).join('')}</nav>`;scrollTo(0,0)}
+function shell(html,cls=''){app.className=cls;app.innerHTML=html+`<nav>${[['home','video','통화'],['words','cards','단어'],['duo','two','같이하기'],['me','star','내 기록']].map(([k,i,t])=>`<button data-a="tab|${k}" ${k===tab?'aria-current="page"':''}>${ic(i)}<span>${t}</span>${k==='words'&&dueW().length?`<i>${dueW().length}</i>`:''}</button>`).join('')}</nav>`;scrollTo(0,0)}
 acts.tab=k=>{tab=k;render()};
-function render(){({home,duo,review,me})[tab]()}
+function render(){({home,words,duo,review,me})[tab]()}
 function home(){
   const c=nextCall(),p=PALS[c.pal],n=nextDate(),wk=weekDays(),st=weekStreak(),t=dkey();
-  const when=S.log[t]?'오늘 통화 끝! 정말 잘했어요':n?n.i===0?(n.late?`${josa(p.ko,'이','가')} 기다리고 있어요`:`오늘 ${S.time}에 통화 약속이 있어요`):`다음 약속은 ${DN[n.d.getDay()]}요일 ${S.time}`:'언제든 전화해요';
+  const when=S.log[t]?'오늘 공부했네요! 정말 잘했어요':n?n.i===0?(n.late?`${josa(p.ko,'이','가')} 기다리고 있어요`:`오늘 ${S.time}에 통화 약속이 있어요`):`다음 약속은 ${DN[n.d.getDay()]}요일 ${S.time}`:'언제든 전화해요';
   shell(`<header class="hero">${bgSVG(c.pal)}<div class="pal">${charSVG(c.pal)}</div>
-   <button class="gear" id="gear" aria-label="부모님 메뉴 (길게 누르기)">${ic('gear')}</button>
+   <button class="whob" data-a="who">${ic('two')}<span>${esc(S.name||(S.adult?'아빠':'아이'))}</span></button><button class="gem" data-a="shop" aria-label="꾸미기">💎 ${S.gem}</button><button class="gear" id="gear" aria-label="부모님 메뉴 (길게 누르기)">${ic('gear')}</button>
    <div class="card"><p>${when}</p><h1>${c.i} ${c.t}</h1><p class="sub">${p.n} · ${p.job}</p>
    <div class="row"><button class="go" data-a="ring|${c.id}|video">${ic('video')}화상통화</button><button class="go alt" data-a="ring|${c.id}|phone">${ic('phone')}전화</button></div>
    <button class="link" data-a="prac|${c.id}">통화 전에 2분 연습하기</button></div></header>
-   <section class="week"><div><b>이번 주 ${weekCount()}/${S.days.length}번</b><span>${st?`${st}주 연속으로 약속을 지켰어요`:'약속한 날에 통화하면 별이 켜져요'}</span></div><ol>${wk.map(d=>`<li class="${S.log[dkey(d)]?'on':''} ${dkey(d)===t?'today':''} ${S.days.includes(d.getDay())?'plan':''}">${ic('star')}<span>${DN[d.getDay()]}</span></li>`).join('')}</ol></section>
-   ${aiHome()}<main>${UNITS.map((u,i)=>`<section class="unit"><div class="uh"><svg class="face" viewBox="40 0 320 370">${ART[u.pal]}</svg><h2>${u.t}</h2><span>${u.c.filter(x=>S.done[x.id]).length}/${u.c.length}</span></div><div class="nodes">${u.c.map(x=>`<button data-a="topic|${x.id}" class="${S.done[x.id]?'done':''} ${x.id===c.id?'next':''}"><em>${x.i}</em><b>${x.t}</b><small>${S.done[x.id]?`${S.done[x.id].n}번 통화함`:x.id===c.id?'다음 통화':'새 통화'}</small></button>`).join('')}</div></section>`).join('')}</main>`);
+   <section class="week"><div><b>이번 주 ${weekCount()}/${S.days.length}번</b><span>${st?`${st}주 연속으로 약속을 지켰어요`:'공부한 날에 별이 켜져요'}</span></div><ol>${wk.map(d=>`<li class="${S.log[dkey(d)]?'on':''} ${dkey(d)===t?'today':''} ${S.days.includes(d.getDay())?'plan':''}">${ic('star')}<span>${DN[d.getDay()]}</span></li>`).join('')}</ol></section>
+   ${quests()}${aiHome()}<main>${UNITS.map((u,i)=>`<section class="unit"><div class="uh"><svg class="face" viewBox="40 0 320 370">${ART[u.pal]}</svg><h2>${u.t}</h2><span>${u.c.filter(x=>S.done[x.id]).length}/${u.c.length}</span></div><div class="nodes">${u.c.map(x=>`<button data-a="topic|${x.id}" class="${S.done[x.id]?'done':''} ${x.id===c.id?'next':''}"><em>${x.i}</em><b>${x.t}</b><small>${S.done[x.id]?`${S.done[x.id].n}번 통화함`:x.id===c.id?'다음 통화':'새 통화'}</small></button>`).join('')}</div></section>`).join('')}</main>`);
   hold($('#gear'),parent);
 }
 function hold(el,fn){let t;const off=()=>{clearTimeout(t);el.classList.remove('holding')};el.addEventListener('pointerdown',()=>{el.classList.add('holding');t=setTimeout(()=>{off();fn()},1500)});['pointerup','pointerleave','pointercancel'].forEach(k=>el.addEventListener(k,off));el.addEventListener('click',()=>toast('부모님 메뉴는 2초 동안 꾹 눌러요'));el.addEventListener('contextmenu',e=>e.preventDefault());el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.repeat)fn()})}
 function sheet(html){over.hidden=false;over.className='';over.innerHTML=`<div class="scrim" data-a="shut"></div><div class="sheet" role="dialog" aria-modal="true"><button class="x" data-a="shut" aria-label="닫기">${ic('close')}</button>${html}</div>`}
 acts.shut=()=>{over.hidden=true;over.innerHTML=''};
 acts.topic=id=>{const c=byId(id),p=PALS[c.pal];sheet(`<h2>${c.i} ${c.t}</h2><p>${p.n}(${p.ko})와 이런 말을 해요.</p><ul class="keys">${c.keys.map(([e,k])=>`<li><button data-a="speak|${esc(e)}|${c.pal}" aria-label="듣기">${ic('play')}</button><div><b lang="en">${esc(e)}</b><span>${k}</span></div></li>`).join('')}</ul>
- <label class="chk"><input type="checkbox" id="tog" ${together?'checked':''}><span><b>${esc(josa(S.partner,'과','와'))} 같이 통화하기</b><small>${esc(josa(S.partner,'이','가'))} 먼저 대답하면 듣고 따라 할 수 있어요</small></span></label>
+ <label class="chk" ${S.adult?'hidden':''}><input type="checkbox" id="tog" ${together?'checked':''}><span><b>${esc(josa(S.partner,'과','와'))} 같이 통화하기</b><small>${esc(josa(S.partner,'이','가'))} 먼저 대답하면 듣고 따라 할 수 있어요</small></span></label>
  <div class="row"><button class="go alt" data-a="prac|${id}">연습</button><button class="go" data-a="ring|${id}|video">${ic('video')}화상통화</button><button class="go alt" data-a="ring|${id}|phone">${ic('phone')}전화</button></div>`);$('#tog').onchange=e=>together=e.target.checked};
 acts.speak=(t,p)=>say(t,p);
 
@@ -54,7 +58,7 @@ acts.speak=(t,p)=>say(t,p);
 let ac,bell;
 function tone(f,at,d,v=.12){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(v,ac.currentTime+at);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+at+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+at);o.stop(ac.currentTime+at+d)}
 function sound(k){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}
-  if(k==='ring')[660,880,660,880].forEach((f,i)=>tone(f,i*.16,.2));if(k==='ok'){tone(784,0,.12);tone(1175,.1,.22)}if(k==='win')[523,659,784,1047].forEach((f,i)=>tone(f,i*.13,.35));if(k==='end'){tone(440,0,.2);tone(330,.2,.3)}}
+  if(k==='ring')[660,880,660,880].forEach((f,i)=>tone(f,i*.16,.2));if(k==='ok'){tone(784,0,.12);tone(1175,.1,.22)}if(k==='win')[523,659,784,1047].forEach((f,i)=>tone(f,i*.13,.35));if(k==='end'){tone(440,0,.2);tone(330,.2,.3)}if(k==='no'){tone(240,0,.18,.08)}if(k==='soft'){tone(660,0,.18)}if(k==='hit'){tone(180,0,.12,.2);tone(990,.05,.15)}}
 const ringOff=()=>{clearInterval(bell);bell=0};
 acts.ring=(id,mode)=>{hush();run++;const c=byId(id),p=PALS[c.pal];inCall=true;sound('ring');bell=setInterval(()=>sound('ring'),2200);
   app.className='call ring';over.hidden=true;app.innerHTML=`${bgSVG(c.pal)}<div class="stage">${charSVG(c.pal)}</div><div class="who"><h1>${p.n}</h1><p>${mode==='phone'?'전화가 왔어요':'화상통화가 왔어요'}</p><p>${c.i} ${c.t}</p></div><div class="bar"><button class="round no" data-a="hang" aria-label="나중에">${ic('close')}<span>나중에</span></button><button class="round yes" data-a="answer|${id}|${mode}" aria-label="받기">${ic(mode==='phone'?'phone':'video')}<span>받기</span></button></div>`;
@@ -97,7 +101,7 @@ const status=t=>{const e=$('#status');if(e)e.textContent=t};
 const live=t=>{const e=$('#live');if(e){e.textContent=t;e.hidden=!t}};
 const caption=(en,ko)=>{const e=$('#cap');if(e)e.innerHTML=`<b lang="en">${esc(en)}</b>${ko&&S.level<3?`<span>${esc(ko)}</span>`:''}`};
 let cards=[];
-function showCards(on){const e=$('#cards');if(!e)return;e.hidden=!on;e.innerHTML=on?cards.map((c,i)=>`<button data-a="tapCard|${i}"><em>${c.e}</em><b lang="en">${esc(c.t)}</b><span>${esc(c.ko)}</span></button>`).join(''):''}
+function showCards(on){const e=$('#cards');if(!e)return;e.hidden=!on;e.innerHTML=on?cards.map((c,i)=>`<button data-a="tapCard|${i}">${c.e?`<em>${c.e}</em>`:''}<b lang="en">${esc(c.t)}</b>${c.ko?`<span>${esc(c.ko)}</span>`:''}</button>`).join(''):''}
 function makeCards(t){
   if(t.s==='yn')cards=[{e:'👍',t:t.m[0],ko:'응',say:t.m[0],v:['yes']},{e:'👎',t:t.m[1],ko:'아니',say:t.m[1],v:['no']}];
   else if(SETS[t.s]){const main=SETS[t.s].filter(w=>t.e.toLowerCase().includes(strip(w.x).split(' ').pop().toLowerCase())).slice(0,2),rest=shuffle(SETS[t.s].filter(w=>!main.includes(w)));cards=[...main,...rest].slice(0,4).map(w=>({e:w.e,t:strip(w.x),ko:w.ko,say:fill(t.m,w),w,v:[w.x]}))}
@@ -184,7 +188,7 @@ function levelCheck(rate){
   if(S.rates.length===2){if(S.rates.every(r=>r>=.8)&&S.level<3){S.level++;S.rates=[];return `실력이 쑥 올라서 ${S.level}단계가 됐어요!`}if(S.rates.every(r=>r<.35)&&S.level>1){S.level--;S.rates=[]}}return ''}
 function finish(c,mode,rec,ms,duoOn){
   camOff();clearInterval(clock);const isNew=!S.done[c.id],q=rec.filter(r=>r.q),rate=q.filter(r=>r.first&&!r.soft).length/Math.max(1,q.length);
-  S.done[c.id]={n:(S.done[c.id]?.n||0)+1,at:Date.now()};addDeck(c.keys);mark('call');
+  S.done[c.id]={n:(S.done[c.id]?.n||0)+1,at:Date.now()};addDeck(c.keys);mark('call');points(30);gems(10);
   const up=c.ai?'':levelCheck(rate);S.calls.unshift({d:dkey(),id:c.id,t:c.t,mode,duo:duoOn,sec:ms/1000|0,rate,rec:rec.map(r=>({q:r.q,said:r.said,m:r.m,first:r.first}))});S.calls=S.calls.slice(0,40);save();sound('win');
   const said=rec.filter(r=>r.said);
   app.className='result';app.innerHTML=`<div class="top"><div class="pal">${charSVG(c.pal)}</div><div><h1>통화 끝! 잘했어요</h1><p>${c.ai?'AI 친구와 자유롭게 이야기했어요':isNew?`새 스티커를 받았어요`:'또 통화해 줘서 고마워요'}</p><div class="stick">${c.i}</div></div></div>
@@ -235,7 +239,7 @@ acts.rev=async()=>{const id=begin(),l=shuffle(dueCards()).slice(0,8);let good=0;
 
 /* 같이하기 */
 function duo(){shell(`<header class="plain"><h1>${esc(josa(S.partner,'과','와'))} 같이하기</h1><p>역할을 나눠 맡고 번갈아 말해요. 빈칸은 마음대로 골라요.</p></header><main><div class="plays">${PLAYS.map(p=>`<button data-a="play|${p.id}"><em>${p.i}</em><b>${p.t}</b><small>${p.roles.join(' · ')}${S.plays[p.id]?` · ${S.plays[p.id]}번 함`:''}</small></button>`).join('')}</div>
- <section class="tri"><h2>셋이 함께 통화하기</h2><p>${esc(josa(S.partner,'이','가'))} 먼저 대답하고, 아이가 이어서 대답해요.</p><div class="nodes">${CALLS.filter(c=>c.id!=='story').slice(0,6).map(c=>`<button data-a="tri|${c.id}"><em>${c.i}</em><b>${c.t}</b><small>${PALS[c.pal].ko}</small></button>`).join('')}</div></section></main>`)}
+ <section class="tri" ${S.adult?'hidden':''}><h2>셋이 함께 통화하기</h2><p>${esc(josa(S.partner,'이','가'))} 먼저 대답하고, 아이가 이어서 대답해요.</p><div class="nodes">${CALLS.filter(c=>c.id!=='story').slice(0,6).map(c=>`<button data-a="tri|${c.id}"><em>${c.i}</em><b>${c.t}</b><small>${PALS[c.pal].ko}</small></button>`).join('')}</div></section></main>`)}
 acts.tri=id=>{together=true;acts.ring(id,'video')};
 acts.play=id=>{const p=PLAYS.find(x=>x.id===id),me=S.name||'나';sheet(`<h2>${p.i} ${p.t}</h2><p>누가 어떤 역할을 할까요?</p><div class="roles">${[0,1].map(r=>`<button class="go ${r?'alt':''}" data-a="pgo|${id}|${r}"><span>${esc(me)} · ${p.roles[r]}</span><small>${esc(S.partner)} · ${p.roles[1-r]}</small></button>`).join('')}</div><p class="tip">부모님께: ${p.tip}</p>`)};
 acts.pgo=async(pid,meR)=>{const id=begin(),p=PLAYS.find(x=>x.id===pid);meR=+meR;
@@ -249,19 +253,21 @@ acts.opt2=(e,k)=>optR&&optR(e+'|'+k);
 
 /* 내 기록 */
 function me(){const m=[...Array(35)].map((_,i)=>{const w=weekDays()[6];return addDays(w,i-34)}),n=Object.values(S.done).reduce((a,d)=>a+d.n,0);
-  shell(`<header class="plain"><h1>${S.name?esc(S.name)+'의 ':''}기록</h1><div class="nums"><div><b>${n}번</b><span>통화</span></div><div><b>${S.words}</b><span>말한 영어 단어</span></div><div><b>${weekStreak()}주</b><span>연속 약속 지키기</span></div></div></header><main>
+  shell(`<header class="plain"><h1>${S.name?esc(S.name)+'의 ':''}기록</h1><div class="nums"><div><b>${n}번</b><span>통화</span></div><div><b>${S.words}</b><span>말한 영어 단어</span></div><div><b>${known().length}</b><span>만난 낱말</span></div><div><b>${weekStreak()}주</b><span>연속 약속 지키기</span></div></div></header><main>
   <section><h2>최근 5주</h2><div class="cal">${'월화수목금토일'.split('').map(d=>`<span>${d}</span>`).join('')}${m.map(d=>`<i class="${S.log[dkey(d)]?'on':''} ${dkey(d)===dkey()?'today':''} ${d>new Date()?'fut':''}">${d.getDate()}</i>`).join('')}</div></section>
   <section><h2>스티커 모음 ${Object.keys(S.done).length}/${CALLS.length}</h2><div class="album">${CALLS.map(c=>`<div class="${S.done[c.id]?'on':''}"><em>${S.done[c.id]?c.i:'?'}</em><span>${c.t}</span></div>`).join('')}</div></section>
+  <section><h2>몬스터 도감 ${Object.keys(S.mon).length}/24</h2><div class="album mons">${MNAME.map((n,i)=>`<div class="${S.mon[i]?'on':''}">${monSVG(i)}<span>${S.mon[i]?n:'?'}</span></div>`).join('')}</div></section>
   ${S.stories.length?`<section><h2>내가 만든 이야기</h2><ul class="keys">${S.stories.map(s=>`<li><button data-a="speak|${esc(s.t)}|luna" aria-label="듣기">${ic('play')}</button><div><b lang="en">${esc(s.t)}</b><span>${s.d}</span></div></li>`).join('')}</ul></section>`:''}</main>`)}
 
 /* 부모님 메뉴 */
 function calURL(){const n=nextDate();let d=n?n.d:new Date();if(n&&n.late)d=addDays(d,7),d.setHours(...S.time.split(':').map(Number));const f=x=>dkey(x).replace(/-/g,'')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00',by=S.days.map(x=>['SU','MO','TU','WE','TH','FR','SA'][x]).join(',');
   return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'곰곰 영어전화 시간',dates:f(d)+'/'+f(new Date(d.getTime()+15*6e4)),details:location.href.split(/[?#]/)[0],recur:'RRULE:FREQ=WEEKLY;BYDAY='+by,ctz:Intl.DateTimeFormat().resolvedOptions().timeZone})}
 const LV=[['처음이에요','글자와 뜻, 그림 카드를 모두 보여 줘요'],['낱말은 알아요','막힐 때만 카드를 보여 주고, 문장으로 말하게 도와요'],['문장으로 말해요','한국어 뜻 없이 묻고, 이유까지 이어서 물어요']];
-const form=()=>`<label>아이 영어 이름<input id="f-name" maxlength="14" autocomplete="off" placeholder="예: Leo" value="${esc(S.name)}"></label><label>같이하는 사람<input id="f-partner" maxlength="6" autocomplete="off" value="${esc(S.partner)}"></label>
- <fieldset><legend>지금 영어는?</legend>${LV.map((l,i)=>`<label class="chk"><input type="radio" name="lv" id="f-lv${i+1}" value="${i+1}" ${S.level===i+1?'checked':''}><span><b>${i+1}단계 · ${l[0]}</b><small>${l[1]}</small></span></label>`).join('')}</fieldset>
- <fieldset><legend>통화하는 요일</legend><div class="dow">${[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" id="f-d${d}" value="${d}" ${S.days.includes(d)?'checked':''}><span>${DN[d]}</span></label>`).join('')}</div></fieldset><label>통화 시간<input type="time" id="f-time" value="${S.time}"></label>`;
-function readForm(){S.name=$('#f-name').value.replace(/[^\p{L}\p{N} '-]/gu,'').trim();S.partner=$('#f-partner').value.trim()||'아빠';S.level=+$('input[name=lv]:checked').value;const d=[...document.querySelectorAll('.dow input:checked')].map(x=>+x.value);if(d.length)S.days=d;S.time=$('#f-time').value||'19:30';S.set=true;save()}
+const LVA=[['떠듬떠듬 말해요','쉬운 문장으로 천천히, 카드를 함께 보여 줘요'],['일상 대화는 해요','보통 속도로 묻고, 막힐 때만 카드를 보여 줘요'],['꽤 자유롭게 말해요','한국어 뜻 없이 깊이 있게 물어요']];
+const form=()=>`<label>${S.adult?'내 이름':'아이 영어 이름'}<input id="f-name" maxlength="14" autocomplete="off" placeholder="${S.adult?'예: Daniel':'예: Leo'}" value="${esc(S.name)}"></label><label>같이하는 사람<input id="f-partner" maxlength="6" autocomplete="off" value="${esc(S.partner)}"></label>
+ <fieldset><legend>지금 영어는?</legend>${(S.adult?LVA:LV).map((l,i)=>`<label class="chk"><input type="radio" name="lv" id="f-lv${i+1}" value="${i+1}" ${S.level===i+1?'checked':''}><span><b>${i+1}단계 · ${l[0]}</b><small>${l[1]}</small></span></label>`).join('')}</fieldset>
+ <fieldset><legend>공부하는 요일</legend><div class="dow">${[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" id="f-d${d}" value="${d}" ${S.days.includes(d)?'checked':''}><span>${DN[d]}</span></label>`).join('')}</div></fieldset><label>공부 시간<input type="time" id="f-time" value="${S.time}"></label>`;
+function readForm(){S.name=$('#f-name').value.replace(/[^\p{L}\p{N} '-]/gu,'').trim();S.partner=$('#f-partner').value.trim()||(S.adult?'아들':'아빠');S.level=+$('input[name=lv]:checked').value;const d=[...document.querySelectorAll('.dow input:checked')].map(x=>+x.value);if(d.length)S.days=d;S.time=$('#f-time').value||'19:30';S.set=true;save()}
 function parent(){
   const cs=S.calls.slice(0,8);sheet(`<h2>부모님 메뉴</h2><form id="pf" onsubmit="return false">${form()}
   <label class="chk"><input type="checkbox" id="f-auto" ${S.auto?'checked':''}><span><b>단계 자동 조절</b><small>두 번 연속 잘하면 올리고, 많이 막히면 내려요</small></span></label>
@@ -270,10 +276,10 @@ function parent(){
   <p class="tip">앱을 닫아 두면 스스로 전화를 걸 수 없어요. 캘린더에 약속을 넣으면 시간에 맞춰 태블릿이나 휴대전화가 알려 줘요. 요일이나 시간을 바꿨다면 저장한 뒤 넣어 주세요.</p>
   ${aiPanel()}<h3>최근 통화</h3>${cs.length?cs.map(c=>`<details><summary>${c.d} · ${esc(c.t||byId(c.id)?.t)} · ${c.mode==='phone'?'전화':'화상'} ${Math.max(1,Math.round(c.sec/60))}분${c.id==='ai'?'':` · 한 번에 대답 ${Math.round(c.rate*100)}%`}</summary>${c.coach?`<p class="tip"><b>AI 요약:</b> ${esc(c.coach)}</p>`:''}<ul>${c.rec.map(r=>`<li>${r.q?`<span lang="en">${esc(r.q)}</span><br>`:''}<b lang="en">${esc(r.said||'(카드로 답함)')}</b></li>`).join('')}</ul></details>`).join(''):'<p>아직 통화 기록이 없어요.</p>'}
   <h3>알아 두세요</h3><p class="tip">친구들은 실제 사람이 아니에요. 주제 통화는 정해진 대화로 움직이고, AI를 켜면 자유 통화와 못 알아들은 대답을 AI가 도와요. 카메라 화면은 이 기기에서만 보이고 저장되거나 전송되지 않아요. 아이 목소리는 글자로 바꾸려고 브라우저의 음성 인식 서비스(크롬은 구글)로 보내질 수 있어요. 통화 기록은 이 기기에만 저장돼요.</p>
-  <button class="link danger" data-a="wipe">모든 기록 지우기</button>`)}
+  <button class="link danger" data-a="wipe">지금 사용자 기록과 AI 키 지우기</button>`)}
 acts.psave=()=>{const lv=S.level;readForm();if(lv!==S.level)S.rates=[];S.auto=$('#f-auto').checked;S.voice=$('#f-voice').value;save();acts.shut();render();toast('저장했어요')};
-let wipeAt=0;acts.wipe=b=>{if(Date.now()-wipeAt<5000){S=fresh();save();A=aiFresh();cli=null;aiSave();acts.shut();render();start()}else{wipeAt=Date.now();b.textContent='정말 지울까요? 한 번 더 누르면 모두 지워져요'}};
-function start(){if(S.set)return;sheet(`<h2>곰곰 영어전화 준비하기</h2><p>부모님이 한 번만 정해 주세요. 나중에 바꿀 수 있어요.</p>${form()}<button class="go big" data-a="first">시작하기</button>`);$('.scrim').removeAttribute('data-a');$('.sheet .x').hidden=true}
+let wipeAt=0;acts.wipe=b=>{if(Date.now()-wipeAt<5000){const ad=S.adult;localStorage.removeItem(KEYS[who]);loadS();S.adult=ad;save();A=aiFresh();cli=null;aiSave();acts.shut();render();start()}else{wipeAt=Date.now();b.textContent='정말 지울까요? 한 번 더 누르면 지워져요'}};
+function start(){if(S.set)return;sheet(`<h2>곰곰 영어전화 준비하기</h2><p>${S.adult?'어른 수준의 내 기록을 따로 만들어요.':'부모님이 한 번만 정해 주세요.'} 나중에 바꿀 수 있어요.</p>${form()}<button class="go big" data-a="first">시작하기</button>`);$('.scrim').removeAttribute('data-a');$('.sheet .x').hidden=true}
 acts.first=()=>{readForm();acts.shut();render()};
 
 /* 약속 시간이 되면 앱이 열려 있을 때 전화가 온다 */
