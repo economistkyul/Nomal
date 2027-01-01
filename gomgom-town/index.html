@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 인기 운반형 타이쿤처럼 바쁘고 신나게, 숫자는 정직하게.
-   IDEA: 장난감 블록으로 만든 섬마을 — 밭에서 시작해 도시가 되고, 다음 시대로 넘어간다. 특산 도시(어촌·축산·공장·유통)는 지도에서 골라 간다.
+   IDEA: 장난감 블록으로 만든 섬마을 — 밭에서 시작해 도시가 되고, 다음 시대로 넘어간다. 특산 도시 8곳은 지도에서 골라 간다.
    PICTURE: 곰곰이가 물건을 높이 쌓아 나르고, 바닥의 초록 자리에 돈을 내면 건물이 톡 솟는다.
    COLOUR and TYPE: 시대마다 바뀌는 잔디·하늘, 동전 노랑, 지폐 초록 / Jua.
    LAYOUT: 3D 화면 전체, 위쪽에 돈·날짜, 아래에 목표·도움말, 손가락 아무 데나 대면 조이스틱. */
@@ -132,6 +132,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#9fd8ff;color:var(--in
 .btn.town.here{background:#e6f7d9;box-shadow:0 3px 0 #b5dd97}
 .town .ti{font-size:38px;flex:none}.town .tb{flex:1}.town .tc{font-size:21px;letter-spacing:2px}#sheet .town{padding:8px 14px}
 .town .ts{flex:none;font-size:15px;background:#fff3c4;border-radius:999px;padding:4px 10px;white-space:nowrap}
+@media (min-width:761px){.sheet.wide{width:min(980px,100%)}.sheet.wide .opts{grid-template-columns:1fr 1fr}.sheet.wide .town:first-child{grid-column:1/-1}}
 .chip.ship{background:#3d5a80;color:#fff}.chip.ship b{color:#ffe08a;font-weight:400}
 @media (max-width:760px){#tr #bMap{display:none}.town .ti{font-size:30px}}
 </style>
@@ -254,6 +255,50 @@ const TOWNS=[
   sp:[{id:'sp1',name:'배송 센터',icon:'🚛',cost:1600,x:29.5,z:-11.8,req:['pops'],info:'다른 도시로 가는 트럭 3대! 도시마다 사고 싶은 물건과 값이 달라요. 가장 비싸게 사는 곳에 실어 보내요.'},
       {id:'sp2',name:'화물 비행기',icon:'✈️',cost:3500,x:39,z:-11.8,req:['sp1','cheesef'],upkeep:150,info:'먼 나라로 수출해요. 값을 아주 비싸게 쳐주지만 매일 연료비 300원이 들어요.'}],
   msg:{sp1:' 트럭 위에 적힌 물건과 값을 보고, 제일 비싸게 사는 도시에 실어요!',sp2:' 먼 나라는 값을 더 많이 쳐줘요. 매일 연료비 300원이 들어요.'}}
+ ,{n:9,id:'dino',start:'작은 발굴터',era:'공룡 화석 도시',city:'곰곰 공룡 도시',pre:'공룡',icon:'🦕',k:1,place:'발굴터',placeTo:'발굴터로',cnt:'대',
+  items:{corn:['뼈 화석','🦴','bone'],popcorn:['화석 목걸이','📿','neck'],milk:['공룡 모형','🦕','dino'],cheese:['공룡 로봇','🦖','rex']},
+  plant:'dig',unit:'arm',m1:'목걸이 공방',ranch:'모형 작업장',unitName:'조립 로봇',more:'조립 로봇 2대 더',f2:'공룡 로봇 공장',field2:'발굴터 넓히기',feed:'화석 넣는 곳',hungry:'화석이 필요해요!',
+  m1c:['#c8553d','#f2d0a4'],puff:['#fff6df','#e0a56c'],f2c:'#588157',barn:['#bc6c25','#6b3e1e'],soil:'#b98250',
+  shelfA:{corn:'#d4a373',popcorn:'#c8553d',milk:'#588157',cheese:'#7b2cbf'},grass:'#dcc078',sky:'#ffd9a8',trees:['#8fae4b','#a3b84f','#7a9a45','#b5bf5a'],
+  houses:[['#fff1d6','#c8553d'],['#f2e3c6','#588157'],['#ffe8cc','#8d5a2b']],apt:['#f0d9b5','#dfe0b8'],
+  flav:{p1:['💎','보석 전시회'],r2:['🦕','공룡의 날'],p2:['🎬','공룡 영화 개봉'],glut:['🦴','화석이 쏟아진 날']},led:['🏛️ 발굴·박물관','번'],
+  gate:{name:'황금 티라노 탑',icon:'🏆',kind:'gold'},about:'땅을 파서 공룡 뼈를 찾고, 뼈대를 맞춰 박물관을 열어요.',learn:'한 번 잘 만든 박물관은 날마다 입장료를 벌어 줘요(계속 들어오는 수입).',
+  sp:[{id:'sp1',name:'공룡 박물관',icon:'🏛️',cost:1400,x:31,z:-12.4,req:['milks'],info:'발굴 자리에 서서 땅을 파요. 뼈 5조각을 모으면 공룡 뼈대가 완성되고 입장료가 계속 들어와요. 공룡은 모두 3마리!'},
+      {id:'sp2',name:'굴착기',icon:'🚜',cost:2800,x:36.5,z:-8.8,req:['sp1','cheesef'],upkeep:120,info:'굴착기가 혼자서도 두 배 빨리 발굴해요. 매일 기름값 120원이 들어요.'}],
+  msg:{sp1:' ⛏️ 자리에 서 있으면 땅을 파요. 어떤 공룡 뼈가 나올까요?',sp2:' 이제 다른 일을 하는 동안에도 발굴해요. 매일 기름값 120원이 들어요.'}},
+ {n:10,id:'sweet',start:'작은 과자 가게',era:'과자 도시',city:'곰곰 과자 왕국',pre:'과자',icon:'🍭',k:1,place:'카카오 숲',placeTo:'카카오 숲으로',cnt:'대',
+  items:{corn:['카카오','🌰','cacao'],popcorn:['쿠키','🍪','cookie'],milk:['초콜릿','🍫','choco'],cheese:['조각 케이크','🍰','slice']},
+  plant:'cacao',unit:'fountain',m1:'쿠키 오븐',ranch:'초콜릿 공방',unitName:'초콜릿 분수',more:'초콜릿 분수 2대 더',f2:'케이크 공장',field2:'카카오 숲 넓히기',feed:'카카오 넣는 곳',hungry:'카카오가 필요해요!',
+  m1c:['#ff8fab','#fff3b0'],puff:['#c98b4f','#7b4a2b'],f2c:'#b388eb',barn:['#ffafcc','#8d5a3a'],soil:'#a47148',
+  shelfA:{corn:'#a47148',popcorn:'#ffb703',milk:'#7b4a2b',cheese:'#ff6b9d'},grass:'#a8dcb0',sky:'#ffd6ea',trees:['#ff9ec4','#ffc2dd','#b5ead7','#c7b3f2'],
+  houses:[['#fff0f5','#ff6b9d'],['#fff8dc','#8d5a3a'],['#f3e8ff','#b388eb']],apt:['#ffe0ec','#e6f7ee'],
+  flav:{p1:['🎃','간식 파티 날'],r2:['💝','초콜릿 주는 날'],p2:['🎂','모두의 생일'],glut:['🌰','카카오 대풍년']},
+  gate:{name:'황금 케이크 탑',icon:'🏆',kind:'gold'},about:'카카오로 과자를 굽고, 연구소에서 새로운 맛을 발명해요.',learn:'연구는 실패할 때도 있지만, 성공하면 물건값이 계속 올라요(연구와 발명).',
+  sp:[{id:'sp1',name:'맛 연구소',icon:'🧪',cost:1300,x:30,z:-12,req:['milks'],info:'초콜릿 8개를 넣으면 새로운 맛을 연구해요. 성공하면 물건값이 10% 올라요! 찾을 수 있는 맛은 12가지예요.'},
+      {id:'sp2',name:'빙글빙글 광고탑',icon:'📢',cost:2600,x:38,z:-12.5,req:['sp1','cheesef'],upkeep:120,info:'광고를 보고 손님이 30% 더 와요. 매일 광고비 120원. 팔 물건이 넉넉할 때 사면 좋아요.'}],
+  msg:{sp1:' 연구소 앞 🍫 자리에 초콜릿을 8개 넣어 봐요!',sp2:' 이제 손님이 더 많이 와요. 진열대를 꽉 채워 두세요! 매일 광고비 120원이 들어요.'}},
+ {n:11,id:'snow',start:'작은 눈마을',era:'눈꽃 관광 도시',city:'곰곰 눈꽃 도시',pre:'눈꽃',icon:'⛄',k:2,place:'얼음 호수',placeTo:'얼음 호수로',cnt:'마리',
+  items:{corn:['얼음','🧊','ice'],popcorn:['빙수','🍧','bingsu'],milk:['아이스크림','🍦','cone'],cheese:['얼음 왕관','👑','crown']},
+  plant:'ice',unit:'penguin',m1:'빙수 기계',ranch:'펭귄 주방',unitName:'펭귄 요리사',more:'펭귄 요리사 2마리 더',f2:'왕관 공방',field2:'얼음 호수 넓히기',feed:'얼음 넣는 곳',hungry:'펭귄이 얼음을 기다려요!',
+  m1c:['#4cc9f0','#ffffff'],puff:['#ffffff','#bfe8fb'],f2c:'#4361ee',barn:['#90caf9','#3a6ea5'],soil:'#9fd8ef',
+  shelfA:{corn:'#90e0ef',popcorn:'#ff6b9d',milk:'#f4a261',cheese:'#4361ee'},grass:'#e9f1f6',sky:'#bcdcf2',trees:['#5fa58a','#e6f2f5','#4c9079','#f5fafc'],
+  houses:[['#fff4e6','#c1121f'],['#e3f2fd','#3a6ea5'],['#fdf0d5','#588157']],apt:['#e3eef5','#fbe9dc'],
+  flav:{p1:['🎿','겨울 방학 첫날'],r2:['🎡','눈꽃 축제'],p2:['👸','얼음 왕국 공연'],glut:['❄️','꽁꽁 언 날']},led:['🛷 썰매장 (표값에서 눈값을 뺀 돈)','명'],
+  gate:{name:'황금 왕관 탑',icon:'🏆',kind:'gold'},about:'펭귄과 얼음 간식을 만들고, 썰매장에 관광객을 태워요.',learn:'썰매는 한 명이 타도 여섯 명이 타도 드는 돈이 같아요. 자리를 채우면 많이 남아요(고정비).',
+  sp:[{id:'sp1',name:'눈썰매장',icon:'🛷',cost:1400,x:31,z:-12,req:['milks'],info:'손님 한 명이 표값 200원을 내요. 한 번 출발할 때마다 눈 만드는 돈 400원이 들어요. 몇 명이 모였을 때 출발할까요?'},
+      {id:'sp2',name:'썰매 안내원',icon:'🎿',cost:2600,x:24.3,z:-10.6,req:['sp1','cheesef'],upkeep:150,info:'손님을 더 많이 모으고, 자리가 꽉 차면 알아서 출발시켜요. 매일 일당 300원.'}],
+  msg:{sp1:' 🛷 자리에 서 있으면 출발해요. 손님이 몇 명 모였는지 보고 정해요!',sp2:' 이제 6명이 모이면 저절로 출발해요. 매일 일당 300원이 들어요.'}},
+ {n:12,id:'eco',start:'작은 재활용장',era:'초록 에너지 도시',city:'곰곰 초록 도시',pre:'초록',icon:'♻️',k:2,place:'수거장',placeTo:'수거장으로',cnt:'대',
+  items:{corn:['빈 병','🍾','bottle'],popcorn:['유리 화분','🪴','pot'],milk:['재생 실','🧵','thread'],cheese:['새 가방','🎒','pack']},
+  plant:'bin',unit:'press',m1:'화분 공방',ranch:'재생 실 공장',unitName:'실 뽑는 기계',more:'실 뽑는 기계 2대 더',f2:'가방 공장',field2:'수거장 넓히기',feed:'빈 병 넣는 곳',hungry:'빈 병이 필요해요!',
+  m1c:['#52b788','#d8f3dc'],puff:['#95d5b2','#40916c'],f2c:'#40916c',barn:['#74a892','#1b4332'],soil:'#8fa39a',
+  shelfA:{corn:'#74c69d',popcorn:'#d4a373',milk:'#f28482',cheese:'#457b9d'},grass:'#8fd694',sky:'#b9e6f5',
+  houses:[['#f1faee','#40916c'],['#fefae0','#bc6c25'],['#e0f2f1','#2a9d8f']],apt:['#dff3e4','#f5f1dc'],
+  flav:{p1:['🌷','식목일'],r2:['🧶','바느질 대회'],p2:['🏫','새 학기 첫날'],glut:['🍾','분리배출하는 날']},led:['⚡ 전기 판 돈','개'],
+  gate:{name:'황금 가방 탑',icon:'🏆',kind:'gold'},about:'버린 물건을 새 물건으로 바꾸고, 바람으로 전기를 만들어요.',learn:'전기값은 오르내려요. 모아 두었다가 비쌀 때 팔면 더 벌어요(때를 기다리기).',
+  sp:[{id:'sp1',name:'바람 발전소',icon:'🌬️',cost:1400,x:31,z:-10.5,req:['milks'],info:'바람개비 2대가 전기를 만들어 배터리에 모아요. 전기값이 비쌀 때 ⚡ 자리에 서서 팔아요!'},
+      {id:'sp2',name:'큰 배터리와 바람개비',icon:'🔋',cost:2800,x:37.3,z:-11.5,req:['sp1','cheesef'],info:'바람개비가 4대가 되고, 배터리도 30개 → 80개까지 모을 수 있어요. 비쌀 때까지 더 오래 기다릴 수 있어요.'}],
+  msg:{sp1:' 전기값 표시를 잘 보고, 비쌀 때 ⚡ 자리에 서서 팔아요!',sp2:' 이제 전기를 더 많이 모아서 기다릴 수 있어요.'}}
 ];
 
 /* ================= 상태 ================= */
@@ -263,7 +308,7 @@ const keyOf=id=>id?`${BASEKEY}:${id}`:BASEKEY,KEY=keyOf(CID);
 const peek=id=>{try{return JSON.parse(localStorage.getItem(keyOf(id)))}catch(e){return null}};
 const ro=w=>{const c=w.charCodeAt(w.length-1)-0xAC00,j=c>=0&&c<11172?c%28:0;return w+(j&&j!==8?'으로':'로')};
 const fresh=()=>({money:0,day:1,t:0,un:{},paid:{},bank:0,ev:'normal',tut:0,stock:{},cash:0,total:0,stars:0,hints:{},qi:0,stage:1,pm:{},tax:1,loan:0,hist:[],intro:1,herd:2,fed:0});
-const newDay=()=>({sold:{},rev:{},lost:{},lostN:0,pricey:{},priceyN:0,tips:0,invest:0,cashierRev:0,made:{},interest:0,wages:0,served:0,orders:0,orderRev:0,ordersFail:0,tradeN:0,tradeRev:0});
+const newDay=()=>({sold:{},rev:{},lost:{},lostN:0,pricey:{},priceyN:0,tips:0,invest:0,cashierRev:0,made:{},interest:0,wages:0,served:0,orders:0,orderRev:0,ordersFail:0,tradeN:0,tradeRev:0,gift:0,shop:0});
 let S=fresh(),D=newDay();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
 const hasSave=S.total>0||Object.keys(S.un).length>0||S.stage>1;
@@ -276,7 +321,7 @@ const has=id=>!!S.un[id];
 /* ================= 물건·자리 데이터 ================= */
 const SELL=['corn','popcorn','milk','cheese'];
 const BASE={corn:100,popcorn:300,milk:200,cheese:500};
-const HGT={corn:.2,popcorn:.44,milk:.45,cheese:.23,wheat:.2,bread:.27,egg:.22,cake:.3,log:.24,chair:.5,paper:.16,book:.26,bolt:.3,battery:.38,gear:.14,robot:.5,shrimp:.18,tempura:.2,fish:.2,sushi:.2,herb:.18,hay:.28,wool:.28,coat:.34,ore:.26,bike:.36,car:.3,box:.28,gift:.32,parcel:.34,container:.27};
+const HGT={corn:.2,popcorn:.44,milk:.45,cheese:.23,wheat:.2,bread:.27,egg:.22,cake:.3,log:.24,chair:.5,paper:.16,book:.26,bolt:.3,battery:.38,gear:.14,robot:.5,shrimp:.18,tempura:.2,fish:.2,sushi:.2,herb:.18,hay:.28,wool:.28,coat:.34,ore:.26,bike:.36,car:.3,box:.28,gift:.32,parcel:.34,container:.27,bone:.17,neck:.16,dino:.34,rex:.42,cacao:.2,cookie:.13,choco:.13,slice:.28,ice:.27,bingsu:.34,cone:.38,crown:.24,bottle:.34,pot:.36,thread:.26,pack:.34};
 const ITM={cash:{h:.075},bag:{h:.4}};
 for(const t of SELL){const [name,icon,model]=STG.items[t];ITM[t]={name,icon,model,base:BASE[t]*K,h:HGT[model]}}
 const N=t=>ITM[t].name,IC=t=>ITM[t].icon,B=t=>fmt(ITM[t].base);
@@ -295,7 +340,7 @@ const EVENTS=[
   {id:'compete',icon:'🏷️',title:'옆 마을 할인 행사',need:'cityhall',compete:true,text:'옆 마을 가게가 물건을 싸게 팔아요.',why:'다른 가게가 값을 내리면 우리 손님이 비싸다고 느껴요(경쟁). 오늘은 값을 올리지 않는 게 좋아요.'}
 ];
 const EV=()=>EVENTS.find(e=>e.id===S.ev)||EVENTS[0];
-const mprice=t=>Math.round(ITM[t].base*(EV().price?.[t]||1)/10)*10;
+const mprice=t=>Math.round(ITM[t].base*(EV().price?.[t]||1)*(1+.1*(S.recipe?.[t]||0))/10)*10;
 const pmOf=t=>S.pm[t]||1;
 const price=t=>Math.max(10,Math.round(mprice(t)*pmOf(t)/10)*10);
 const kf=n=>fmt(n*K);
@@ -446,6 +491,22 @@ const MODELS={
   gift:g=>{mk(rbox(.3,.25,.3,.02),M('#ff5a5f'),0,.125,0,g,false);for(const r of[0,Math.PI/2])mk(rbox(.06,.256,.306,.005,1),M('#ffd23f'),0,.126,0,g,false).rotation.y=r;for(const s of[-1,1]){const b=mk(sphG(.05,8,6),M('#ffd23f'),s*.05,.28,0,g,false);b.scale.set(1.2,.6,.7)}},
   parcel:g=>{mk(rbox(.3,.27,.18,.03),M('#9b5de5'),0,.135,0,g,false);mk(rbox(.16,.1,.19,.01,1),WHITE,0,.13,0,g,false);for(const z of[-.06,.06])mk(new THREE.TorusGeometry(.06,.012,6,12,Math.PI),M('#5a2ea6'),0,.27,z,g,false)},
   container:g=>{mk(rbox(.5,.25,.24,.012,1),M('#2a9d8f'),0,.125,0,g,false);for(let i=0;i<6;i++)mk(rbox(.02,.2,.25,.004,1),M('#1f7a6f'),-.2+i*.08,.125,0,g,false);mk(rbox(.012,.2,.2,.004,1),M('#e9f5f3'),.25,.125,0,g,false)},
+  bone:g=>{const c=M('#fff3d6');const b=mk(cylG(.045,.045,.32,8),c,0,.08,0,g,false);b.rotation.z=Math.PI/2;for(const s of[-1,1])for(const z of[-.05,.05])mk(sphG(.07,8,6),c,s*.18,.08,z,g,false)},
+  neck:g=>{const t=mk(new THREE.TorusGeometry(.15,.022,6,20),M('#8d5a2b'),0,.05,0,g,false);t.rotation.x=Math.PI/2;for(let i=0;i<5;i++){const a=.4+i*.58;mk(sphG(.042,8,6),M(i===2?'#4cc9f0':'#fff3d6'),Math.cos(a)*.15,.06,Math.sin(a)*.15,g,false)}},
+  dino:g=>{const c=M('#6a994e');mk(sphG(.13,12,10),c,0,.14,0,g,false).scale.set(1.4,.8,.8);const n=mk(cylG(.035,.05,.2,8),c,-.18,.22,0,g,false);n.rotation.z=.4;mk(sphG(.06,8,6),c,-.24,.32,0,g,false);const t=mk(coneG(.05,.24,7),c,.24,.13,0,g,false);t.rotation.z=-Math.PI/2;for(const x of[-.08,.08])for(const z of[-.06,.06])mk(cylG(.03,.03,.1,6),c,x,.05,z,g,false)},
+  rex:g=>{const c=M('#7b2cbf',{r:.4,m:.2});mk(rbox(.18,.2,.16,.05),c,0,.18,0,g,false);mk(rbox(.16,.12,.2,.04),c,0,.34,.07,g,false);for(const s of[-1,1]){mk(sphG(.024,6,4),M('#ffd23f',{em:'#ffd23f',ei:.8}),s*.06,.37,.165,g,false);mk(rbox(.06,.1,.1,.02),c,s*.07,.05,.01,g,false)}const t=mk(coneG(.07,.22,6),c,0,.14,-.17,g,false);t.rotation.x=-Math.PI/2},
+  cacao:g=>{const b=mk(sphG(.1,12,9),M('#b5651d',{r:.6}),0,.1,0,g,false);b.scale.set(1.8,.95,.95);for(let i=0;i<3;i++){const r=mk(sphG(.102,10,7),M('#8a4513'),0,.1,0,g,false);r.scale.set(1.78,i===1?.99:.5,i===1?.3:.99)}},
+  cookie:g=>{for(let k=0;k<2;k++){const y=.03+k*.06;mk(cylG(.17,.17,.05,18),M('#d9a05b'),k*.03,y,0,g,false);if(k)for(let i=0;i<6;i++)mk(sphG(.025,6,4),M('#5a3019'),Math.cos(i*1.9)*.1*(i%2?1:.5)+.03,y+.028,Math.sin(i*1.9)*.1,g,false)}},
+  choco:g=>{mk(rbox(.4,.07,.26,.015),M('#5f3420',{r:.45}),0,.04,0,g,false);for(let i=0;i<6;i++)mk(rbox(.11,.035,.1,.012,1),M('#7b4a2b',{r:.45}),-.13+(i%3)*.13,.085,i<3?-.06:.06,g,false);mk(rbox(.14,.085,.27,.01,1),M('#ff6b9d'),.15,.045,0,g,false)},
+  slice:g=>{for(const [y,c] of[[.05,'#f6d7a7'],[.11,'#ff8fab'],[.16,'#f6d7a7'],[.215,'#fffaf0']])mk(cylG(.23,.23,.055,3),M(c),0,y,0,g,false);mk(sphG(.05,8,6),M('#e63946'),0,.265,0,g,false)},
+  ice:g=>{mk(rbox(.28,.25,.28,.04),M('#a9e3fb',{r:.12,op:.85}),0,.13,0,g,false);mk(rbox(.13,.1,.02,.005,1),WHITE,-.04,.17,.14,g,false)},
+  bingsu:g=>{mk(cylG(.17,.09,.13,16),M('#4cc9f0'),0,.07,0,g,false);mk(sphG(.15,14,10),M('#ffffff',{r:1}),0,.17,0,g,false);mk(sphG(.11,12,8),M('#ff6b9d',{r:.4}),0,.24,0,g,false).scale.y=.7;mk(sphG(.035,8,6),M('#e63946'),0,.33,0,g,false)},
+  cone:g=>{const c=mk(coneG(.1,.24,12),M('#e0a458'),0,.12,0,g,false);c.rotation.x=Math.PI;mk(sphG(.11,12,10),M('#fff3e0'),0,.27,0,g,false);mk(sphG(.075,10,8),M('#ffb3c7'),0,.35,0,g,false)},
+  crown:g=>{const c=M('#8fdcff',{r:.15,m:.2});mk(cylG(.17,.15,.1,16),c,0,.06,0,g,false);for(let i=0;i<7;i++){const a=i*.898;mk(coneG(.045,.15,5),c,Math.cos(a)*.14,.17,Math.sin(a)*.14,g,false)}for(let i=0;i<4;i++)mk(sphG(.03,6,4),M(i%2?'#ff6b9d':'#ffd23f'),Math.cos(i*1.57)*.165,.06,Math.sin(i*1.57)*.165,g,false)},
+  bottle:g=>{const c=M('#4fb98f',{r:.15,op:.85});mk(cylG(.1,.1,.2,12),c,0,.1,0,g,false);mk(cylG(.04,.09,.07,12),c,0,.23,0,g,false);mk(cylG(.035,.035,.06,10),M('#ffffff'),0,.29,0,g,false);mk(cylG(.102,.102,.08,12),M('#fff3b0'),0,.1,0,g,false)},
+  pot:g=>{mk(cylG(.13,.09,.16,12),M('#7fd1b9',{r:.2}),0,.08,0,g,false);mk(cylG(.115,.115,.02,12),M('#5c3b22'),0,.16,0,g,false);for(let i=0;i<5;i++){const a=i*1.26;const l=mk(coneG(.04,.2,4),M(i%2?'#52b788':'#2d6a4f',{flat:true}),Math.cos(a)*.06,.25,Math.sin(a)*.06,g,false);l.rotation.z=-Math.cos(a)*.5;l.rotation.x=Math.sin(a)*.5}},
+  thread:g=>{mk(cylG(.1,.1,.17,14),M('#f28482'),0,.13,0,g,false);for(const y of[.03,.23])mk(cylG(.13,.13,.035,14),M('#e9c46a'),0,y,0,g,false)},
+  pack:g=>{mk(rbox(.28,.31,.17,.06),M('#457b9d'),0,.16,0,g,false);mk(rbox(.2,.13,.06,.025),M('#a8dadc'),0,.11,.1,g,false);mk(new THREE.TorusGeometry(.045,.014,6,10,Math.PI),M('#1d3557'),0,.31,0,g,false)},
   cash:g=>{mk(rbox(.46,.07,.26,.02),M('#43a047'),0,.035,0,g,false);mk(rbox(.2,.074,.264,.01),M('#a5e3a1'),0,.035,0,g,false);mk(cylG(.045,.045,.078,12),M('#2e7d32'),0,.035,0,g,false)},
   bag:g=>{mk(rbox(.36,.4,.26,.04),M('#d9a066'),0,.2,0,g,false);mk(new THREE.TorusGeometry(.09,.015,6,12,Math.PI),M('#8d5a2b'),0,.4,0,g,false)}
 };
@@ -547,7 +608,7 @@ for(let i=0;i<4;i++)mk(rbox(.18,.02,1.6,.005,1),M('#ffd23f'),18.1+i*1,.07,9.6,sc
   rm.castShadow=true;scene.add(rm)}
 // 나무
 const TREES=[];
-{const treeCol=STG.n===4?['#5ccf9a','#4fb3a9','#7ad3a0','#6fcf7f']:STG.n===2?['#7cb342','#9ccc3c','#6aa83a','#b0c94a']:['#4caf50','#66bb3a','#3f9b47','#7ccf4e'];
+{const treeCol=STG.trees?STG.trees:STG.n===4?['#5ccf9a','#4fb3a9','#7ad3a0','#6fcf7f']:STG.n===2?['#7cb342','#9ccc3c','#6aa83a','#b0c94a']:['#4caf50','#66bb3a','#3f9b47','#7ccf4e'];
   for(let i=0;i<190;i++){const x=rand(-60,66),z=rand(-42,62);if(x>-21.5&&x<42&&z>-19.5&&z<39.5)continue;if(z>9.6&&z<15.4)continue;if(TOWN&&z<-18&&(CID==='fish'||(z>-34&&x>-34&&x<50)))continue;TREES.push([x,z,rand(.8,1.5)])}
   [[-20,-2],[-20.5,3],[21,-14],[22.5,4.5],[-19.5,8],[-6,-17],[3.5,-17],[-20,14],[22,22],[-20.5,33],[22.5,35],[9,31],[-3,30],[-12,35],[16,36],[39,14],[39.5,36]].forEach(p=>TREES.push([p[0],p[1],rand(.9,1.2)]));
   const o=new THREE.Object3D(),n=TREES.length;
@@ -581,7 +642,7 @@ function zone(o){o.acc=0;ZONES.push(o);return o}
 const inZone=(z,p)=>z.w?Math.abs(p.x-z.x)<z.w&&Math.abs(p.z-z.z)<z.d:Math.hypot(p.x-z.x,p.z-z.z)<(z.r||1);
 
 /* ================= 밭 ================= */
-const PLANTS=[],STILL=new Set(['solar','buoy','rock','pallet']);
+const PLANTS=[],STILL=new Set(['solar','buoy','rock','pallet','dig','bin','ice']);
 function addPlant(x,z,field){const g=grp(x,.18,z);const kind=STG.plant;
   if(!STILL.has(kind))mk(sphG(.32,10,6),M(shade(STG.soil,.8)),0,-.08,0,g,false).scale.set(1,.35,1);
   const stalk=grp(0,0,0,g);let fruit;
@@ -601,6 +662,14 @@ function addPlant(x,z,field){const g=grp(x,.18,z);const kind=STG.plant;
     fruit=grp(0,0,0,stalk);for(let i=0;i<5;i++){const a=i*1.26;mk(sphG(.09,8,6),M(i%2?'#ffffff':'#f6a5c0'),Math.cos(a)*.32,.82+(i%2)*.1,Math.sin(a)*.32,fruit,false)}}
   else if(kind==='rock'){mk(icoG(.55,0),M('#6f747b',{flat:true}),0,.2,0,stalk);mk(icoG(.34,0),M('#858b93',{flat:true}),.45,.1,.25,stalk);
     fruit=grp(0,0,0,stalk);for(const [x,y,z,r] of[[-.2,.58,.3,.16],[.2,.66,.12,.18],[.42,.36,.42,.13],[-.05,.3,.56,.14]])mk(icoG(r,0),M('#e08a4c',{flat:true,m:.4,r:.35}),x,y,z,fruit)}
+  else if(kind==='dig'){mk(sphG(.7,12,8),M('#c99660',{r:1}),0,-.02,0,stalk).scale.set(1,.35,.85);mk(icoG(.2,0),M('#a8764a',{flat:true}),.55,.08,.3,stalk);
+    fruit=grp(0,.12,0,stalk);for(let i=0;i<3;i++){const q=grp((i-1)*.3,.12+(i%2)*.14,(i%2)*.15,fruit);q.scale.setScalar(1.7);q.rotation.set(.3,i*1.1,.5);MODELS.bone(q)}}
+  else if(kind==='cacao'){mk(cylG(.12,.17,1.3,7),M('#7a5232'),0,.65,0,stalk);mk(icoG(.72,1),M('#4f9e5a',{flat:true}),0,1.6,0,stalk);
+    fruit=grp(0,0,0,stalk);for(let i=0;i<4;i++){const a=i*1.57+.4,p=mk(sphG(.13,10,8),M('#e07a2f'),Math.cos(a)*.5,1.15,Math.sin(a)*.5,fruit);p.scale.set(.85,1.6,.85)}}
+  else if(kind==='ice'){mk(cylG(.7,.75,.1,7),M('#d8f1fb',{flat:true,r:.2}),0,-.04,0,g,false);
+    fruit=grp(0,.02,0,stalk);for(const [x,y,z,r] of[[-.25,0,0,.3],[.27,0,.1,1],[0,.44,0,.6]]){const q=grp(x,y,z,fruit);q.rotation.y=r;q.scale.setScalar(1.7);MODELS.ice(q)}}
+  else if(kind==='bin'){mk(rbox(1.15,.5,.8,.06),M('#2d8f5f'),0,.15,0,stalk);mk(rbox(1.25,.08,.9,.03),M('#1f6b46'),0,.42,0,stalk);
+    fruit=grp(0,.4,0,stalk);for(let i=0;i<4;i++){const q=grp(-.38+i*.25,0,(i%2?.15:-.12),fruit);q.scale.setScalar(1.5);q.rotation.z=(i-1.5)*.2;MODELS.bottle(q)}}
   else if(kind==='pallet'){for(const z of[-.4,0,.4])mk(rbox(1.3,.06,.24,.02,1),M('#c49a63'),0,.02,z,g,false);for(const x of[-.5,.5])mk(rbox(.12,.1,1.1,.02,1),M('#9a7443'),x,-.05,0,g,false);
     fruit=grp(0,.06,0,stalk);for(const [x,y,z] of[[-.3,0,0],[.3,0,.05],[0,.42,0]]){const q=grp(x,y,z,fruit);q.scale.setScalar(1.6);MODELS.box(q)}}
   else{mk(rbox(1.5,.12,1.2,.04),M('#8a939e'),0,-.1,0,g,false);mk(cylG(.05,.06,.8,8),M('#9aa3ad'),0,.4,0,stalk);const pn=mk(rbox(1.2,.06,.8,.02),new THREE.MeshStandardMaterial({map:solarT,roughness:.3,metalness:.3}),0,.85,0,stalk);pn.rotation.x=-.55;
@@ -610,7 +679,7 @@ for(const x of[-15.6,-13.6,-11.4,-9.4])for(const z of[-11,-8.8,-6.6])addPlant(x,
 for(const x of[-15.6,-13.6,-11.4,-9.4])for(const z of[-13.6,-15.6])addPlant(x,z,2);
 hide('field2',soil2);
 const plantOn=p=>p.field===1||has('field2');
-function updPlants(dt){const now=performance.now();for(const p of PLANTS){if(!plantOn(p))continue;if(p.grow<1)p.grow=Math.min(1,p.grow+dt/6.5);const ripe=p.grow>=1;
+function updPlants(dt){const now=performance.now();for(const p of PLANTS){if(!plantOn(p))continue;if(p.grow<1)p.grow=Math.min(1,p.grow+dt*(buffOn('grow')?3:1)/6.5);const ripe=p.grow>=1;
   const s=STILL.has(p.kind)?1:.45+.55*Math.min(1,p.grow/.7);p.stalk.scale.set(s,s,s);
   p.fruit.visible=p.kind==='corn'?p.grow>.7:ripe;p.fruit.scale.setScalar(ripe?1+Math.sin(now/260+p.x)*.05:.6);if(p.kind==='solar')p.fruit.rotation.y+=dt*2}}
 function harvest(p,store){p.grow=0;p.claim=null;const m=getItem('corn');scene.add(m);p.fruit.getWorldPosition(m.position);store.push(m,.32,1);D.made.corn=(D.made.corn||0)+1}
@@ -683,6 +752,10 @@ function makeUnit(k=STG.unit){if(k==='cow')return makeCow();
   if(k==='tank'){const g=new THREE.Group();mk(cylG(.95,1.0,.3,24),M('#5d6d7e'),0,.15,0,g);mk(cylG(.88,.88,1.0,24),M('#58c1ee',{op:.5,r:.1}),0,.8,0,g,false);mk(new THREE.TorusGeometry(.89,.06,8,28),M('#e8f1f5'),0,1.3,0,g).rotation.x=Math.PI/2;
     const head=grp(0,.8,0,g);for(let i=0;i<3;i++){const a=i*2.09,f=grp(Math.cos(a)*.48,(i-1)*.2,Math.sin(a)*.48,head);f.rotation.y=-a+Math.PI/2;f.scale.setScalar(1.3);MODELS.fish(f)}
     return{g,head,swim:true}}
+  if(k==='penguin'){const g=new THREE.Group(),Bk=M('#2f3e55',{r:.6});mk(sphG(.52,16,12),Bk,0,.75,0,g).scale.set(.95,1.2,.9);mk(sphG(.43,14,10),WHITE,0,.7,.16,g,false).scale.set(.9,1.15,.85);for(const s of[-1,1]){const w=mk(sphG(.2,10,8),Bk,s*.5,.8,0,g);w.scale.set(.4,1.4,.8);w.rotation.z=s*.3;mk(rbox(.25,.09,.36,.04),M('#ff9f1c'),s*.2,.05,.12,g)}
+    const head=grp(0,1.45,.05,g);mk(sphG(.34,16,12),Bk,0,0,0,head);mk(sphG(.25,12,10),WHITE,0,-.04,.13,head,false);mk(coneG(.08,.2,8),M('#ff9f1c'),0,-.05,.42,head).rotation.x=Math.PI/2;for(const s of[-1,1])mk(sphG(.045,8,6),DARK,s*.12,.06,.35,head,false);mk(cylG(.2,.2,.2,12),WHITE,0,.4,0,head);mk(sphG(.25,12,8),WHITE,0,.55,0,head).scale.y=.65;return{g,head}}
+  if(k==='fountain'){const g=new THREE.Group(),Ch=M('#6b3a20',{r:.25});mk(cylG(.85,.95,.3,24),M('#f8d7e3'),0,.15,0,g);mk(cylG(.78,.78,.06,24),Ch,0,.32,0,g,false);mk(cylG(.14,.18,1.6,12),M('#e9c46a',{m:.3,r:.4}),0,1,0,g);
+    const head=grp(0,0,0,g);for(const [y,r] of[[.8,.55],[1.25,.38],[1.65,.22]]){mk(sphG(r,16,10),Ch,0,y,0,head).scale.y=.45;for(let i=0;i<7;i++){const a=i*.9;mk(cylG(.035,.05,.36,6),Ch,Math.cos(a)*r*.95,y-.2,Math.sin(a)*r*.95,head,false)}}return{g,head,swim:true}}
   if(k==='press'){const g=new THREE.Group();mk(rbox(1.5,.5,1.5,.1),M('#4a5563'),0,.25,0,g);for(const s of[-1,1])mk(rbox(.16,1.5,.3,.04),M('#ffb703'),s*.62,1.1,0,g);mk(rbox(1.5,.3,.5,.06),M('#e63946'),0,1.9,0,g);
     const head=grp(0,1.1,0,g);const w=mk(cylG(.36,.36,.9,14),M('#aeb6bf',{m:.4,r:.35}),0,0,0,head);w.rotation.z=Math.PI/2;for(let i=0;i<8;i++){const a=i*Math.PI/4;mk(rbox(.9,.12,.12,.02,1),M('#7a8794',{m:.4,r:.4}),0,Math.cos(a)*.38,Math.sin(a)*.38,head).rotation.x=a}
     return{g,head,spin:true}}
@@ -871,6 +944,14 @@ const townQuiz=Q=>{
     if(has('sp1')){Q.push({q:'양 한 마리가 양털을 2개씩 줘요. 양 2마리는 양털을 모두 몇 개 줄까요?',a:'4개',o:shuf(['3개','4개','6개']),ex:'2개 + 2개 = 4개예요. 양이 많아지면 같은 시간에 더 많이 얻어요.'})}}
   if(CID==='car'){const w=PADMAP.porter.wage,u=PADMAP.sp1.upkeep,a=w-u;Q.push({q:`운반 일꾼은 하루 일당이 ${fmt(w)}원, 컨베이어 벨트 1호는 하루 전기료가 ${fmt(u)}원이에요. 벨트가 하루에 얼마나 덜 들까요?`,a,o:opts(a,40*K),num:1,ex:`${fmt(w)} − ${fmt(u)} = ${fmt(a)}원. 대신 벨트는 정해진 길로만 나르고, 일꾼은 여러 곳을 도와줘요.`});
     const b='한 사람이 한 가지 일을 맡아 차례로 만든다';Q.push({q:'자동차 공장에서 자동차를 더 빨리 만들려면 어떻게 하면 좋을까요?',a:b,o:shuf([b,'한 사람이 처음부터 끝까지 혼자 만든다','모두 같은 바퀴만 만든다']),ex:'일을 나누어 맡으면(분업) 각자 잘하게 되고, 같은 시간에 더 많이 만들 수 있어요.'})}
+  if(CID==='dino'){Q.push({q:'🦖 박물관이 10초마다 입장료 60원을 벌어요. 1분(60초) 동안 얼마를 벌까요?',a:360,o:opts(360,60),num:1,ex:'1분에는 10초가 6번 있어요. 60 × 6 = 360원! 한 번 만든 박물관이 계속 돈을 벌어 줘요.'});
+    Q.push({q:`공룡 뼈대 하나에 뼈가 5조각 필요해요. 공룡 3마리를 완성하려면 모두 몇 조각이 필요할까요?`,a:'15조각',o:['8조각','15조각','20조각'],ex:`5 × 3 = 15조각이에요.${has('sp1')?` 지금까지 ${(S.dig||[]).length}조각을 찾았어요.`:''}`})}
+  if(CID==='sweet'){Q.push({q:`🍰 ${B('cheese')}원짜리 케이크가 새로운 맛 덕분에 10% 올랐어요. 이제 얼마일까요?`,a:550,o:opts(550,50),num:1,ex:'500원의 10%는 50원. 그래서 550원이에요.'});
+    const a='무엇이 안 되는지 배워서 다시 해 본다';Q.push({q:'새로운 맛 연구가 실패했어요. 어떻게 하면 좋을까요?',a,o:shuf([a,'다시는 연구하지 않는다','실패한 과자를 비싸게 판다']),ex:'발명은 여러 번 실패한 뒤에 성공할 때가 많아요. 실패에서 배운 것도 소중한 재산이에요.'})}
+  if(CID==='snow'){Q.push({q:'🛷 한 명이 표값 200원을 내고, 출발할 때마다 눈 만드는 돈 400원이 들어요. 6명이 타면 얼마가 남을까요?',a:800,o:opts(800,200),num:1,ex:'200 × 6 = 1,200원, 1,200 − 400 = 800원이 남아요.'});
+    Q.push({q:'표값은 200원, 눈 만드는 돈은 400원이에요. 적어도 몇 명이 타야 손해가 아닐까요?',a:'2명',o:['1명','2명','4명'],ex:'200 × 2 = 400원이라서 2명이면 딱 본전이에요. 3명부터 돈이 남아요(손익분기점).'})}
+  if(CID==='eco'){Q.push({q:'⚡ 전기 10개를 40원일 때 팔지 않고, 기다렸다가 120원일 때 팔았어요. 얼마를 더 벌었을까요?',a:800,o:opts(800,200),num:1,ex:'하나에 80원씩 더 받았으니까 80 × 10 = 800원이에요. 하지만 값이 언제 오를지는 아무도 정확히 몰라요.'});
+    const a='쓰레기가 줄고 재료도 아낀다';Q.push({q:'♻️ 빈 병을 버리지 않고 새 물건으로 만들면 무엇이 좋을까요?',a,o:shuf([a,'빈 병이 더 많이 필요해진다','아무것도 달라지지 않는다']),ex:'버릴 물건을 더 좋은 물건으로 바꾸는 것을 재활용(새활용)이라고 해요. 지구도 지키고 돈도 벌어요.'})}
   if(CID==='hub'){const p=ITM.popcorn.base,g=Math.round(p*1.5/10)*10,a=g-p;Q.push({q:`🎁 선물 세트가 우리 도시에서는 ${fmt(p)}원, 곰곰 항구에서는 ${fmt(g)}원이에요. 항구로 보내면 하나에 얼마를 더 벌까요?`,a,o:opts(a,50*K),num:1,ex:`${fmt(g)} − ${fmt(p)} = ${fmt(a)}원. 물건을 필요한 곳으로 옮겨 주는 일(유통)도 값을 만들어요.`});
     const b='그 도시에서 값이 내려간다';Q.push({q:'한 도시에 같은 물건을 아주 많이 보내면 어떻게 될까요?',a:b,o:shuf([b,'값이 계속 올라간다','아무 일도 없다']),ex:'물건이 많아지면 값이 내려가요(공급). 그래서 여러 도시에 나누어 보내는 게 좋아요.'})}
 };
@@ -950,6 +1031,92 @@ if(TOWN){
       if(on)bt.offset.x-=dt*.9};
     SPF.labels=()=>{};
   }
+  /* ---- 공룡: 발굴터와 박물관 ---- */
+  if(CID==='dino'){
+    SPF.stacks=[V(33,11,-38)];const vol=mk(coneG(9,11,9),M('#8a5a44',{flat:true}),33,5,-38);vol.castShadow=false;mk(cylG(1.9,2.3,.8,9),M('#ff6b35',{em:'#ff4500',ei:.8}),33,9.4,-38,scene,false);
+    for(const [x,w,h] of[[-18,7,5],[-5,9,3.5],[8,6,6],[19,8,4]]){mk(cylG(w*.42,w*.5,h,8),M('#c98250',{flat:true}),x,h/2,-27);mk(cylG(w*.43,w*.43,.5,8),M('#e0a56c',{flat:true}),x,h,-27)}
+    // 뼈대 3마리: 몸·머리·다리·꼬리·갈비 5조각씩
+    const bone=M('#fff6df',{r:.6}),DN=['티라노','트리케라톱스','브라키오'],PN=['몸통 뼈','머리뼈','다리뼈','꼬리뼈','갈비뼈'],parts=[];
+    const plaza=slab(15.5,5,31,-14.3,M('#e9dcc0',{r:.9}),.1);hide('sp1',plaza);
+    DN.forEach((nm,d)=>{const g=grp(26+d*5,.1,-14.4);const base=mk(cylG(1.75,1.9,.3,24),M('#a98357'),0,.17,0,g);const P=[0,1,2,3,4].map(()=>{const q=grp(0,.3,0,g);q.scale.setScalar(1.2);return q});parts.push(P);
+      const by=d===2?1.7:d===0?1.7:1.2;
+      const spine=mk(cylG(.1,.1,2,8),bone,0,by,0,P[0]);spine.rotation.z=Math.PI/2;for(let i=0;i<6;i++)mk(sphG(.15,8,6),bone,-.85+i*.34,by+.06,0,P[0]);
+      const hx=d===2?-1.7:-1.35,hy=d===2?3.5:d===0?2.35:1.25;if(d!==1){const a=V(-.9,by,0),b=V(hx,hy,0),L=a.distanceTo(b);const nk=mk(cylG(.08,.1,L,8),bone,(a.x+b.x)/2,(a.y+b.y)/2,0,P[1]);nk.rotation.z=Math.atan2(-(b.x-a.x),b.y-a.y)}
+      mk(rbox(d===2?.5:.85,d===2?.3:.5,.45,.12),bone,hx-.15,hy,0,P[1]);mk(rbox(d===2?.4:.75,.12,.38,.04),bone,hx-.22,hy-(d===2?.2:.38),0,P[1]);for(const s of[-1,1])mk(sphG(.08,8,6),DARK,hx-.1,hy+.08,s*.21,P[1],false);
+      if(d===1){const f=mk(cylG(.75,.75,.1,16),bone,hx+.35,hy+.3,0,P[1]);f.rotation.z=Math.PI/2;for(const s of[-1,1]){const h=mk(coneG(.07,.7,7),bone,hx-.3,hy+.5,s*.2,P[1]);h.rotation.z=.8}const n=mk(coneG(.07,.3,7),bone,hx-.55,hy+.32,0,P[1]);n.rotation.z=.5}
+      for(const s of[-1,1])for(const x of d===0?[.35]:[-.65,.65])mk(cylG(.11,.08,by,7),bone,x,by/2,s*.32,P[2]);if(d===0)for(const s of[-1,1]){const a=mk(cylG(.05,.04,.5,6),bone,-.8,by-.3,s*.25,P[2]);a.rotation.z=.7}
+      for(let i=0;i<5;i++)mk(sphG(.14-i*.02,8,6),bone,1.1+i*.24,by+(d===2?-i*.13:i*.05),0,P[3]);
+      for(let i=0;i<4;i++){const r=mk(new THREE.TorusGeometry(.4,.045,6,16,Math.PI*1.5),bone,-.5+i*.34,by-.35,0,P[4]);r.rotation.y=Math.PI/2;r.rotation.x=0}
+      hide('sp1',g)});
+    const puffDirt=()=>{for(let i=0;i<5;i++){const m=new THREE.Mesh(icoG(.09,0),M('#a8764a',{flat:true}));m.position.set(31,.4,-7.2);scene.add(m);PARTS.push({m,v:V(rand(-2,2),rand(3,5),rand(-1,1.5)),r:V(4,4,0),life:.7})}};
+    SPF.parts=parts;const dt_=tile(31,-9.3,'⛏️',2.4,1.9,'rgba(140,84,40,.88)'),mound=grp(31,0,-7.2);hide('sp1',dt_,mound);mk(sphG(1,14,10),M('#b98250',{r:1}),0,0,0,mound).scale.set(1.3,.45,.8);for(const s of[-1,1]){const b=mk(cylG(.06,.06,.7,7),bone,s*.3,.45,.1,mound);b.rotation.z=s*.9}
+    col2(23.8,38.2,-16.6,-12.2,()=>has('sp1'));col2(29.9,32.1,-7.8,-6.6,()=>has('sp1'));
+    const ex=grp(36.2,0,-8.6);SPF.ex=ex;mk(rbox(1.7,.5,1.3,.15),M('#333a44'),0,.3,0,ex);mk(rbox(1.5,.9,1.2,.15),M('#ffb703'),.1,1,0,ex);mk(rbox(.7,.7,.8,.08),M('#bfe8fb',{r:.2}),-.1,1.75,0,ex);const arm=grp(-.7,1.2,0,ex);SPF.arm=arm;const a1=mk(rbox(1.7,.22,.25,.05),M('#ffb703'),-.75,.45,0,arm);a1.rotation.z=-.5;const a2=mk(rbox(.2,1.2,.22,.05),M('#e09f00'),-1.5,.35,0,arm);mk(rbox(.5,.4,.55,.08),M('#4a5563'),-1.5,-.3,0,arm);hide('sp2',ex);col2(35,37.4,-9.5,-7.7,()=>has('sp2'));
+    S.dig=S.dig||[];let cool=0,prog=0,tick=0;const got=(d,p)=>S.dig.includes(d*5+p),full=d=>[0,1,2,3,4].every(p=>got(d,p)),nfull=()=>[0,1,2].filter(full).length;
+    SPF.nfull=nfull;
+    SPF.digOnce=()=>{const left=[];for(let d=0;d<3&&!left.length;d++)for(let p=0;p<5;p++)if(!got(d,p))left.push(d*5+p);const at=V(31,2,-7.2);cool=has('sp2')?14:26;
+      if(left.length&&Math.random()<.65){const c=pick(left),d=Math.floor(c/5);S.dig.push(c);parts[d][c%5].visible=true;reveal(parts[d][c%5]);confetti(at);sfx.good();floatText(at,`🦴 ${DN[d]} ${PN[c%5]}!`);
+        if(full(d)){sfx.fanfare();confetti(V(26+d*5,3,-14));say(`🦖 ${DN[d]} 뼈대를 모두 모았어요! 이제 박물관 입장료가 더 많이 들어와요.`,true,8)}else hint('dig1','공룡 뼈를 찾았어요! 5조각을 모으면 뼈대가 완성되고 입장료가 들어와요.');save()}
+      else{const m=150*K;S.money+=m;S.total+=m;D.tradeRev+=m;D.tradeN++;floatText(at,`✨ 예쁜 돌 +${fmt(m)}원`);sfx.coin()}};
+    updSpecial=dt=>{const now=performance.now()/1000;tick+=dt;if(tick>.8){tick-=.8;if(Math.random()<.7)puffUp(SPF.stacks[0],'#d8cfc8')}
+      if(!has('sp1'))return;for(let d=0;d<3;d++)for(let p=0;p<5;p++)parts[d][p].visible=got(d,p);
+      cool=Math.max(0,cool-dt);const near=Math.hypot(PL.p.x-31,PL.p.z+9.3)<1.35;if(cool<=0&&(near||has('sp2'))){prog+=dt;if(thr('dig',350)){sfx.drop();puffDirt()}if(prog>=3){prog=0;SPF.digOnce()}}else prog=0;
+      SPF.arm.rotation.z=cool<=0?Math.sin(now*4)*.25:0;const n=nfull();if(n){SPF.tk=(SPF.tk||0)+dt;if(SPF.tk>=10){SPF.tk=0;const m=60*K*n;S.money+=m;S.total+=m;D.tradeRev+=m;D.tradeN++;floatText(V(31,3.2,-12),`🎟️ 입장료 +${fmt(m)}원`)}}};
+    SPF.labels=()=>{const L2=label('chip ship','',()=>TMP.set(31,.1,-5.6),()=>has('sp1'));L2.upd=()=>{const h=`⛏️ ${cool>0?`다음 발굴까지 ${Math.ceil(cool)}초`:prog>0?'발굴하는 중…':'여기 서서 발굴해요!'} · 🦴 <b>${S.dig.length}</b>/15 · 완성 ${nfull()}마리`;if(L2.h!==h){L2.h=h;L2.el.innerHTML=h}};
+      DN.forEach((n,d)=>label('chip',n,()=>TMP.set(26+d*5,.1,-11.7),()=>has('sp1')&&S.dig.some(c=>Math.floor(c/5)===d)))};
+  }
+  /* ---- 과자: 맛 연구소와 광고탑 ---- */
+  if(CID==='sweet'){
+    const cs=['#ff6b9d','#ffd23f','#7bdff2','#b388eb','#8ee08a','#ff9f68'];for(let i=0;i<12;i++){const x=-20+i*5.2,z=-22-(i%3)*2.6,h=3+(i%4)*.8;if(i%3===2){mk(cylG(.28,.28,h,10),texMat(rep(stripeTex('#ff5a6e','#ffffff',8),1,1)),x,h/2,z);const t=mk(new THREE.TorusGeometry(.7,.28,10,16,Math.PI),M('#ff5a6e'),x+.7,h,z);t.castShadow=true}else{mk(cylG(.12,.12,h,8),WHITE,x,h/2,z);const l=mk(cylG(1.35,1.35,.4,24),M(cs[i%6]),x,h+.9,z);l.rotation.x=Math.PI/2;for(const r of[.95,.5]){mk(new THREE.TorusGeometry(r,.1,6,24),WHITE,x,h+.9,z+.2,scene,false)}}}
+    const lab=grp(29.5,0,-14.6);mk(rbox(6,.25,3.6,.06),M('#fff3e0'),0,.12,0,lab);mk(rbox(5.4,2.6,3,.25,3),M('#ffb3c7'),0,1.5,0,lab);mk(sphG(1.5,20,14),M('#8d5a3a'),0,2.9,0,lab).scale.set(1.5,.6,.9);for(let i=0;i<9;i++)mk(sphG(.13,8,6),M(cs[i%6]),Math.cos(i*.7)*1.5,3.35+(i%2)*.25,Math.sin(i*.7)*.8,lab,false);
+    mk(rbox(1,1.5,.1,.05),M('#8d5a3a'),1.6,.95,1.52,lab);signBoard(lab,'🧪 맛 연구소','#b5179e',-.8,2.2,1.55,2.8);const pot=grp(-1.2,.25,1.9,lab);mk(cylG(.5,.4,.7,16),M('#4a5563'),0,.35,0,pot);const soup=mk(cylG(.44,.44,.06,16),M('#7b4a2b'),0,.7,0,pot,false);
+    SPF.lab=new Store(grp(32.2,.1,-12.4),8,pileSlot(2,2,.42,.4,ITM.milk.h+.02));const lt=tile(30.2,-10.4,IC('milk'),2.4,1.8);zone({x:30.2,z:-10.4,r:1.2,kind:'drop',type:'milk',store:SPF.lab,on:()=>has('sp1')&&!SPF.busy&&!SPF.done()});hide('sp1',lab,lt);col2(26.5,32.5,-16.4,-12.3,()=>has('sp1'));
+    const ad=grp(38,0,-14.4);mk(cylG(.3,.5,5,10),M('#7a8794'),0,2.5,0,ad);SPF.ad=grp(0,5.6,0,ad);mk(rbox(3,2,.3,.12),M('#ff6b9d'),0,0,0,SPF.ad);for(const s of[-1,1]){const p=mk(new THREE.PlaneGeometry(2.7,1.7),new THREE.MeshStandardMaterial({map:cvs(270,170,(x,w,h)=>{x.fillStyle='#fff8e1';x.fillRect(0,0,w,h);x.textAlign='center';x.textBaseline='middle';x.font=`70px ${EMO}`;x.fillText('🍫🍪',w/2,58);x.fillStyle='#b5179e';x.font=`40px ${FONT}`;x.fillText('맛있어요!',w/2,128)})}),0,0,s*.17,SPF.ad,false);if(s<0)p.rotation.y=Math.PI}hide('sp2',ad);col2(37.3,38.7,-15.1,-13.7,()=>has('sp2'));
+    S.recipe=S.recipe||{};const MAXR=3;SPF.done=()=>SELL.every(t=>(S.recipe[t]||0)>=MAXR);SPF.busy=0;
+    const NM={corn:['햇볕 카카오','별나라 카카오','황금 카카오'],popcorn:['딸기 쿠키','무지개 쿠키','왕관 쿠키'],milk:['민트 초콜릿','꿀 초콜릿','우주 초콜릿'],cheese:['생일 케이크','3층 케이크','임금님 케이크']};
+    updSpecial=dt=>{const now=performance.now()/1000;if(has('sp2'))SPF.ad.rotation.y+=dt*.6;if(!has('sp1'))return;
+      if(!SPF.busy&&SPF.lab.n>=8){SPF.busy=10;for(let i=0;i<8;i++)vanish(SPF.lab.take(),V(28.3,1.2,-12.7),.5,1.2,i*.08)}
+      if(SPF.busy>0){soup.position.y=.7+Math.sin(now*9)*.04;if(thr('bub',500))puffUp(V(28.3,1.2,-12.7),pick(cs));SPF.busy-=dt;if(SPF.busy<=0){SPF.busy=0;const at=V(29.5,4,-12.5);
+        if(S.miss||Math.random()<.6){S.miss=0;const ts=SELL.filter(t=>shelfOn(t)&&(S.recipe[t]||0)<MAXR),t=pick(ts.length?ts:SELL.filter(t=>(S.recipe[t]||0)<MAXR));if(!t)return;const l=S.recipe[t]=(S.recipe[t]||0)+1;confetti(at);sfx.fanfare();say(`🧪 새로운 맛 성공! ${josa(NM[t][l-1],'을','를')} 만들었어요. 이제 ${IC(t)} ${N(t)} 값이 10% 올라요!`,true,8)}
+        else{S.miss=1;sfx.sad();puff(at);say('🧪 이번에는 맛이 이상해요! 하지만 무엇이 안 되는지 배웠으니 다음 연구는 꼭 성공해요.',true,8)}save()}}};
+    SPF.labels=()=>{const L2=label('chip ship','',()=>TMP.set(30.2,.1,-8.6),()=>has('sp1'));L2.upd=()=>{const n=SELL.reduce((a,t)=>a+(S.recipe[t]||0),0),h=`🧪 ${SPF.done()?'모든 맛을 찾았어요!':SPF.busy?`연구하는 중 ${Math.ceil(SPF.busy)}초`:`${IC('milk')} <b>${SPF.lab.n}</b>/8개 넣으면 연구 시작`} · 새로운 맛 ${n}/12`;if(L2.h!==h){L2.h=h;L2.el.innerHTML=h}}};
+  }
+  /* ---- 눈꽃: 썰매장 ---- */
+  if(CID==='snow'){
+    for(const [x,z,s] of[[-20,-23,1.3],[-14,-27,1.7],[-7,-22,1.1],[7,-26,1.6],[13,-22,1.2],[20,-26,1.5],[40,-23,1.4],[26,-28,1.6]]){mk(cylG(.2,.28,1,7),M('#7a5232'),x,.5,z);for(let i=0;i<3;i++){mk(coneG((1.5-i*.35)*s,1.5*s,8),M('#3f8f6b',{flat:true}),x,(1.3+i*.95)*s,z);mk(coneG((1.1-i*.28)*s,.75*s,8),M('#ffffff',{flat:true}),x,(1.72+i*.95)*s,z)}}
+    const ig=grp(0,0,-24);mk(new THREE.SphereGeometry(2.6,16,10,0,Math.PI*2,0,Math.PI/2),M('#e3f3fc',{flat:true}),0,0,0,ig);const dr=mk(cylG(.9,.9,1.6,14),M('#c5e4f5'),0,.5,2.6,ig);dr.rotation.x=Math.PI/2;mk(cylG(.65,.65,.05,14),M('#35506b'),0,.45,3.42,ig,false).rotation.x=Math.PI/2;
+    for(const [x,z] of[[-3.6,-20.5],[17,-20.5]]){const s=grp(x,0,z);mk(sphG(.75,14,10),WHITE,0,.65,0,s);mk(sphG(.5,14,10),WHITE,0,1.65,0,s);const n=mk(coneG(.08,.4,7),M('#ff8c42'),0,1.68,.6,s);n.rotation.x=Math.PI/2;for(const q of[-1,1])mk(sphG(.06,6,4),DARK,q*.17,1.8,.44,s,false);mk(cylG(.3,.3,.45,12),M('#e63946'),0,2.25,0,s)}
+    // 언덕: 오른쪽 위에서 왼쪽 아래로
+    const X0=38,X1=24.5,ZH=-15.2,HH=4.2,hill=grp(0,0,0);const len=Math.hypot(X0-X1,HH),ang=Math.atan2(HH,X0-X1);const sl=mk(rbox(len,.5,3.4,.15),M('#ffffff',{r:.9}),(X0+X1)/2,HH/2-.2,ZH,hill);sl.rotation.z=ang;for(const s of[-1,1]){const r=mk(rbox(len,.3,.2,.06),M('#6ec6ea'),(X0+X1)/2,HH/2+.15,ZH+s*1.6,hill);r.rotation.z=ang}
+    for(const [x,h] of[[37,3.6],[34,2.7],[31,1.7]])mk(rbox(2.9,h,3,.2),M('#dcebf5'),x,h/2,ZH,hill);mk(rbox(2.2,.3,3.4,.08),M('#8d5a2b'),39,HH,ZH,hill);for(const s of[-1,1])mk(cylG(.09,.09,HH,8),M('#8d5a2b'),39.8,HH/2,ZH+s*1.4,hill);
+    const SEAT=6,sled=grp(X0,HH+.15,ZH);SPF.sled=sled;mk(rbox(3.2,.25,1.3,.1),M('#e63946'),0,.2,0,sled);for(const s of[-1,1])mk(rbox(3.5,.1,.12,.03),M('#ffd23f'),0,.03,s*.5,sled);const nose=mk(rbox(.3,.7,1.3,.1),M('#e63946'),-1.6,.45,0,sled);nose.rotation.z=.4;
+    const stl=tile(31,-9.4,'🛷',2.6,1.9,'rgba(29,110,170,.88)');hide('sp1',hill,sled,stl);col2(23.6,40.4,-17.2,-13.3,()=>has('sp1'));
+    const lift=grp(22.8,0,-12);mk(cylG(.1,.13,3,8),M('#4a5563'),0,1.5,0,lift);signBoard(lift,'🎿 안내원','#1d6eaa',0,2.5,.12,2);hide('sp2',lift);
+    const WAIT=[],RIDE=[],FREE=[];let run=0,arr=2,hold=0;SPF.wait=WAIT;const mkG=()=>{const g=FREE.pop()||critter({...pick(KINDS),shirt:pick(SHIRTS),pants:pick(PANTS),cap:pick(SHIRTS)});g.g.scale.setScalar(.85);g.g.visible=true;return g};
+    const back=g=>{g.g.visible=false;scene.add(g.g);FREE.push(g)};
+    SPF.launch=()=>{const n=Math.min(SEAT,WAIT.length);if(run>0||!n)return;for(let i=0;i<n;i++){const w=WAIT.shift();sled.add(w.c.g);w.c.g.position.set(-1.05+(i%3)*.95,.15,i<3?-.32:.32);w.c.g.rotation.set(0,-Math.PI/2,0);w.c.g.scale.setScalar(.62);RIDE.push(w.c)}
+      run=.001;const inc=100*K*n,cost=200*K,net=inc-cost;S.money+=net;S.total+=Math.max(0,net);D.tradeRev+=net;D.tradeN+=n;floatText(V(31,3.5,-11),`${n}명 표 +${fmt(inc)}원`);setTimeout(()=>floatText(V(33,2.6,-10),`눈 만들기 −${fmt(cost)}원`,'minus'),450);sfx.cash();
+      if(n>=5)hint('sled2','자리를 꽉 채워 출발하니 많이 벌었어요! 눈 만드는 돈은 몇 명이 타도 똑같거든요.');else if(n<=2)hint('sled1','2명 이하로 타면 눈 만드는 돈이 더 들거나 남는 게 없어요. 조금 더 기다려 봐요!')};
+    updSpecial=dt=>{const now=performance.now()/1000;if(!SPF.fl){const N_=260,p=new Float32Array(N_*3);for(let i=0;i<N_;i++){p[i*3]=rand(-22,22);p[i*3+1]=rand(0,14);p[i*3+2]=rand(-20,12)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));SPF.fl=new THREE.Points(g,new THREE.PointsMaterial({color:'#ffffff',size:.17,transparent:true,opacity:.9,depthWrite:false}));SPF.fl.frustumCulled=false;scene.add(SPF.fl)}
+      {const a=SPF.fl.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)-dt*1.3;if(y<0)y+=14;a.setY(i,y)}a.needsUpdate=true;SPF.fl.position.set(PL.p.x,0,PL.p.z)}
+      if(!has('sp1'))return;
+      arr-=dt*(has('sp2')?1.5:1)*(.6+.8*Math.max(0,Math.sin(S.t*12)));if(arr<=0){arr=rand(2.5,5);if(WAIT.length<8){const c=mkG();c.g.position.set(40,0,-11.6);scene.add(c.g);WAIT.push({c,pat:40})}}
+      for(let i=WAIT.length-1;i>=0;i--){const w=WAIT[i],tx=33+i*.95,p=w.c.g.position,d=tx-p.x,mv=Math.abs(d)>.06;if(mv)p.x+=clamp(d,-3*dt,3*dt);p.z=-12.3;faceTo(w.c.g,mv?d:0,mv?0:1,dt*8);animCritter(w.c,mv,dt,2.6,false);w.pat-=dt;if(w.pat<=0){WAIT.splice(i,1);back(w.c);floatText(V(p.x,2.4,p.z),'😴 집에 갈래','minus')}}
+      const near=Math.hypot(PL.p.x-31,PL.p.z+9.4)<1.35;if(!run){hold=near&&WAIT.length?hold+dt:0;if(hold>1||(has('sp2')&&WAIT.length>=SEAT)){hold=0;SPF.launch()}}
+      if(run>0){run+=dt;const k=clamp(run<3?(run/3)**2:1-(run-3.8)/2.6,0,1);sled.position.set(lerp(X0,X1,k),lerp(HH,0,k)+.22,ZH);sled.rotation.z=k>.97?0:ang;if(run>=3&&RIDE.length){RIDE.splice(0).forEach(back);confetti(V(X1,1.2,ZH))}if(run>6.4){run=0;sled.rotation.z=0}}};
+    SPF.labels=()=>{const L2=label('chip ship','',()=>TMP.set(31,.1,-7.6),()=>has('sp1'));L2.upd=()=>{const n=Math.min(SEAT,WAIT.length),h=`🛷 ${run?'신나게 내려가는 중!':`기다리는 손님 <b>${n}</b>/${SEAT}명 · 지금 출발하면 ${fmt((n*100-200*(n>0))*K)}원`}`;if(L2.h!==h){L2.h=h;L2.el.innerHTML=h}}};
+  }
+  /* ---- 초록 에너지: 바람개비와 배터리 ---- */
+  if(CID==='eco'){
+    for(const [x,z,w,h] of[[-16,-27,9,3],[0,-28,12,3.6],[16,-27,9,3]]){const m=mk(sphG(1,18,10),M('#79c267'),x,-.5,z,scene,false);m.scale.set(w,h+1.5,5);for(let i=0;i<4;i++){const p=mk(rbox(1.6,.08,1,.02),new THREE.MeshStandardMaterial({map:solarT,roughness:.3}),x-3+i*2,h-.3-Math.abs(i-1.5)*.35,z+2.9);p.rotation.x=.7}}
+    const TB=[];for(const [x,id] of[[25,'sp1'],[30,'sp1'],[35,'sp2'],[39.6,'sp2']]){const g=grp(x,0,-15.8);mk(cylG(.13,.24,3.6,12),WHITE,0,1.8,0,g);mk(rbox(.4,.4,.9,.12),WHITE,0,3.6,.2,g);const r=grp(0,3.6,.75,g);r.scale.setScalar(.75);mk(sphG(.22,10,8),M('#2a9d8f'),0,0,0,r);for(let i=0;i<3;i++){const b=grp(0,0,0,r);b.rotation.z=i*Math.PI*2/3;mk(rbox(.28,2.5,.07,.03),WHITE,0,1.3,0,b)}hide(id,g);TB.push({id,r});col2(x-.4,x+.4,-15.9,-15.1,()=>has(id))}
+    const bt=grp(31,0,-12.2);mk(rbox(3.4,.25,1.6,.05),M('#4a5563'),0,.12,0,bt);mk(rbox(3,1.5,1.2,.2),M('#eef6f3'),0,1,0,bt);const bar=mk(rbox(2.6,.8,.06,.02),M('#2ecc71',{em:'#2ecc71',ei:.5}),0,1.05,.62,bt,false);const et=tile(31,-9.5,'⚡',2.4,1.9,'rgba(20,120,90,.88)');hide('sp1',bt,et);col2(29.2,32.8,-13.1,-11.3,()=>has('sp1'));
+    S.bat=S.bat||0;const cap=()=>has('sp2')?80:30;let wind=1,ph=rand(0,6),acc=0;SPF.eprice=()=>Math.round(K*(42+30*Math.sin(ph))/2)*2;
+    updSpecial=dt=>{const now=performance.now()/1000;ph+=dt*.1;wind=clamp(1+Math.sin(now*.11)*.55+Math.sin(now*.37)*.3+(S.ev==='rain'?.5:0),.15,2);for(const t of TB)t.r.rotation.z-=dt*wind*2.4;if(!has('sp1'))return;
+      S.bat=Math.min(cap(),S.bat+dt*wind*.3*(has('sp2')?2:1));const k=Math.max(.02,S.bat/cap());bar.scale.x=k;bar.position.x=-1.3*(1-k);
+      if(Math.hypot(PL.p.x-31,PL.p.z+9.5)<1.3&&S.bat>=1){acc+=dt;if(acc>.12){acc=0;const n=Math.min(2,Math.floor(S.bat)),m=n*SPF.eprice();S.bat-=n;S.money+=m;S.total+=m;D.tradeN+=n;D.tradeRev+=m;sfx.coin(.6);if(thr('esell',500))floatText(V(31,2.9,-11),`⚡ +${fmt(m)}원`);hint('esell','전기를 팔았어요! 전기값은 오르내려요. 배터리에 모았다가 비쌀 때 팔면 더 많이 벌어요.')}}else acc=-.6};
+    SPF.labels=()=>{const L2=label('chip ship','',()=>TMP.set(31,.1,-7.7),()=>has('sp1'));L2.upd=()=>{const p=SPF.eprice()/K,h=`🌬️ 바람 ${wind<.6?'약함':wind<1.3?'보통':'셈'} · 🔋 <b>${Math.floor(S.bat)}</b>/${cap()} · ⚡ 1개 <b>${fmt(p*K)}원</b> ${p>=58?'지금 비싸요!':p<=28?'지금은 싸요':Math.cos(ph)>0?'오르는 중 ▲':'내리는 중 ▼'}`;if(L2.h!==h){L2.h=h;L2.el.innerHTML=h}}};
+  }
   /* ---- 유통: 배송 센터와 화물 비행기 ---- */
   if(CID==='hub'){
     const DEST=[['⚓ 곰곰 항구','#1d7fb8',24.6],['🐑 목장 도시','#6a994e',29.5],['🚗 자동차 도시','#e63946',34.4],['✈️ 먼 나라','#9b5de5',39]];
@@ -968,6 +1135,36 @@ if(TOWN){
     SPF.labels=()=>BAYS.forEach(b=>{const L2=label('chip ship','',()=>TMP.set(b.x,.1,-9.1),()=>has(b.id));L2.upd=()=>{const p=b.price(),d=p-price(b.type),h=`${b.name}<br>${IC(b.type)} <b>${fmt(p)}원</b> ${d>0?'▲':d<0?'▼':''}`;if(L2.h!==h){L2.h=h;L2.el.innerHTML=h}}});
   }
 }
+
+function puffUp(p,color){const m=new THREE.Mesh(sphG(.4,8,6),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.8,depthWrite:false}));m.position.copy(p);scene.add(m);PARTS.push({m,v:V(.3,1.5,0),r:V(),life:1.3,puff:true})}
+/* ================= 깜짝 사건(모든 시대·도시) ================= */
+const FUN={cur:null,t:50,last:'',buff:null,bt:0};
+const buffOn=k=>FUN.buff===k&&FUN.bt>0;
+const SHOP=[{k:'ad',icon:'📣',name:'광고 전단지',text:'1분 동안 손님이 훨씬 많이 와요'},{k:'run',icon:'💨',name:'바람 신발',text:'1분 동안 아주 빨리 달려요'},{k:'grow',icon:'🧪',name:'쑥쑥 영양제',text:'1분 동안 재료가 세 배 빨리 나와요'}];
+const balloon=grp();{const c=['#ff5a5f','#ffd23f','#4cc9f0'];for(let i=0;i<3;i++){const b=mk(sphG(.5,14,12),M(c[i]),(i-1)*.55,2.7+(i===1?.45:0),0,balloon);b.scale.y=1.15;const s=mk(cylG(.012,.012,1.5,4),WHITE,(i-1)*.28,1.6,0,balloon,false);s.rotation.z=-(i-1)*.35}mk(rbox(.8,.65,.8,.06),M('#ff8fab'),0,.6,0,balloon);mk(rbox(.18,.67,.82,.01,1),M('#ffd23f'),0,.6,0,balloon);mk(rbox(.82,.67,.18,.01,1),M('#ffd23f'),0,.6,0,balloon);balloon.visible=false}
+let coon=null,trader=null;
+const shopTile=tile(3,-10.6,'🛍️',2.3,1.9,'rgba(123,44,191,.88)');shopTile.visible=false;
+const funPos=()=>FUN.cur==='balloon'?TMP.set(balloon.position.x,balloon.position.y+3.9,balloon.position.z):FUN.cur==='coon'&&coon?TMP.set(coon.g.position.x,2.5,coon.g.position.z):TMP.set(3,.1,-8.9);
+const funL=label('chip truck','',funPos,()=>!!FUN.cur);
+const buffL=label('chip pad','',()=>TMP.set(PL.p.x,-.1,PL.p.z+1.1),()=>FUN.bt>0);
+buffL.upd=()=>{const s=SHOP.find(x=>x.k===FUN.buff);if(s)buffL.el.textContent=`${s.icon} ${Math.ceil(FUN.bt)}초`};
+function funStart(k){FUN.cur=k;FUN.last=k;FUN.age=0;
+  if(k==='balloon'){balloon.visible=true;balloon.position.set(pick([-16,18]),1.1,rand(-4.5,-2.5));FUN.dir=balloon.position.x<0?1:-1;funL.el.textContent='🎈 선물 풍선! 잡아요';say('🎈 선물 풍선이 날아왔어요! 얼른 달려가서 잡아요!',true,5)}
+  else if(k==='coon'){const t=pick(SELL.filter(t=>shelfOn(t)&&SH[t].store.n>=4));FUN.sh=SH[t];FUN.ty=t;if(!coon){coon=critter({ears:'cat',fur:'#8b8f98',muzzle:'#f3f3f0',shirt:'#3a3f47',pants:'#3a3f47',cap:'#2b2b2b'});FUN.bag=new Store(coon.carry,6,null,true)}scene.add(coon.g);coon.g.visible=true;coon.g.position.set(-20,0,-3);FUN.st='in';funL.el.textContent='🦝 너구리다!';say(`🦝 장난꾸러기 너구리가 ${W1(t,'을','를')} 노려요! 가까이 가서 쫓아내요!`,true,5);sfx.bad()}
+  else{FUN.it=pick(SHOP);FUN.cost=Math.round(400*K*(1+level()*.6)/100)*100;FUN.hold=0;if(!trader){trader=grp(3,0,-12.9);const c=critter({ears:'rabbit',fur:'#f4e3c8',shirt:'#7b2cbf',pants:'#3c096c',hat:'#7b2cbf',band:'#ffd23f'});c.g.position.set(-.9,0,.3);trader.add(c.g);mk(rbox(1.7,.7,1,.08),M('#8d5a2b'),.7,.75,0,trader);mk(rbox(2,.15,1.4,.05),texMat(stripeTex('#7b2cbf','#ffd23f',8)),.7,2.2,0,trader);for(const s of[-1,1]){mk(cylG(.05,.05,1.5,6),M('#5c3b22'),.7+s*.8,1.5,0,trader);const w=mk(cylG(.35,.35,.12,14),M('#5c3b22'),.7+s*.55,.35,.55,trader);w.rotation.x=Math.PI/2}}trader.visible=shopTile.visible=true;
+    funL.el.innerHTML=`${FUN.it.icon} ${FUN.it.name} ${fmt(FUN.cost)}원<br>${FUN.it.text}`;say(`🐰 떠돌이 상인이 왔어요! ${josa(FUN.it.name,'을','를')} ${fmt(FUN.cost)}원에 팔아요. 살 만한지 곰곰이 생각해 봐요.`,true,7)}}
+function funEnd(){if(coon)coon.g.visible=false;balloon.visible=false;if(trader)trader.visible=false;shopTile.visible=false;FUN.cur=null;FUN.t=rand(50,85)}
+function updFun(dt){if(FUN.bt>0)FUN.bt-=dt;
+  if(!FUN.cur){if(S.tut<TUT.length||!has('pops'))return;FUN.t-=dt;if(FUN.t>0)return;const c=['balloon'];if(SELL.some(t=>shelfOn(t)&&SH[t].store.n>=4))c.push('coon');if(FUN.bt<=0)c.push('shop');const o=c.filter(k=>k!==FUN.last);funStart(pick(o.length?o:c));return}
+  FUN.age+=dt;const now=performance.now()/1000;
+  if(FUN.cur==='balloon'){const p=balloon.position;p.x+=FUN.dir*dt*1.5;p.y=1.1+Math.sin(now*2)*.25;balloon.rotation.z=Math.sin(now*1.6)*.07;if(Math.hypot(p.x-PL.p.x,p.z-PL.p.z)<1.5){const m=Math.round(rand(200,450)*K*(1+level()*.4)/10)*10;S.money+=m;S.total+=m;D.gift+=m;confetti(V(p.x,2,p.z));sfx.good();floatText(V(p.x,3,p.z),`🎁 +${fmt(m)}원`);funEnd()}else if(FUN.age>24)funEnd()}
+  else if(FUN.cur==='coon'){const p=coon.g.position,go=(x,z,v)=>{const dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz);if(d<.15)return true;const s=Math.min(d,v*dt);p.x+=dx/d*s;p.z+=dz/d*s;faceTo(coon.g,dx,dz,dt*10);return false};
+    if(FUN.st!=='flee'&&Math.hypot(p.x-PL.p.x,p.z-PL.p.z)<1.5){const n=FUN.bag.n;while(FUN.bag.n>0){const m=FUN.bag.take();if(FUN.sh.store.room()>0)FUN.sh.store.push(m,.5,1.6);else vanish(m,V(p.x,.2,p.z),.3,.8)}FUN.st='flee';funL.el.textContent='🦝 앗, 들켰다!';sfx.good();say(n?`잘했어요! 너구리가 가져가던 ${W1(FUN.ty,'을','를')} 되찾았어요.`:'잘했어요! 너구리가 깜짝 놀라 도망가요.',true,5)}
+    if(FUN.st==='in'){if(go(FUN.sh.x+.3,-.5,3)){FUN.st='grab';FUN.acc=0}}
+    else if(FUN.st==='grab'){FUN.acc+=dt;if(FUN.acc>.5){FUN.acc=0;if(FUN.bag.n<4&&FUN.sh.store.n>0)FUN.bag.push(FUN.sh.store.take(),.3,.8);else FUN.st='out'}}
+    else if(go(-21,-3,FUN.st==='flee'?7:3.6)){if(FUN.bag.n){say(`🦝 너구리가 ${FUN.bag.n}개를 가져갔어요. 다음에는 진열대를 잘 살펴봐요!`,true,5);sfx.sad()}FUN.bag.clear();funEnd();return}
+    animCritter(coon,FUN.st!=='grab',dt,4,FUN.bag.n>0)}
+  else{const near=Math.hypot(PL.p.x-3,PL.p.z+10.6)<1.25;if(near&&S.money>=FUN.cost){FUN.hold+=dt;if(FUN.hold>1.3){S.money-=FUN.cost;D.shop+=FUN.cost;FUN.buff=FUN.it.k;FUN.bt=60;sfx.unlock();confetti(V(3,1.5,-11));say(`${FUN.it.icon} ${FUN.it.name}! ${FUN.it.text}.`,true,5);funEnd()}}else{if(near&&!FUN.hold&&thr('poor',4000))say('돈이 조금 모자라요. 다음에 또 만나요!',true,4);FUN.hold=0}if(FUN.cur&&FUN.age>40)funEnd()}}
 
 /* ================= 일꾼 ================= */
 const WORKERS=[];
@@ -1076,7 +1273,7 @@ let spawnT=1.5,payT=0;
 function priceBoost(){const ts=SELL.filter(shelfOn);return ts.reduce((a,t)=>a+(pmOf(t)<1?1+(1-pmOf(t))*.9:1),0)/Math.max(1,ts.length)}
 function updCust(dt){
   const pop=popN();const maxC=Math.min(20,4+Math.floor(pop/3));const H=HAP().h;
-  const rate=(EV().spawn||1)*(1+Math.min(pop,60)*.04)*(.6+H/100*.8)*priceBoost()*(has('theme')?1.25:1);
+  const rate=(EV().spawn||1)*(1+Math.min(pop,60)*.04)*(.6+H/100*.8)*priceBoost()*(has('theme')?1.25:1)*(buffOn('ad')?1.8:1)*(CID==='sweet'&&has('sp2')?1.3:1);
   spawnT-=dt;if(spawnT<=0){spawnT=rand(4.2,6.4)/rate;if(CUST.length<maxC)new Cust(pick(spawnPts()))}
   for(let i=CUST.length-1;i>=0;i--)CUST[i]&&CUST[i].update(dt);
   const head=QUEUE[0],me=inZone(cashierZ,PL.p),staff=has('cashier');
@@ -1192,7 +1389,7 @@ addEventListener('keydown',e=>{KEYS[e.key.toLowerCase()]=1;ac()});addEventListen
 let tickAcc=0,onPad=null;
 function updPlayer(dt){let mx=joy.dx+((KEYS.arrowright||KEYS.d)?1:0)-((KEYS.arrowleft||KEYS.a)?1:0),mz=joy.dy+((KEYS.arrowdown||KEYS.s)?1:0)-((KEYS.arrowup||KEYS.w)?1:0);
   const L=Math.hypot(mx,mz);if(L>1){mx/=L;mz/=L}const mag=Math.min(1,L);PL.moving=mag>.12;
-  if(PL.moving){const sp=PL.speed*clamp(mag*1.25,.35,1);PL.p.x+=mx*sp*dt;PL.p.z+=mz*sp*dt;faceTo(PL.c.g,mx,mz,dt*14)}
+  if(PL.moving){const sp=PL.speed*(buffOn('run')?1.5:1)*clamp(mag*1.25,.35,1);PL.p.x+=mx*sp*dt;PL.p.z+=mz*sp*dt;faceTo(PL.c.g,mx,mz,dt*14)}
   collide(PL.p);PL.p.x=clamp(PL.p.x,-20.6,40.4);PL.p.z=clamp(PL.p.z,-17,38.5);
   animCritter(PL.c,PL.moving,dt,PL.speed*.8,PL.carry.n>0);PL.lean=lerp(PL.lean,PL.moving?.1:0,.1);PL.c.carry.rotation.x=-PL.lean*Math.min(1,PL.carry.n/6);
   ring.position.set(PL.p.x,.09,PL.p.z);ring.scale.setScalar(1+Math.sin(performance.now()/300)*.05);
@@ -1295,7 +1492,7 @@ function endDay(){paused=true;
   const tax=has('cityhall')?popN()*TAXR[S.tax]*K:0,up=upkeep(),ul=PADS.filter(p=>has(p.id)&&p.upkeep);const loanInt=S.loan>0?Math.ceil(S.loan*.05/10)*10:0;S.loan+=loanInt;
   S.money+=tax-up-wages;
   S.ev=nextEvent();const tom=EV();
-  const rev=SELL.reduce((a,t)=>a+(D.rev[t]||0),0);const net=rev+D.tips+interest+tax+D.orderRev+D.tradeRev-wages-up-loanInt;
+  const rev=SELL.reduce((a,t)=>a+(D.rev[t]||0),0);const net=rev+D.tips+interest+tax+D.orderRev+D.tradeRev+D.gift-D.shop-wages-up-loanInt;
   const rows=SELL.filter(t=>D.sold[t]).map(t=>`<tr><td>${IC(t)} ${N(t)} ${D.sold[t]}개</td><td class="n plus">+${fmt(D.rev[t])}원</td></tr>`).join('')||'<tr><td>오늘은 가게에서 판 물건이 없어요</td><td class="n">0원</td></tr>';
   const lostT=Object.keys(D.lost).sort((a,b)=>D.lost[b]-D.lost[a]);
   let tipTxt;const best=SELL.filter(t=>D.rev[t]).sort((a,b)=>D.rev[b]-D.rev[a])[0];
@@ -1308,8 +1505,8 @@ function endDay(){paused=true;
   const bonus=(100*Math.min(5,1+Math.floor(S.day/2)))*K*(has('school')?2:1)*(has('library')?1.5:1);
   const H=HAP();
   sheet.innerHTML=`<h2>🌙 ${S.day}일째 장부</h2><p>오늘 ${D.served}명의 손님에게 물건을 팔았어요. 행복도 ${face(H.h)} ${H.h}</p>
-  <h3>들어온 돈</h3><table class="led">${rows}${D.orderRev?`<tr><td>🚚 트럭 주문 ${D.orders}건</td><td class="n plus">+${fmt(D.orderRev)}원</td></tr>`:''}${D.tradeRev?`<tr><td>🚛 다른 도시로 보낸 물건 ${D.tradeN}개</td><td class="n plus">+${fmt(D.tradeRev)}원</td></tr>`:''}${D.tips?`<tr><td>🌳 팁</td><td class="n plus">+${fmt(D.tips)}원</td></tr>`:''}${tax?`<tr><td>🏛️ 세금 (주민 ${popN()}명 × ${fmt(TAXR[S.tax]*K)}원)</td><td class="n plus">+${fmt(tax)}원</td></tr>`:''}${interest?`<tr><td>🏦 은행 이자 (저금의 3%)</td><td class="n plus">+${fmt(interest)}원</td></tr>`:''}</table>
-  ${wages||up||loanInt?`<h3>나간 돈</h3><table class="led">${wl.map(p=>`<tr><td>${p.icon} ${p.name.replace(' 고용','')} 일당</td><td class="n minus">−${fmt(p.wage)}원</td></tr>`).join('')}${ul.map(p=>`<tr><td>${p.icon} ${p.name} 유지비</td><td class="n minus">−${fmt(p.upkeep)}원</td></tr>`).join('')}${loanInt?`<tr><td>💳 대출 이자 (빚에 더해져요)</td><td class="n minus">−${fmt(loanInt)}원</td></tr>`:''}</table>`:''}
+  <h3>들어온 돈</h3><table class="led">${rows}${D.orderRev?`<tr><td>🚚 트럭 주문 ${D.orders}건</td><td class="n plus">+${fmt(D.orderRev)}원</td></tr>`:''}${D.tradeRev?`<tr><td>${(STG.led||['🚛 다른 도시로 보낸 물건','개'])[0]} ${D.tradeN}${(STG.led||['','개'])[1]}</td><td class="n ${D.tradeRev>0?'plus':'minus'}">${D.tradeRev>0?'+':'−'}${fmt(Math.abs(D.tradeRev))}원</td></tr>`:''}${D.gift?`<tr><td>🎈 선물 풍선</td><td class="n plus">+${fmt(D.gift)}원</td></tr>`:''}${D.tips?`<tr><td>🌳 팁</td><td class="n plus">+${fmt(D.tips)}원</td></tr>`:''}${tax?`<tr><td>🏛️ 세금 (주민 ${popN()}명 × ${fmt(TAXR[S.tax]*K)}원)</td><td class="n plus">+${fmt(tax)}원</td></tr>`:''}${interest?`<tr><td>🏦 은행 이자 (저금의 3%)</td><td class="n plus">+${fmt(interest)}원</td></tr>`:''}</table>
+  ${wages||up||loanInt||D.shop?`<h3>나간 돈</h3><table class="led">${wl.map(p=>`<tr><td>${p.icon} ${p.name.replace(' 고용','')} 일당</td><td class="n minus">−${fmt(p.wage)}원</td></tr>`).join('')}${ul.map(p=>`<tr><td>${p.icon} ${p.name} 유지비</td><td class="n minus">−${fmt(p.upkeep)}원</td></tr>`).join('')}${D.shop?`<tr><td>🐰 떠돌이 상인에게 산 물건</td><td class="n minus">−${fmt(D.shop)}원</td></tr>`:''}${loanInt?`<tr><td>💳 대출 이자 (빚에 더해져요)</td><td class="n minus">−${fmt(loanInt)}원</td></tr>`:''}</table>`:''}
   <table class="led"><tr class="sum"><td>오늘 남은 돈 (순이익)</td><td class="n ${net>=0?'plus':'minus'}">${net>=0?'+':'−'}${fmt(Math.abs(net))}원</td></tr></table>
   ${D.invest?`<p>🏗️ 오늘 건물·기계를 사는 데 ${fmt(D.invest)}원을 썼어요. 이건 <b>투자</b>예요 — 내일도 계속 돈을 벌어 주니까 그냥 쓴 돈과 따로 적어요.</p>`:''}
   ${S.loan>0?`<p>💳 남은 빚: ${fmt(S.loan)}원 — 💼 경영에서 갚을 수 있어요.</p>`:''}
@@ -1345,16 +1542,16 @@ function renderBiz(){const ts=SELL.filter(shelfOn),H=HAP();
 /* ================= 시대 넘어가기 ================= */
 function chainHTML(st){const it=st.items;return `${it.corn[1]} ${it.corn[0]} → ${it.popcorn[1]} ${it.popcorn[0]}<br>${it.corn[1]} ${it.corn[0]} → ${st.unitName} → ${it.milk[1]} ${it.milk[0]} → ${it.cheese[1]} ${it.cheese[0]}`}
 function goTown(id){save();resetting=true;try{if(id)localStorage.setItem(CURKEY,id);else localStorage.removeItem(CURKEY);sessionStorage.setItem('gomgom-go','1')}catch(e){}location.reload()}
-function openMap(){paused=true;const row=(id,icon,title,city,chain,about,done,prog)=>`<button class="btn town${id===CID?' here':''}" data-town="${id}"><span class="ti">${icon}</span><span class="tb"><b>${title}</b> <small>${city}</small> <span class="tc">${chain}</span><br><small>${about}</small></span><span class="ts">${done?'🏅 ':''}${id===CID?'지금 여기':prog}</span></button>`;
+function openMap(){paused=true;const row=(id,icon,title,city,chain,about,done,prog)=>`<button class="btn town${id===CID?' here':''}" data-town="${id}"><span class="ti">${icon}</span><span class="tb"><b>${title}</b> <span class="tc">${chain}</span><br><small>${about}</small></span><span class="ts">${done?'🏅 ':''}${id===CID?'지금 여기':prog}</span></button>`;
   const e=CID?peek(''):S,eS=STAGES[clamp((e&&e.stage)|0,1,4)-1];
   const ch=t=>Object.values(t.items).map(i=>i[1]).join(' ');
   save();let h=`<h2>🗺️ 곰곰 나라 지도</h2><p>가고 싶은 도시를 골라요. 도시마다 돈과 건물이 따로 저장돼서, 언제든 돌아올 수 있어요.</p><div class="opts">`;
-  h+=row('',eS.icon,'시대 여행',`${eS.era} · ${eS.city}`,ch(eS),'농장 → 빵 → 공장 → 미래로 시대를 넘어가요.',e&&e.finished,e&&(e.total>0||e.stage>1)?`${e.day}일째`:'새로 시작');
+  sheet.classList.remove('wide');h+=row('',eS.icon,`시대 여행 · ${eS.era}`,eS.city,ch(eS),'농장 → 빵 → 공장 → 미래로 시대를 넘어가요.',e&&e.finished,e&&(e.total>0||e.stage>1)?`${e.day}일째`:'새로 시작');
   for(const t of TOWNS){const v=t.id===CID?S:peek(t.id);h+=row(t.id,t.icon,t.era,t.city,ch(t),t.about,v&&v.un&&v.un.gate,v&&(v.total>0||Object.keys(v.un||{}).length)?`${v.day}일째`:'새 도시!')}
   h+=`</div><button class="btn ghost" id="mapClose" style="width:100%;margin-top:12px">닫기</button>`;
-  const started=!$('#start');sheet.innerHTML=h;modal.hidden=false;sheet.scrollTop=0;
-  $('#mapClose').onclick=()=>{modal.hidden=true;if(started)paused=false};
-  sheet.querySelectorAll('[data-town]').forEach(b=>b.onclick=()=>{if(b.dataset.town===CID){modal.hidden=true;if(started)paused=false;else begin()}else goTown(b.dataset.town)})}
+  const started=!$('#start');sheet.innerHTML=h;sheet.classList.add('wide');modal.hidden=false;sheet.scrollTop=0;
+  $('#mapClose').onclick=()=>{sheet.classList.remove('wide');modal.hidden=true;if(started)paused=false};
+  sheet.querySelectorAll('[data-town]').forEach(b=>b.onclick=()=>{if(b.dataset.town===CID){sheet.classList.remove('wide');modal.hidden=true;if(started)paused=false;else begin()}else goTown(b.dataset.town)})}
 function showTownClear(){paused=true;sfx.fanfare();
   sheet.innerHTML=`<div class="card big"><h2>🏅 ${STG.city} 완성!</h2><p>${S.day}일 만에 ${josa(STG.era,'을','를')} 모두 키웠어요!<br>번 돈 ${fmt(S.total)}원 · 퀴즈 별 ⭐${S.stars}</p></div><p>💡 ${STG.learn}</p><p>도시 지도에 금메달이 걸렸어요. 다른 도시도 키워 볼까요?</p><button class="btn go" id="tcMap">🗺️ 다른 도시 고르기</button><button class="btn ghost" id="tcStay" style="width:100%;margin-top:10px">여기서 계속 놀기</button>`;
   modal.hidden=false;speak(`${STG.city} 완성! 정말 대단해요!`);S.finished=1;save();
@@ -1373,19 +1570,19 @@ function showIntro(){paused=true;sheet.innerHTML=`<div class="card big"><h2>${ST
   speak(`${STG.era}에 왔어요! 이번에는 ${ro(N('corn'))} 시작해요.`);$('#inGo').onclick=()=>{S.intro=1;modal.hidden=true;paused=false;save();if(S.tut<TUT.length)say(TUT[S.tut].t,true,8)}}
 
 /* ================= 메뉴 ================= */
-function ledgerNow(){const rev=SELL.reduce((a,t)=>a+(D.rev[t]||0),0);return `<h2>📒 오늘 장부 (지금까지)</h2><table class="led">${SELL.filter(t=>D.sold[t]).map(t=>`<tr><td>${IC(t)} ${N(t)} ${D.sold[t]}개</td><td class="n plus">+${fmt(D.rev[t])}원</td></tr>`).join('')||'<tr><td>아직 판 물건이 없어요</td><td></td></tr>'}${D.orderRev?`<tr><td>🚚 트럭 주문</td><td class="n plus">+${fmt(D.orderRev)}원</td></tr>`:''}${D.tradeRev?`<tr><td>🚛 다른 도시로 보낸 물건 ${D.tradeN}개</td><td class="n plus">+${fmt(D.tradeRev)}원</td></tr>`:''}<tr class="sum"><td>번 돈 합계</td><td class="n plus">${fmt(rev+D.tips+D.orderRev+D.tradeRev)}원</td></tr></table><p>투자한 돈: ${fmt(D.invest)}원 · 품절로 놓친 손님: ${D.lostN}명 · 비싸서 안 산 손님: ${D.priceyN}명 · 퀴즈 별 ⭐${S.stars}</p>`}
+function ledgerNow(){const rev=SELL.reduce((a,t)=>a+(D.rev[t]||0),0);return `<h2>📒 오늘 장부 (지금까지)</h2><table class="led">${SELL.filter(t=>D.sold[t]).map(t=>`<tr><td>${IC(t)} ${N(t)} ${D.sold[t]}개</td><td class="n plus">+${fmt(D.rev[t])}원</td></tr>`).join('')||'<tr><td>아직 판 물건이 없어요</td><td></td></tr>'}${D.orderRev?`<tr><td>🚚 트럭 주문</td><td class="n plus">+${fmt(D.orderRev)}원</td></tr>`:''}${D.tradeRev?`<tr><td>${(STG.led||['🚛 다른 도시로 보낸 물건','개'])[0]} ${D.tradeN}${(STG.led||['','개'])[1]}</td><td class="n ${D.tradeRev>0?'plus':'minus'}">${D.tradeRev>0?'+':'−'}${fmt(Math.abs(D.tradeRev))}원</td></tr>`:''}${D.gift?`<tr><td>🎈 선물 풍선</td><td class="n plus">+${fmt(D.gift)}원</td></tr>`:''}<tr class="sum"><td>번 돈 합계</td><td class="n plus">${fmt(rev+D.tips+D.orderRev+D.tradeRev+D.gift)}원</td></tr></table><p>투자한 돈: ${fmt(D.invest)}원 · 품절로 놓친 손님: ${D.lostN}명 · 비싸서 안 산 손님: ${D.priceyN}명 · 퀴즈 별 ⭐${S.stars}</p>`}
 function openMenu(){paused=true;const hist=(S.hist||[]).map(h=>`${STAGES[h.stage-1].icon} ${STAGES[h.stage-1].city} — ${h.day}일, ${fmt(h.total)}원`).join('<br>');
-  sheet.innerHTML=`<h2>☰ 메뉴</h2><p>${STG.icon} 지금: ${STG.era}${TOWN?` · ${STG.city}`:` (${STG.n}/4)`}</p>${hist?`<p><small>🏆 지나온 시대<br>${hist}</small></p>`:''}<div class="opts" style="margin-top:12px"><button class="btn ok" id="mMap">🗺️ 도시 고르기 (어촌·축산·공장·유통)</button><button class="btn" id="mLed">📒 오늘 장부 보기</button><button class="btn" id="mHelp">❓ 어떻게 해요?</button><button class="btn" id="mReset">🔄 처음부터 다시 하기</button><button class="btn go" id="mClose">계속하기</button></div><div id="mBody"></div>`;modal.hidden=false;
+  sheet.innerHTML=`<h2>☰ 메뉴</h2><p>${STG.icon} 지금: ${STG.era}${TOWN?` · ${STG.city}`:` (${STG.n}/4)`}</p>${hist?`<p><small>🏆 지나온 시대<br>${hist}</small></p>`:''}<div class="opts" style="margin-top:12px"><button class="btn ok" id="mMap">🗺️ 도시 고르기 (특산 도시 ${TOWNS.length}곳)</button><button class="btn" id="mLed">📒 오늘 장부 보기</button><button class="btn" id="mHelp">❓ 어떻게 해요?</button><button class="btn" id="mReset">🔄 처음부터 다시 하기</button><button class="btn go" id="mClose">계속하기</button></div><div id="mBody"></div>`;modal.hidden=false;
   $('#mClose').onclick=()=>{modal.hidden=true;paused=false};
   $('#mMap').onclick=openMap;
   $('#mLed').onclick=()=>{$('#mBody').innerHTML=ledgerNow()};
-  $('#mHelp').onclick=()=>{$('#mBody').innerHTML=`<h3>놀이 방법</h3><p>👆 화면 아무 데나 손가락을 대고 밀면 곰곰이가 걸어가요.</p><p>${IC('corn')} ${josa(STG.place||'밭','을','를')} 지나가면 재료를 모아요. 기계 옆 자리에 서면 재료를 넣고, 반대편 자리에서 만든 물건을 집어요.</p><p>🛒 진열대 앞 자리에 서면 물건을 올려요. 🧾 계산대에 서면 손님에게 돈을 받고, 💵 초록 자리에서 돈을 주워요.</p><p>🟩 초록 숫자 자리에 서 있으면 돈을 내고 새 건물을 사요. 한 번에 다 못 내도 낸 돈은 남아 있어요.</p><p>🚚 트럭 주문이 오면 물건을 주황 트럭 자리에 실어요. 💼 경영에서 값·세금·대출을 정해요.</p><p>🏙️ ${TOWN?'도시를 다 키우고 마지막 건물(보라색 자리)을 사면 금메달을 받아요.':'도시를 다 키우고 마지막 건물(보라색 자리)을 사면 다음 시대로 가요: 농장 → 빵 → 공장 → 미래.'}</p><p>🗺️ 도시 고르기에서 어촌·축산·공장·유통 도시로 언제든 갈 수 있어요. 도시마다 따로 저장돼요.</p><h3>배우는 것</h3><p>가공, 수요와 공급(인기 있으면 값이 오르고 너무 많으면 내려요), 가격과 손님 수, 계약(주문), 투자와 일당, 세금과 공공시설, 저금과 이자, 빚과 이자.</p>`};
+  $('#mHelp').onclick=()=>{$('#mBody').innerHTML=`<h3>놀이 방법</h3><p>👆 화면 아무 데나 손가락을 대고 밀면 곰곰이가 걸어가요.</p><p>${IC('corn')} ${josa(STG.place||'밭','을','를')} 지나가면 재료를 모아요. 기계 옆 자리에 서면 재료를 넣고, 반대편 자리에서 만든 물건을 집어요.</p><p>🛒 진열대 앞 자리에 서면 물건을 올려요. 🧾 계산대에 서면 손님에게 돈을 받고, 💵 초록 자리에서 돈을 주워요.</p><p>🟩 초록 숫자 자리에 서 있으면 돈을 내고 새 건물을 사요. 한 번에 다 못 내도 낸 돈은 남아 있어요.</p><p>🚚 트럭 주문이 오면 물건을 주황 트럭 자리에 실어요. 💼 경영에서 값·세금·대출을 정해요.</p><p>🏙️ ${TOWN?'도시를 다 키우고 마지막 건물(보라색 자리)을 사면 금메달을 받아요.':'도시를 다 키우고 마지막 건물(보라색 자리)을 사면 다음 시대로 가요: 농장 → 빵 → 공장 → 미래.'}</p><p>🗺️ 도시 고르기에서 특산 도시 8곳으로 언제든 갈 수 있어요. 도시마다 따로 저장돼요.</p><p>🎈 가끔 깜짝 사건이 생겨요. 선물 풍선은 달려가서 잡고, 🦝 너구리는 가까이 가서 쫓아내요. 🐰 떠돌이 상인의 물건은 1분 동안 힘을 줘요.</p><h3>배우는 것</h3><p>가공, 수요와 공급(인기 있으면 값이 오르고 너무 많으면 내려요), 가격과 손님 수, 계약(주문), 투자와 일당, 세금과 공공시설, 저금과 이자, 빚과 이자.</p>`};
   $('#mReset').onclick=()=>{$('#mBody').innerHTML=`<p>정말 처음부터 할까요? ${RESETT}</p><div class="row"><button class="btn no" id="rYes">네, 처음부터</button><button class="btn ghost" id="rNo">아니요</button></div>`;$('#rYes').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}resetting=true;location.reload()};$('#rNo').onclick=()=>{$('#mBody').innerHTML=''}}}
 let resetting=false;
 const RESETT=TOWN?`${STG.city}의 돈과 건물이 없어져요. 다른 도시는 그대로예요.`:'시대 여행의 모든 기록과 건물이 없어져요. 다른 도시는 그대로예요.';
 
 /* ================= 저장 ================= */
-const STORES=()=>({...(SPF.out?{spOut:SPF.out}:{}),...(SPF.feed?{spIn:SPF.feed}:{}),sCorn:SH.corn.store,sPop:SH.popcorn.store,sMilk:SH.milk.store,sCheese:SH.cheese.store,popIn:MACH.pop.inS,popOut:MACH.pop.outS,chIn:MACH.cheese.inS,chOut:MACH.cheese.outS,trough:BARN.trough,milk:BARN.milk});
+const STORES=()=>({...(SPF.lab?{spLab:SPF.lab}:{}),...(SPF.out?{spOut:SPF.out}:{}),...(SPF.feed?{spIn:SPF.feed}:{}),sCorn:SH.corn.store,sPop:SH.popcorn.store,sMilk:SH.milk.store,sCheese:SH.cheese.store,popIn:MACH.pop.inS,popOut:MACH.pop.outS,chIn:MACH.cheese.inS,chOut:MACH.cheese.outS,trough:BARN.trough,milk:BARN.milk});
 function save(){if(resetting)return;try{const st={};for(const [k,s] of Object.entries(STORES()))if(s.n)st[k]=[s.type(),s.n];st.carry=PL.carry.items.map(m=>m.userData.type);S.stock=st;S.cash=CASH.value;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){for(const p of PADS)if(S.un[p.id]&&p.id!=='gate')unlock(p.id,true);if(S.un.gate){S.un.gate=1;(REV.gate||[]).forEach(o=>reveal(o,true))}
   const st=S.stock||{},ss=STORES();for(const [k,v] of Object.entries(st)){if(k==='carry')continue;if(ss[k]&&v&&v[0]&&ITM[v[0]])ss[k].fill(v[0],v[1])}(st.carry||[]).forEach(t=>ITM[t]&&PL.carry.fill(t,1));
@@ -1411,7 +1608,7 @@ function updWorld(dt){const lv=level(),active=Math.min(CARS.length,2+lv);
   if(has('theme')){THEME.wheel.rotation.z=now*.25;THEME.cabs.forEach(c=>c.rotation.z=-THEME.wheel.rotation.z);THEME.car.rotation.y=now*.8;THEME.horses.forEach((h,i)=>h.position.y=1+Math.sin(now*3+i)*.25)}
   if(GATE.globe)GATE.globe.rotation.y=now*.4;if(GATE.balloons&&!gateAnim)GATE.balloons.forEach((b,i)=>b.rotation.z=Math.sin(now*1.5+i)*.08)}
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-(loop.last||now))/1000);loop.last=now;if(paused&&joy.on)jReset();
-  if(!paused){updPlayer(dt);updPlants(dt);updMach(dt);updCows(dt);updCust(dt);WORKERS.forEach(w=>w.update(dt));updOrders(dt);updSpecial(dt);updDay(dt);saveAcc+=dt;if(saveAcc>5){saveAcc=0;save()}}
+  if(!paused){updPlayer(dt);updPlants(dt);updMach(dt);updCows(dt);updCust(dt);WORKERS.forEach(w=>w.update(dt));updOrders(dt);updSpecial(dt);updFun(dt);updDay(dt);saveAcc+=dt;if(saveAcc>5){saveAcc=0;save()}}
   updWorld(paused?0:dt);updGateAnim(dt);updPads();updFly(dt);updAnims(dt);updParts(dt);updGuide(dt);applyLight();updCamera(dt);updHUD();updGoal();
   renderer.render(scene,camera);updLabels();
   fpsAcc+=dt;fpsN++;if(fpsAcc>2){const fps=fpsN/fpsAcc;if(fps<34&&PR>1){slow++;if(slow>=2){PR=Math.max(1,PR-.35);renderer.setPixelRatio(PR);resize();slow=0}}else slow=0;fpsAcc=0;fpsN=0}}
@@ -1431,10 +1628,10 @@ function begin(){ac();$('#start').remove();paused=false;
   if(S.tut<TUT.length)say(TUT[S.tut].t,true,8);else{const e=EV();say(`${STG.icon} ${S.day}일째! ${e.icon} ${e.title}. ${e.text}`,true,6)}}
 const fontsReady=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve();
 fontsReady.then(()=>{$('#startBtns').innerHTML=hasSave?`<button class="btn go" id="sGo">▶ 이어하기 (${STG.era} ${S.day}일째)</button><button class="btn ghost" id="sNew" style="margin-top:10px">처음부터</button>`:`<button class="btn go" id="sGo">▶ 시작하기</button>`;
-  $('#startBtns').insertAdjacentHTML('beforeend','<button class="btn ok" id="sMap" style="margin-top:10px">🗺️ 도시 고르기 · 어촌 축산 공장 유통</button>');$('#sMap').onclick=()=>{ac();openMap()};
+  $('#startBtns').insertAdjacentHTML('beforeend','<button class="btn ok" id="sMap" style="margin-top:10px">🗺️ 도시 고르기 · 공룡 과자 눈꽃 어촌…</button>');$('#sMap').onclick=()=>{ac();openMap()};
   $('#sGo').onclick=begin;let go=false;try{go=sessionStorage.getItem('gomgom-go');sessionStorage.removeItem('gomgom-go')}catch(e){}if(go){begin();return}const n=$('#sNew');if(n)n.onclick=()=>{$('#startBtns').innerHTML=`<p>${RESETT} 정말 처음부터 할까요?</p><button class="btn no" id="sYes">네, 처음부터</button><button class="btn ghost" id="sNo">아니요</button>`;$('#sYes').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}resetting=true;location.reload()};$('#sNo').onclick=()=>location.reload()}});
-window.__G={SPF,goTown,openMap,newDay,say,KEY,S,PL,SH,MACH,BARN,CASH,PADS,CUST,ORD,TRUCK,unlock,newOrder,openBiz,showStageClear,get D(){return D},endDay,happy,
-  step:(n,dt=1/60)=>{for(let i=0;i<n;i++){updPlayer(dt);updPlants(dt);updMach(dt);updCows(dt);updCust(dt);WORKERS.forEach(w=>w.update(dt));updOrders(dt);updSpecial(dt);updFly(dt);updAnims(dt);updWorld(dt);updGateAnim(dt)}}};
+window.__G={SPF,FUN,funStart,funEnd,goTown,openMap,newDay,say,KEY,S,PL,SH,MACH,BARN,CASH,PADS,CUST,ORD,TRUCK,unlock,newOrder,openBiz,showStageClear,get D(){return D},endDay,happy,
+  step:(n,dt=1/60)=>{for(let i=0;i<n;i++){updPlayer(dt);updPlants(dt);updMach(dt);updCows(dt);updCust(dt);WORKERS.forEach(w=>w.update(dt));updOrders(dt);updSpecial(dt);updFun(dt);updFly(dt);updAnims(dt);updWorld(dt);updGateAnim(dt)}}};
 try{if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
