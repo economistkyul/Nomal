@@ -142,7 +142,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 <div id="coinp"></div>
 <h3>게임별 단계 (맞히면 저절로 올라가요)</h3>
 <div class="stc" id="stc"></div>
-<div class="r"><button class="bk sb" id="snd">소리 켬</button><button class="bk sb danger" id="reset">처음부터 다시</button></div>
+<div class="r"><button class="bk sb" id="snd">소리 켬</button><button class="bk sb" id="vce">읽어 주기 켬</button><button class="bk sb danger" id="reset">처음부터 다시</button></div>
 <ul>
 <li>용돈 코인: 한 번에 맞히면 4~10코인(단계가 높을수록 많이), 다시 생각해서 맞히면 1코인, 5연속 정답 +5, 레벨 업 +10, 오늘의 도전 완료 +20, 보물상자 +15, 이벤트 클리어 +15. 세계섬 지도는 처음 맞춘 조각마다 1코인(틀렸던 조각·힌트 본 조각 제외), 지도 하나를 다 채우면 3+조각 수의 절반만큼 받아요(다시 하기는 조각 코인 없음). 하루 최대 300코인, 1코인 = 10원이 기본이라 주말 이틀을 열심히 하면 약 6,000원, 두 달(주말 8~9번)이면 4~5만 원쯤 모여요. 체험 모드에서는 코인이 쌓이지 않고, '처음부터 다시'를 눌러도 코인과 지급 기록은 남아요.</li>
 <li>한 번에 맞히면 별을 받고, 그 게임의 단계가 조금씩 올라가요. 단계에 끝은 없어요 — 게임마다 30~56단계까지 판이 커지고 규칙이 늘어나며, 그 뒤는 가장 어려운 문제가 섞여 나오는 '마스터' 단계예요. 틀린 뒤 맞히면 단계가 살짝 내려가 아이 수준에 맞춰져요.</li>
@@ -174,6 +174,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 .ctop{display:flex;justify-content:center;gap:8px;align-items:center}
 .q{font-size:clamp(27px,6.5vw,36px);margin:4px 0 0;line-height:1.15;text-align:center;text-wrap:balance}
 .sub{text-align:center;color:var(--soft);margin:2px 0 0;font-size:16px}
+.ctop{position:relative}.say{width:48px;height:48px;border-radius:50%;font-size:22px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none}.ctop .say{position:absolute;right:0;top:-4px}.wsay{display:flex;align-items:center;gap:8px}.wsay .fb{flex:1}.esay{display:flex;justify-content:center;margin:4px 0}.say.talk{background:#ffe27a}
 .play{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:8px}
 .stage{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-end}
 .stage svg{width:100%;max-height:44vh;display:block}
@@ -380,7 +381,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 <section id="game" hidden>
 <div class="hud"><button class="bk sq" id="back" aria-label="홈으로">&larr;</button><div class="me"><span class="mini" id="mini"></span><b id="gLv">Lv.1</b><div class="xp" id="gXp"></div></div><span class="star bk" id="star"><em>★</em> 0</span><span class="star bk coinb" id="coin"></span></div>
 <div class="card">
-<div class="ctop"><span class="stg" id="stg">1단계</span></div>
+<div class="ctop"><span class="stg" id="stg">1단계</span><button class="bk say" id="sayQ" aria-label="문제 읽어 주기">🔊</button></div>
 <h2 class="q" id="q"></h2><p class="sub" id="sub"></p>
 <div class="play" id="play"><div class="stage" id="stage"></div>
 <div><div class="think" id="think" hidden></div><div class="opts" id="opts"></div><div class="fb" id="fb" aria-live="polite"></div>
@@ -411,12 +412,12 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 <section id="test" hidden><div class="hud"><button class="bk sq" id="tback" aria-label="그만하기">&larr;</button><div class="me"><b>두뇌 체크</b></div><span class="star bk" id="tprog"></span></div><div class="card tstw" id="tstc"></div></section>
 <section id="wexp" hidden>
 <div class="hud"><button class="bk sq" id="wxback" aria-label="위 지도로">&larr;</button><div class="me"><b id="wxt">세계</b></div><button class="bk sq" id="wxhome" aria-label="홈으로">⌂</button></div>
-<div class="card"><div id="wxst"></div><div class="fb" id="wxfb" aria-live="polite"></div><div id="wxo"></div></div>
+<div class="card"><div id="wxst"></div><div class="wsay"><button class="bk say" id="sayW" aria-label="설명 읽어 주기">🔊</button><div class="fb" id="wxfb" aria-live="polite"></div></div><div id="wxo"></div></div>
 </section>
 <section id="event" class="ev" hidden>
 <div class="hud"><button class="bk sq" id="eback" aria-label="홈으로">&larr;</button><div class="me"><b id="eName">이벤트</b></div><span class="star bk"><em>★</em> 이벤트</span></div>
 <div class="card">
-<h2 class="q" id="eq"></h2><div class="dots" id="edots"></div>
+<h2 class="q" id="eq"></h2><div class="esay"><button class="bk say" id="sayE" aria-label="설명 읽어 주기">🔊</button></div><div class="dots" id="edots"></div>
 <div class="eb" id="eb"></div>
 <div id="ec"></div>
 <div class="fb" id="efb" aria-live="polite"></div>
@@ -2204,7 +2205,9 @@ const WSUB=new Set(['KOR','USA','CAN','CHN','JPN','AUS','BRA','IND','MEX','DEU',
 const WKSUB=new Set(['11','21','22','23','24','25','26','31','32','33','34','35','36','37','38','39']);
 const WCACHE={};
 const hashC=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return WCOL[Math.abs(h)%WCOL.length]};
-const wmS=()=>S.wm||(S.wm={p:{},c:{},t:{}});
+const wmS=()=>{const W=S.wm||(S.wm={p:{},c:{},t:{}});if(!W.e)W.e={};if(!W.x)W.x={};return W};
+// 코인은 지도마다 조각 하나당 딱 한 번: e=코인 받은 조각, x=틀렸거나 힌트·이름을 본 조각(코인 없음). '다시 하기'나 다시 들어와도 지워지지 않아요
+const wHas=(o,k,i)=>(o[k]||[]).includes(i),wAdd=(o,k,i)=>{const a=o[k]||(o[k]=[]);if(!a.includes(i))a.push(i)};
 function wCountry(i){return WMAP.c.find(c=>c.i===i)}
 function wTitle(key){if(key==='W')return '세계';const [t,id]=key.split(':');if(t==='C')return WMAP.k.find(k=>k.i===id).n;
   if(/^KOR-/.test(id)){const k=WCACHE.KOR&&WCACHE.KOR.p.find(x=>x.i===id);return k?k.n:'대한민국'}const c=wCountry(id);return c?c.n:id}
@@ -2235,7 +2238,7 @@ async function wOpen(key){
   $('wxt').textContent=(key==='W'?'':'')+wTitle(key);
   wRefill();wLayout();wDraw();
   const n=pcs.filter(p=>!p.fixed).length,m=pcs.filter(p=>!p.fixed&&p.pl).length;
-  mxMsg(m>=n?`${wTitle(key)} 지도는 다 채웠어요! 아래에서 더 들어가 보거나 '다시 하기'로 연습해요`:m?`${n}곳 중 ${m}곳을 채웠어요. 이어서 해 봐요!`:`경계선이 없어요! 조각 모양과 이웃을 보고 회색 땅 어디에 들어갈지 찾아 끌어다 놓아요. 끌기가 어려우면 조각을 톡 누르고 지도에서 자리를 톡 눌러도 돼요`)}
+  mxMsg(m>=n?`${wTitle(key)} 지도는 다 채웠어요! 아래에서 더 들어가 보거나 '다시 하기'로 연습해요`:m?`${n}곳 중 ${m}곳을 채웠어요. 이어서 해 봐요!`:`경계선이 없어요! 조각 모양과 이웃을 보고 회색 땅 어디에 들어갈지 찾아 끌어다 놓아요. 끌기가 어려우면 조각을 톡 누르고 지도에서 자리를 톡 눌러도 돼요`);sayBtn=$('sayW');speak($('wxfb').textContent)}
 function mxMsg(t,cls=''){$('wxfb').className='fb '+cls;$('wxfb').innerHTML=`<p>${t}</p>`}
 function wRefill(){const left=X.pcs.map((p,i)=>i).filter(i=>!X.pcs[i].pl&&!X.tray.includes(i));X.tray=X.tray.filter(i=>!X.pcs[i].pl);
   left.sort((a,b)=>X.pcs[b].c.a-X.pcs[a].c.a);
@@ -2284,7 +2287,7 @@ $('wxo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   const k=b.dataset.w;
   if(k==='names'){X.names=!X.names;wDraw();return}
   if(k==='hint'){const i=X.tray.find(j=>j===X.sel)??X.tray[0];if(i==null)return;X.hintP=i;X.pcs[i].peek=1;{const c=X.pcs[i].c,[vx,vy,vw,vh]=X.view,w=Math.max(8,c.b[2]-c.b[0]),h=Math.max(8,c.b[3]-c.b[1]),z=Math.max(1,Math.min(6,Math.min(vw/(w*5),vh/(h*5)))),m=wZ();m.z=z;m.tx=vx+vw/2-(c.b[0]+c.b[2])/2*z;m.ty=vy+vh/2-(c.b[1]+c.b[3])/2*z;wClamp()}wDraw();mxMsg(`반짝이는 자리가 <b>${X.pcs[i].c.n}</b> 자리예요. (힌트를 본 조각은 코인이 없어요)`);return}
-  if(k==='redo'){if(Date.now()-wRedoArm>4000){wRedoArm=Date.now();b.textContent='한 번 더 누르면 처음부터';return}
+  if(k==='redo'){if(Date.now()-wRedoArm>4000){wRedoArm=Date.now();b.textContent='한 번 더 누르면 처음부터';setTimeout(()=>{if(X&&wRedoArm&&Date.now()-wRedoArm>=3900){wRedoArm=0;wOpts()}},4000);return}
     wRedoArm=0;wmS().p[X.key]=[];save();wOpen(X.key)}});
 function wTapSlot(i){const p=X.pcs[i];if(p.ch){wOpen(p.ch);return}if(!p.pl&&!p.fixed)mxMsg('여기는 아직 빈칸이에요. 조각 중에서 맞는 걸 찾아 끌어 와요. 두 손가락으로 벌리면 지도가 커져요')}
 // 지도 위 손가락: 한 손가락 = 누르기/옮기기(확대했을 때), 두 손가락 = 확대·축소
@@ -2330,11 +2333,11 @@ function wxEnd(e,cancel){if(!X)return;
   if(dist<=tol*2.2){tone([300],.1,.12,.1);mxMsg(`거의 다 왔어요! <b>${c.n}</b> 모양을 보고 조금만 더 정확하게 놓아 봐요`);return}
   wMiss(d.i)}
 function wPlace(i){const p=X.pcs[i],c=p.c;p.pl=true;X.pick=null;if(X.hintP===i)X.hintP=null;const W=wmS();(W.p[X.key]||(W.p[X.key]=[])).push(c.i);
-    const g=!X.replay&&!p.peek&&!X.names&&!X.bad.has(c.i)?earn(1):0;save();tone([520,660,880],.06,.12,.13);
+    const k=X.key,no=p.peek||X.names||X.bad.has(c.i)||wHas(W.x,k,c.i);if(p.peek||X.names)wAdd(W.x,k,c.i);const g=!X.replay&&!no&&!wHas(W.e,k,c.i)?earn(1):0;wAdd(W.e,k,c.i);save();tone([520,660,880],.06,.12,.13);
     wRefill();wLayout();wDraw();mxMsg(`<b>${c.f?wFlag(c.f)+' ':''}${c.n}</b> 딱 맞았어요!${g?` ${COIN_SVG}+${g}`:''}${p.ch?' · 지도에서 누르면 안으로 들어가요':''}`,'good');
     if(X.pcs.every(q=>q.pl))wDone()}
 function wMiss(i){const c=X.pcs[i].c;
-  X.hearts--;X.bad.add(c.i);tone([220,165],.14,.3,.14);wOpts();
+  X.hearts--;X.bad.add(c.i);wAdd(wmS().x,X.key,c.i);save();tone([220,165],.14,.3,.14);wOpts();
   if(X.hearts<=0){mxMsg('하트를 다 썼어요. 채운 곳은 그대로 남아 있어요!','bad');const k=X.key;modal({av:avatar(S.lv,{island:1}),h:'잠깐 쉬어 가요',t:'하트를 다 썼어요',d:'채운 곳은 저장했어요. 다시 들어오면 하트가 3개로 채워져요',b1:'다시 도전!',f1:()=>wOpen(k)});return}
   mxMsg(`그곳은 <b>${c.n}</b> 자리가 아니에요. 모양과 이웃을 잘 보세요 · 하트 ${X.hearts}개 남았어요`,'bad')}
 $('wxst').addEventListener('pointerup',e=>{e.__w=1;wxEnd(e,false)});$('wxst').addEventListener('pointercancel',e=>{e.__w=1;wxEnd(e,true)});
@@ -2342,9 +2345,11 @@ $('wxst').addEventListener('pointerup',e=>{e.__w=1;wxEnd(e,false)});$('wxst').ad
 addEventListener('pointerup',e=>{if(!e.__w&&X&&(xd||wPt.has(e.pointerId)))wxEnd(e,false)});
 addEventListener('pointercancel',e=>{if(!e.__w&&X&&(xd||wPt.has(e.pointerId)))wxEnd(e,true)});
 function wDone(){const W=wmS(),k=X.key,first=!W.c[k],n=X.pcs.filter(p=>!p.fixed).length;W.c[k]=1;
-  const bonus=first?3+Math.floor(n/2):Math.min(3,Math.floor(n/3)),g=earn(bonus);award();save();burst();tone([523,659,784,1047,1319],.1,.22,.2);
+  if(!W.r)W.r={};const again=!first&&W.r[k]!==ymd();if(!first)W.r[k]=ymd();
+  // 다시 채운 지도 보너스는 지도마다 하루 한 번만
+  const bonus=first?3+Math.floor(n/2):again?Math.min(3,Math.floor(n/3)):0,g=earn(bonus),star=first||again;if(star)award();save();burst();tone([523,659,784,1047,1319],.1,.22,.2);
   const par=wParent(k);
-  setTimeout(()=>modal({av:avatar(S.lv,{island:1}),h:`${wTitle(k)} 완성!`,t:first?`${n}곳을 모두 채웠어요! 위 지도에서 금색으로 빛나요`:'또 한 번 다 채웠어요!',d:`별 +1${g?` · 코인 +${g}`:''}`,b1:par?`${wTitle(par)} 지도로`:'좋아!',b2:'여기 더 보기',f1:par?()=>wOpen(par):null,f2:()=>wDraw()}),700);
+  setTimeout(()=>modal({av:avatar(S.lv,{island:1}),h:`${wTitle(k)} 완성!`,t:first?`${n}곳을 모두 채웠어요! 위 지도에서 금색으로 빛나요`:'또 한 번 다 채웠어요!',d:star?`별 +1${g?` · 코인 +${g}`:''}`:'오늘은 이 지도로 별·코인을 이미 받았어요. 연습은 얼마든지 좋아요!',b1:par?`${wTitle(par)} 지도로`:'좋아!',b2:'여기 더 보기',f1:par?()=>wOpen(par):null,f2:()=>wDraw()}),700);
   wDraw()}
 $('wxback').onclick=()=>{const p=X&&wParent(X.key);if(p)wOpen(p);else{X=null;show('home')}};
 $('wxhome').onclick=()=>{X=null;show('home')};
@@ -2390,7 +2395,7 @@ const CATS=[
   {id:'math',name:'수학섬',col:'#f07b12',desc:'수와 규칙을 찾아 생각을 키워요',games:['scale','magic','target','pattern','match']},
   {id:'logic',name:'논리섬',col:'#7c4de8',desc:'차근차근 따져 보고 계획을 세워요',games:['sudoku','nono','code','water','out','river','pipe','push','maze']},
   {id:'memory',name:'기억섬',col:'#e0457b',desc:'잘 보고, 기억하고, 집중해요',games:['pairs','simon','diff','flash']}];
-const fresh=()=>({lv:1,xp:0,stars:0,sk:Object.fromEntries(GAMES.map(g=>[g,1])),tro:[],pend:0,gems:0,plays:{},daily:null,stamps:0,sound:true,streak:{n:0,last:''},quest:null,stats:{},days:{},assess:[],birth:'',coin:freshCoin(),wm:{p:{},c:{},t:{}}});
+const fresh=()=>({lv:1,xp:0,stars:0,sk:Object.fromEntries(GAMES.map(g=>[g,1])),tro:[],pend:0,gems:0,plays:{},daily:null,stamps:0,sound:true,streak:{n:0,last:''},quest:null,stats:{},days:{},assess:[],birth:'',coin:freshCoin(),wm:{p:{},c:{},t:{},e:{},x:{}},voice:true});
 let S=fresh(),trial=false;
 const KEY='blockisland2';
 function load(){
@@ -2398,7 +2403,10 @@ function load(){
   try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;
     S.lv=Math.max(1,Math.floor(+d.lv)||1);S.xp=Math.max(0,Math.floor(+d.xp)||0);S.stars=Math.max(0,Math.floor(+d.stars)||0);S.sound=d.sound!==false;
     S.pend=Math.max(0,Math.floor(+d.pend)||0);S.gems=Math.max(0,Math.floor(+d.gems)||0);if(d.plays&&typeof d.plays==='object')S.plays=d.plays;if(d.daily&&Array.isArray(d.daily.list)&&d.daily.list.every(g=>GAMES.includes(g)))S.daily=d.daily;S.stamps=Math.max(0,Math.floor(+d.stamps)||0);if(d.streak&&+d.streak.n>=0)S.streak={n:Math.floor(+d.streak.n)||0,last:String(d.streak.last||'')};if(d.quest&&d.quest.d&&Array.isArray(d.quest.list))S.quest=d.quest;if(d.stats&&typeof d.stats==='object')S.stats=d.stats;if(d.days&&typeof d.days==='object')S.days=d.days;if(Array.isArray(d.assess))S.assess=d.assess;if(typeof d.birth==='string')S.birth=d.birth;
-    if(d.wm&&typeof d.wm==='object'){const o=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};S.wm={p:o(d.wm.p),c:o(d.wm.c),t:o(d.wm.t)};Object.keys(S.wm.p).forEach(k=>{if(!Array.isArray(S.wm.p[k]))delete S.wm.p[k]})}
+    if(d.wm&&typeof d.wm==='object'){const o=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};S.wm={p:o(d.wm.p),c:o(d.wm.c),t:o(d.wm.t),e:o(d.wm.e),x:o(d.wm.x),r:o(d.wm.r)};['p','e','x'].forEach(f=>Object.keys(S.wm[f]).forEach(k=>{if(!Array.isArray(S.wm[f][k]))delete S.wm[f][k]}));
+      // 예전 기록: 이미 채운 조각은 코인을 받은 것으로 봐요(다시 하기로 또 받지 않게)
+      Object.keys(S.wm.p).forEach(k=>S.wm.p[k].forEach(i=>wAdd(S.wm.e,k,i)))}
+    S.voice=d.voice!==false;
     if(d.coin&&typeof d.coin==='object'){const C=S.coin,c=d.coin;['bal','tot'].forEach(k=>{const v=Math.floor(+c[k]);if(v>=0)C[k]=v});['rate','cap','goal'].forEach(k=>{const v=Math.floor(+c[k]);if(v>0)C[k]=v});if(c.day&&c.day.d)C.day={d:String(c.day.d),n:Math.max(0,Math.floor(+c.day.n)||0)};if(Array.isArray(c.paid))C.paid=c.paid.filter(x=>x&&x.d&&+x.w>=0).map(x=>({d:String(x.d),c:Math.floor(+x.c)||0,w:Math.floor(+x.w)||0})).slice(-60)}
     if(d.sk)GAMES.forEach(g=>{const v=+d.sk[g];if(v>=1&&v<1000)S.sk[g]=v});
     if(Array.isArray(d.tro))S.tro=d.tro.filter(t=>t&&CUPC[t.t]).map(t=>({t:t.t,lv:Math.floor(+t.lv)||5})).slice(0,200);
@@ -2452,14 +2460,24 @@ function drawHome(){
   $('shelf').hidden=!S.tro.length;
   $('tros').innerHTML=S.tro.map((t,i)=>`<button class="tro bk" data-t="${i}" aria-label="${EV[t.t].name} 다시 하기">${trophy(t.t)}Lv.${t.lv}</button>`).join('');
   $('stc').innerHTML=CATS.map(c=>`<span class="sth">${c.name}</span>`+c.games.map(g=>`<span>${GNAME[g]}</span><button class="bk" data-a="-1" data-g="${g}" aria-label="${GNAME[g]} 단계 내리기">−</button><b>${stage(g)}단계</b><button class="bk" data-a="1" data-g="${g}" aria-label="${GNAME[g]} 단계 올리기">+</button>`).join('')).join('');
-  $('snd').textContent=S.sound?'소리 켬':'소리 끔';
+  $('snd').textContent=S.sound?'소리 켬':'소리 끔';$('vce').textContent=S.voice===false?'읽어 주기 끔':'읽어 주기 켬';$('vce').hidden=!canSay();
   $('trialBtn').textContent=trial?'체험 모드 켬':'체험 모드 끔';$('trialBtn').setAttribute('aria-pressed',trial);
   $('trial').hidden=!trial;
 }
 function drawHud(){$('coin').innerHTML=COIN_SVG+' '+S.coin.bal.toLocaleString('ko-KR');$('mini').innerHTML=avatar(S.lv,{head:1});$('gLv').textContent='Lv.'+S.lv;$('gXp').innerHTML=bar();$('star').innerHTML=`<em>★</em> ${S.stars}${combo>=2?`<small>연속 ${combo}</small>`:''}`}
 let curCat=null,Dly=false,curNew=false,qT0=0;
-function show(v){['home','catv','game','event','rep','test','wexp'].forEach(id=>$(id).hidden=id!==v);window.scrollTo(0,0);if(v==='home'){E=null;curCat=null;drawHome()}if(v==='catv')drawCat()}
+function show(v){hush();if(v!=='game')saidG='';['home','catv','game','event','rep','test','wexp'].forEach(id=>$(id).hidden=id!==v);window.scrollTo(0,0);if(v==='home'){E=null;curCat=null;drawHome()}if(v==='catv')drawCat()}
 const ymd=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+/* ================= 읽어 주기 ================= */
+// 글을 아직 잘 못 읽어도 혼자 할 수 있게: 새 게임을 시작할 때 문제를 한 번 읽어 주고, 🔊를 누르면 언제든 다시 읽어 줘요
+const canSay=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+let sayBtn=null;
+function speak(t,force){if(!canSay()||(!force&&S.voice===false))return;
+  const txt=String(t||'').replace(/<[^>]+>/g,' ').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{1F1E6}-\u{1F1FF}]/gu,'').replace(/[·→]/g,', ').replace(/\s+/g,' ').trim();if(!txt)return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ko-KR';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lang));if(v)u.voice=v;
+    if(sayBtn)sayBtn.classList.add('talk');const b=sayBtn;u.onend=u.onerror=()=>{if(b)b.classList.remove('talk')};speechSynthesis.speak(u)}catch(e){}}
+function hush(){try{if(canSay())speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.say.talk').forEach(b=>b.classList.remove('talk'))}
+let saidG='';
 // 듀오링고식: 매일 이어 하기(연속 기록)와 오늘의 퀘스트 3개 + 보물상자
 const ydm=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const QK={first:{t:g=>`한 번에 맞히기 ${g}개`,goal:6},combo:{t:g=>`생각 콤보 ${g} 만들기`,goal:5},isle:{t:(g,c)=>`${(CATS.find(x=>x.id===c)||{name:'섬'}).name} 문제 ${g}개 풀기`,goal:3},fresh:{t:()=>'처음 보는 게임 해 보기',goal:1},up:{t:g=>`단계 ${g}번 올리기`,goal:2},hard:{t:g=>`10단계 넘는 게임 ${g}문제 풀기`,goal:2}};
@@ -2589,7 +2607,7 @@ function newQ(){
     q=map?'숫자만큼 쌓아 봐요!':'똑같이 쌓아 봐요!';sub=map?'숫자는 그 자리에 쌓을 블록 수예요':'내 땅을 누르면 블록이 올라가요';hn=map?'모양 보기':'숫자로 보기';}
   $('play').classList.toggle('full',['water','out','tri','puzzle','tangram','diff','pattern','paper','target','river'].includes(G)||(G==='sudoku'&&Q.n>=8)||(G==='nono'&&Q.n>=11)||(G==='pairs'&&Q.cw>=7));
   $('stg').textContent=(Dly?`오늘의 도전 ${S.daily.idx+1}/3 · `:'')+`${GNAME[G]} ${stLabel(G)}`;
-  $('q').textContent=q;$('sub').textContent=sub;$('hint').textContent=hn;
+  $('q').textContent=q;$('sub').textContent=sub;if(G!==saidG){saidG=G;sayBtn=$('sayQ');speak(q+'. '+sub)}$('hint').textContent=hn;
   $('next').textContent='다른 문제';$('next').classList.remove('go');
   $('fb').className='fb';$('fb').innerHTML='';
   drawStage();drawOpts();drawHud();fx('enter',520);
@@ -2885,7 +2903,7 @@ function startEvent(type,cyc,replay,lv){E={type,cyc,replay,lv,round:0,tok:0};sho
 function drawDots(){$('edots').innerHTML=[0,1,2].map(i=>`<i class="${i<E.round?'on':''}"></i>`).join('')}
 function efb(cls,html){$('efb').className='fb '+cls;$('efb').innerHTML=html}
 function startRound(){
-  E.tok++;drawDots();efb('','');$('eq').textContent=EV[E.type].inst;
+  E.tok++;drawDots();efb('','');$('eq').textContent=EV[E.type].inst;if(!E.said){E.said=1;sayBtn=$('sayE');speak(EV[E.type].inst)}
   if(E.type==='path')pathRound();else if(E.type==='mirror')mirrorRound();else memRound();
 }
 function roundClear(){
@@ -3002,6 +3020,11 @@ $('tros').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!
 $('stc').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const g=b.dataset.g;S.sk[g]=Math.max(1,Math.min(999,Math.floor(S.sk[g])+ +b.dataset.a));save();drawHome()});
 $('coinp').addEventListener('click',coinClick);
 $('snd').onclick=()=>{S.sound=!S.sound;save();drawHome()};
+$('vce').onclick=()=>{S.voice=S.voice===false;save();drawHome();if(S.voice)speak('이제 문제를 읽어 줄게요')};
+$('sayQ').onclick=()=>{sayBtn=$('sayQ');speak($('q').textContent+'. '+$('sub').textContent,true)};
+$('sayW').onclick=()=>{sayBtn=$('sayW');speak($('wxfb').textContent,true)};
+$('sayE').onclick=()=>{sayBtn=$('sayE');speak($('eq').textContent,true)};
+if(!canSay())['sayQ','sayW','sayE'].forEach(id=>$(id).hidden=true);
 $('trialBtn').onclick=()=>{
   if(!trial){save();trial=true}else{trial=false;load()}
   drawHome();

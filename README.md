@@ -5,7 +5,7 @@
 - `election-map/` 세계 선거 지도 (2026-11-04 기준 수집본)
 - `sejong-traffic/` 지금 세종 교통 — 세종 도로 혼잡을 색으로 보는 지도 (1단계 시제품) · https://nomal-sejong-traffic.vercel.app
 - `outbreak-radar/` 감염병 확산 레이더 — 질병청 감시자료로 질병·연령·시도별 확산 초기 신호를 보는 화면, GitHub Actions로 매일 자동 갱신 · https://economistkyul.github.io/Nomal/outbreak-radar/
-- `block-island/` 블록 섬 모험 — 아이와 함께 하는 공간 감각 게임(공간·수학·논리·기억 4개 섬, 29가지 두뇌 게임, 오늘의 도전, 끝없이 커지는 단계 — 스도쿠는 16×16까지), 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/block-island/
+- `block-island/` 블록 섬 모험 — 아이와 함께 하는 공간 감각 게임(공간·수학·논리·기억 4개 섬, 29가지 두뇌 게임, 오늘의 도전, 끝없이 커지는 단계 — 스도쿠는 16×16까지, 문제 읽어 주기, 세계섬 지도와 용돈 코인), 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/block-island/
 - `gomgom-tycoon/` 곰곰 상점가 — 편의점·카페·분식집을 사서 운영하며 원가·이익·거스름돈·재고·이자·투자·회전율·인건비를 배우는 경제 게임(분식집은 재료를 직접 넣어 요리)(단골 도감·옷장·가게 꾸미기), 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/gomgom-tycoon/
 - `gomgom-town/` 곰곰 타운 타이쿤 — 시대 여행(농장→빵→공장→미래)과 지도에서 골라 가는 특산 도시 4곳(어촌·축산·공장·유통)을 키우는 3D 경제 게임, 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/gomgom-town/
 - `block-studio/` 곰곰 블록 공방 — 설명서를 보고 블록을 하나씩 끼워 완성하는 3D 블록 조립 게임(8단계 30작품, 6~11,389피스, 기어·축·핀·바퀴 같은 테크닉 부품, 세계 랜드마크, 도움·설명서·도전·마스터 4가지 모드), 태블릿에 앱으로 설치 가능 · https://economistkyul.github.io/Nomal/block-studio/
