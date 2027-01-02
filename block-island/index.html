@@ -21,6 +21,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+html{overscroll-behavior:none}
 body{margin:0;min-height:100vh;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:linear-gradient(var(--sky2),var(--sky) 70%) fixed;color:var(--ink);font:17px/1.5 Jua,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.bh{font-family:"Black Han Sans",Jua,sans-serif;font-weight:400}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -143,6 +144,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 <h3>게임별 단계 (맞히면 저절로 올라가요)</h3>
 <div class="stc" id="stc"></div>
 <div class="r"><button class="bk sb" id="snd">소리 켬</button><button class="bk sb" id="vce">읽어 주기 켬</button><button class="bk sb danger" id="reset">처음부터 다시</button></div>
+<p class="note" id="elog" hidden></p>
 <ul>
 <li>용돈 코인: 한 번에 맞히면 4~10코인(단계가 높을수록 많이), 다시 생각해서 맞히면 1코인, 5연속 정답 +5, 레벨 업 +10, 오늘의 도전 완료 +20, 보물상자 +15, 이벤트 클리어 +15. 세계섬 지도는 처음 맞춘 조각마다 1코인(틀렸던 조각·힌트 본 조각 제외), 지도 하나를 다 채우면 3+조각 수의 절반만큼 받아요(다시 하기는 조각 코인 없음). 하루 최대 300코인, 1코인 = 10원이 기본이라 주말 이틀을 열심히 하면 약 6,000원, 두 달(주말 8~9번)이면 4~5만 원쯤 모여요. 체험 모드에서는 코인이 쌓이지 않고, '처음부터 다시'를 눌러도 코인과 지급 기록은 남아요.</li>
 <li>한 번에 맞히면 별을 받고, 그 게임의 단계가 조금씩 올라가요. 단계에 끝은 없어요 — 게임마다 30~56단계까지 판이 커지고 규칙이 늘어나며, 그 뒤는 가장 어려운 문제가 섞여 나오는 '마스터' 단계예요. 틀린 뒤 맞히면 단계가 살짝 내려가 아이 수준에 맞춰져요.</li>
@@ -891,6 +893,7 @@ function mazeQ(st){
     Object.assign(q,{sol,path:[q.s],cmds:[],pos:q.s,d0:R(0,3),got:false,run:false,fails:0});q.dir=q.d0;
     return q;
   }
+  throw new Error('미로를 만들지 못했어요');
 }
 const robot=(cx,cy,d)=>`<g transform="translate(${cx} ${cy}) rotate(${d*90})"><path d="M-8 -13L0 -24L8 -13Z" fill="#ffd23f" stroke="#1b1f2e" stroke-width="2"/><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#64748b" stroke="#1b1f2e" stroke-width="2"/><rect x="-9" y="-9" width="6" height="7" rx="1" fill="#7fe6ff"/><rect x="3" y="-9" width="6" height="7" rx="1" fill="#7fe6ff"/></g>`;
 function mzSVG(q,o={}){
@@ -1044,43 +1047,45 @@ function skRoom(W,H){
 }
 function skReach(m,boxes,p){const seen=new Set([p]),q=[p];while(q.length){const c=q.pop();for(const [dx,dy] of SKD){const n=c+dx+dy*m.GW;if(!m.wall[n]&&!boxes.has(n)&&!seen.has(n)){seen.add(n);q.push(n)}}}return seen}
 const skCorner=(m,c)=>{const w=d=>m.wall[c+SKD[d][0]+SKD[d][1]*m.GW];return (w(0)||w(2))&&(w(1)||w(3))};
-function skSolve(m,boxes0,p0,maxN=40000){
-  const GW=m.GW,b0=[...boxes0].sort((a,b)=>a-b),r0=skReach(m,new Set(b0),p0);
-  const seen=new Set([b0.join()+'|'+Math.min(...r0)]),q=[{b:b0,p:p0,prev:null,mv:null}];let qi=0;
+// 빠른 길 찾기: 사람이 갈 수 있는 칸에 도장(번호)을 찍고, 가장 작은 칸 번호를 돌려줘요
+function skFast(m){const N=m.wall.length,wall=Uint8Array.from(m.wall),box=new Uint8Array(N),mark=new Int32Array(N),stk=new Int16Array(N),D=SKD.map(([x,y])=>x+y*m.GW);let id=0;
+  const reach=(b,p)=>{id++;for(const c of b)box[c]=1;let n=0,mn=p;stk[n++]=p;mark[p]=id;while(n){const c=stk[--n];if(c<mn)mn=c;for(let d=0;d<4;d++){const k=c+D[d];if(!wall[k]&&!box[k]&&mark[k]!==id){mark[k]=id;stk[n++]=k}}}for(const c of b)box[c]=0;return mn};
+  const key=(b,mn)=>{let k=mn;for(const c of b)k=k*128+c;return k};
+  const move=(b,from,to)=>{const r=b.map(c=>c===from?to:c);for(let i=1;i<r.length;i++)for(let j=i;j>0&&r[j-1]>r[j];j--){const t=r[j];r[j]=r[j-1];r[j-1]=t}return r};
+  return {wall,D,reach,key,move,at:c=>mark[c]===id}}
+function skSolve(m,boxes0,p0,maxN=40000,ms=1200){
+  const F=skFast(m),{wall,D}=F,t0=performance.now(),b0=[...boxes0].sort((a,b)=>a-b),bad=Uint8Array.from(m.wall,(w,c)=>w||(!m.goals.has(c)&&skCorner(m,c))?1:0);
+  const seen=new Set([F.key(b0,F.reach(b0,p0))]),q=[{b:b0,p:p0,prev:null,mv:null}];let qi=0;
   while(qi<q.length){
     const s=q[qi++];
     if(s.b.every(c=>m.goals.has(c))){const path=[];let x=s;while(x.prev){path.unshift(x.mv);x=x.prev}return path}
-    if(q.length>maxN)return null;
-    const bs=new Set(s.b),reach=skReach(m,bs,s.p);
-    for(const b of s.b)for(let d=0;d<4;d++){
-      const off=SKD[d][0]+SKD[d][1]*GW,from=b-off,to=b+off;
-      if(!reach.has(from)||m.wall[to]||bs.has(to))continue;
-      if(!m.goals.has(to)&&skCorner(m,to))continue;
-      const nb=s.b.map(c=>c===b?to:c).sort((a,c)=>a-c),r=skReach(m,new Set(nb),b),k=nb.join()+'|'+Math.min(...r);
-      if(seen.has(k))continue;seen.add(k);q.push({b:nb,p:b,prev:s,mv:{box:b,d,stand:from}});
-    }
+    if(q.length>maxN||(qi%128===0&&performance.now()-t0>ms))return null;
+    F.reach(s.b,s.p);const cand=[];
+    for(const b of s.b)for(let d=0;d<4;d++){const to=b+D[d];if(F.at(b-D[d])&&!bad[to]&&!s.b.includes(to))cand.push([b,d,to])}
+    for(const [b,d,to] of cand){const nb=F.move(s.b,b,to),k=F.key(nb,F.reach(nb,b));
+      if(seen.has(k))continue;seen.add(k);q.push({b:nb,p:b,prev:s,mv:{box:b,d,stand:b-D[d]}})}
   }
   return null;
 }
 // 거꾸로 당기기(BFS): 상자가 모두 자리에 있는 상태에서 거꾸로 당겨 가며, 정확히 원하는 만큼 밀어야 풀리는 문제를 찾아요
-function skPull(m,maxN){
-  const GW=m.GW,b0=[...m.goals].sort((x,y)=>x-y),bs0=new Set(b0),q=[],seen=new Set(),used=new Set();
-  m.wall.forEach((w,c)=>{if(w||bs0.has(c)||used.has(c))return;const r=skReach(m,bs0,c);r.forEach(x=>used.add(x));const k=b0.join()+'|'+Math.min(...r);if(!seen.has(k)){seen.add(k);q.push({b:b0,p:c,d:0,prev:null})}});
+function skPull(m,maxN,until){
+  const F=skFast(m),{wall,D}=F,b0=[...m.goals].sort((x,y)=>x-y),q=[],seen=new Set();
+  m.wall.forEach((w,c)=>{if(w||m.goals.has(c))return;const k=F.key(b0,F.reach(b0,c));if(!seen.has(k)){seen.add(k);q.push({b:b0,p:c,d:0,prev:null})}});
   let qi=0;
-  while(qi<q.length&&q.length<maxN){const s=q[qi++],bs=new Set(s.b),reach=skReach(m,bs,s.p);
-    for(const b of s.b)for(let d=0;d<4;d++){const off=SKD[d][0]+SKD[d][1]*GW,stand=b+off,back=stand+off;
-      if(!reach.has(stand)||m.wall[back]||bs.has(back))continue;
-      const nb=s.b.map(c=>c===b?stand:c).sort((x,y)=>x-y),r=skReach(m,new Set(nb),back),k=nb.join()+'|'+Math.min(...r);
+  while(qi<q.length&&q.length<maxN){if(qi%128===0&&performance.now()>until)break;
+    const s=q[qi++];F.reach(s.b,s.p);const cand=[];
+    for(const b of s.b)for(let d=0;d<4;d++){const stand=b+D[d];if(!F.at(stand))continue;const back=stand+D[d];if(!wall[back]&&!s.b.includes(back))cand.push([b,d,stand,back])}
+    for(const [b,d,stand,back] of cand){const nb=F.move(s.b,b,stand),k=F.key(nb,F.reach(nb,back));
       if(seen.has(k))continue;seen.add(k);q.push({b:nb,p:back,d:s.d+1,prev:s,mv:{box:stand,d:(d+2)%4,stand:back}})}}
   return q;
 }
 function skQ(st){
   const [W,H,nb,minP]=SKT[st],t0=performance.now();let best=null,bs=-1;
   for(let it=0;it<60;it++){
-    if(best&&performance.now()-t0>(st>=21?1400:900))break;if(performance.now()-t0>2500)break;
+    if(performance.now()-t0>(best?700:1500))break;
     const room=skRoom(W,H);if(!room)continue;const m=room,fl=[];m.wall.forEach((w,i)=>{if(!w)fl.push(i)});
     const gs=shuffle(fl.filter(c=>!skCorner(m,c))).slice(0,nb);if(gs.length<nb)continue;m.goals=new Set(gs);
-    const all=skPull(m,nb>=4?36000:16000).filter(x=>x.d>0&&x.b.every(c=>!m.goals.has(c)));if(!all.length)continue;
+    const all=skPull(m,nb>=4?36000:16000,t0+(best?900:1300)).filter(x=>x.d>0&&x.b.every(c=>!m.goals.has(c)));if(!all.length)continue;
     const mx=Math.max(...all.map(x=>x.d)),want=Math.min(minP,mx),pickS=pick(all.filter(x=>x.d===want));
     const sc=want>=minP?1000:want;if(sc>bs){bs=sc;best={m,s:pickS}}
     if(want>=minP)break;
@@ -1147,6 +1152,18 @@ function gxFail(msg,max){Q.fails=(Q.fails||0)+1;tone([220,165],.14,.3,.14);fx('n
 const uniqP=a=>{const m=new Map();a.forEach(p=>m.set(p.join(),p));return [...m.values()]};
 const keyP=a=>a.map(p=>p.join()).sort().join(';');
 function numChoices(ans,sp=3){const s=new Set([ans]);let g=0;while(s.size<4&&g++<200){const v=ans+R(-sp,sp);if(v>=0)s.add(v)}let x=ans+sp+1;while(s.size<4)s.add(x++);return [...s].sort((a,b)=>a-b).map(v=>({v,ok:v===ans}))}
+
+/* ---------- 손가락 지킴이 ---------- */
+// 끌고 있는 손가락 하나만 따라가요. 손바닥이나 둘째 손가락은 무시하고, 손 뗀 신호를 놓쳤으면 새로 누를 때 풀어 줘요
+let fgId=null,fgT=0;
+const dragOn=()=>!!(bod||tgd||pzd||trd||skp||mzd);
+function dropDrags(){bod=null;tgd=null;pzd=null;trd=null;skp=null;mzd=false;fgId=null}
+$('stage').addEventListener('pointerdown',e=>{if(dragOn()&&e.pointerId!==fgId){if(e.isPrimary||Date.now()-fgT>4000)dropDrags();else{e.stopImmediatePropagation();return}}fgId=e.pointerId;fgT=Date.now()},true);
+['pointermove','pointerup','pointercancel'].forEach(t=>$('stage').addEventListener(t,e=>{if(!dragOn())return;if(e.pointerId!==fgId)e.stopImmediatePropagation();else fgT=Date.now()},true));
+// 판 밖에서 손을 뗐거나 앱을 내렸다 올리면 끌던 조각을 제자리로
+const fgEnd=()=>{if(!dragOn())return;dropDrags();if(!$('game').hidden&&!solved)drawStage()};
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{if(e.pointerId===fgId&&dragOn()&&!(e.target.closest&&e.target.closest('#stage')))setTimeout(fgEnd,0)}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){fgEnd();wReset()}else if(ac&&ac.state!=='running')ac.resume().catch(()=>{})});
 
 /* ---------- 공간: 종이 구멍 뚫기 ---------- */
 GX.paper={name:'종이 구멍 뚫기',cat:'space',choice:1,
@@ -1559,14 +1576,20 @@ function triGrow(n){const reg=new Map([[tk(0,0),[0,0]]]);
   while(reg.size<n){const fr=[];reg.forEach(([x,y])=>triNb(x,y).forEach(([a,b])=>{if(!reg.has(tk(a,b)))fr.push([a,b])}));
     const w=fr.map(([a,b])=>{const k=triNb(a,b).filter(([p,q])=>reg.has(tk(p,q))).length;return k*k});let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(i<w.length-1&&r>w[i]){r-=w[i];i++}reg.set(tk(...fr[i]),fr[i])}
   return [...reg.values()]}
+// 시간이 오래 걸리면: 조각을 하나씩 이어 붙여 모양을 만들어요(항상 바로 완성)
+function triBuild(sizes){for(let t=0;t<60;t++){const own=new Set(),out=[];let ok=true;
+    const nbs=(x,y)=>triNb(x,y).filter(([a,b])=>own.has(tk(a,b))).length;
+    const next=from=>{const m=new Map();from.forEach(([x,y])=>triNb(x,y).forEach(([a,b])=>{if(!own.has(tk(a,b)))m.set(tk(a,b),[a,b])}));const a=[...m.values()];if(!a.length)return null;const mx=Math.max(...a.map(c=>nbs(...c)));return pick(a.filter(c=>nbs(...c)>=mx))};
+    for(const n of sizes){const pc=[];while(pc.length<n){const c=pc.length?next(pc):out.length?next(out.flat()):[0,0];if(!c){ok=false;break}own.add(tk(...c));pc.push(c)}if(!ok)break;out.push(pc)}
+    if(ok)return out}return null}
 GX.tri={name:'세모 퍼즐',cat:'space',hn:'자리 보기',
   T:{1:[2,2,3,0,0,0],2:[2,3,4,0,0,0],3:[3,2,3,0,0,0],4:[2,3,4,1,0,0],5:[3,3,4,1,0,0],6:[3,3,5,1,0,0],7:[3,4,5,1,0,0],8:[4,3,4,1,0,0],9:[4,3,5,1,0,0],10:[4,4,5,1,0,0],
      11:[4,4,6,1,0,0],12:[5,3,5,1,0,0],13:[5,4,5,1,0,0],14:[5,4,6,1,0,0],15:[4,4,6,1,1,0],16:[5,4,5,1,1,0],17:[5,4,6,1,1,0],18:[5,5,6,1,1,0],19:[6,4,5,1,1,0],20:[6,4,6,1,1,0],
      21:[6,5,6,1,1,0],22:[6,4,6,1,1,1],23:[7,4,5,1,1,0],24:[7,4,6,1,1,1],25:[7,5,6,1,1,0],26:[7,4,6,1,1,1],27:[8,4,5,1,1,0],28:[8,4,6,1,1,1],29:[8,5,6,1,1,1],30:[8,5,6,1,1,1]},
   gen(st){const [k,mn,mx,rot,flip,dec]=GX.tri.T[st];
-    for(let att=0;att<200;att++){const sizes=Array.from({length:k},()=>R(mn,mx)),N=sizes.reduce((a,b)=>a+b,0),cells=triGrow(N),reg=new Set(cells.map(c=>tk(...c)));
-      let parts=null;
-      for(let pt=0;pt<80&&!parts;pt++){const own=new Map(),pcs=shuffle([...cells]).slice(0,k).map((c,i)=>{own.set(tk(...c),i);return [c]});let ok=true;
+    const t0=performance.now();for(let att=0;att<200;att++){const late=performance.now()-t0>350,sizes=Array.from({length:k},()=>R(mn,mx)),N=sizes.reduce((a,b)=>a+b,0),built=late?triBuild(sizes):null,cells=built?built.flat():triGrow(N),reg=new Set(cells.map(c=>tk(...c)));
+      let parts=built;
+      for(let pt=0;pt<80&&!parts&&performance.now()-t0<400;pt++){const own=new Map(),pcs=shuffle([...cells]).slice(0,k).map((c,i)=>{own.set(tk(...c),i);return [c]});let ok=true;
         while(own.size<N){const order=[...pcs.keys()].filter(i=>pcs[i].length<sizes[i]).sort((a,b)=>(sizes[b]-pcs[b].length)-(sizes[a]-pcs[a].length)||Math.random()-.5);let g=false;
           for(const i of order){const fr=[];pcs[i].forEach(([x,y])=>triNb(x,y).forEach(([a,b])=>{if(reg.has(tk(a,b))&&!own.has(tk(a,b)))fr.push([a,b])}));if(fr.length){const c=pick(fr);own.set(tk(...c),i);pcs[i].push(c);g=true;break}}
           if(!g){ok=false;break}}
@@ -1778,10 +1801,10 @@ GX.water={name:'물 색깔 맞추기',cat:'logic',hn:'다음 한 수',
      21:[8,4,1,0,2],22:[10,5,2,1,3],23:[12,5,2,0,2],24:[8,4,1,1,2],25:[13,4,2,1,2],26:[12,5,2,1,2],27:[9,4,1,0,2],28:[14,4,2,1,1],29:[13,5,2,1,1],30:[9,4,1,1,1],
      31:[14,5,2,1,1],32:[10,4,1,0,1],33:[10,4,1,1,1],34:[15,5,2,1,0],35:[10,4,1,1,0],36:[16,5,2,1,0],37:[10,4,1,1,0],38:[16,5,2,1,0],39:[10,4,1,1,0],40:[16,5,2,1,0]},
   gen(st){let [n,cap,e,hid,slack]=GX.water.T[st];const t0=performance.now(),cands=[],want=st>=9?(e===1?2:5):1;
-    for(let it=0;it<4000&&cands.length<want;it++){if(performance.now()-t0>(e===1?1600:900)){if(cands.length)break;if(e===1){e=2;continue}}
+    for(let it=0;it<4000&&cands.length<want;it++){const el=performance.now()-t0;if(el>500&&cands.length)break;if(el>1800)break;if(el>900&&e===1)e=2;
       const seg=[];for(let c=0;c<n;c++)for(let i=0;i<cap;i++)seg.push(c);shuffle(seg);const t=[];for(let i=0;i<n;i++)t.push(seg.slice(i*cap,i*cap+cap));for(let i=0;i<e;i++)t.push([]);
       if(t.some(x=>x.length&&x.every(c=>c===x[0]))||t.some(x=>x.length&&x[x.length-1]===x[x.length-2]&&x[x.length-2]===x[x.length-3]&&cap>3))continue;
-      const sol=wsSolve(t,cap,250);if(!sol)continue;const rp=wsRandPlay(t,cap,st>=9?24:6);cands.push({t,sol,rp})}
+      const sol=wsSolve(t,cap,150);if(!sol)continue;const rp=wsRandPlay(t,cap,st>=9?24:6);cands.push({t,sol,rp})}
     if(!cands.length)return null;
     cands.sort((a,b)=>a.rp.rate-b.rp.rate);const c=cands[0],best=Math.min(c.sol.length,c.rp.best),cols=shuffle([...WSC]).slice(0,n);
     const t=c.t.map(x=>x.map(v=>cols[v]));
@@ -1809,7 +1832,7 @@ GX.water={name:'물 색깔 맞추기',cat:'logic',hn:'다음 한 수',
     if(Q.sel===i){Q.sel=null;drawStage();return}
     const a=Q.sel,k=wsCanPour(Q.t,a,i,Q.cap);
     if(!k){tone([220],.1,.15,.1);fx('nope',420);mMsg(Q.t[i].length>=Q.cap?'그 병은 꽉 찼어요':'맨 위 색이 같을 때만 부을 수 있어요');Q.sel=null;drawStage();return}
-    const go=()=>{Q.busy=0;GX.water.pour(Q,a,i);Q.sel=null;Q.hm=null;tone([330,262,220],.06,.12,.1);drawStage();drawOpts();if(wsDone(Q.t,Q.cap)){if(Q.moves>Q.lim)Q.fails=(Q.fails||0)+1;gxWin()}};
+    const q=Q,go=()=>{if(Q!==q)return;Q.busy=0;GX.water.pour(Q,a,i);Q.sel=null;Q.hm=null;tone([330,262,220],.06,.12,.1);drawStage();drawOpts();if(wsDone(Q.t,Q.cap)){if(Q.moves>Q.lim)Q.fails=(Q.fails||0)+1;gxWin()}};
     const gEl=document.querySelector(`#stage .wst[data-c="${a}"]`);
     if(gEl&&gEl.animate&&motionOK()){Q.busy=1;const [x0,y0]=GX.water.tpos(Q,a),[x1,y1]=GX.water.tpos(Q,i),dir=x1>=x0?1:-1,tx=x1-dir*30,ty=y1-58;
       gEl.parentNode.appendChild(gEl);
@@ -1870,16 +1893,15 @@ GX.river={name:'강 건너기',cat:'logic',
     if(Q.boat.length>=Q.cap){mMsg(`배에는 ${Q.cap}개까지만 탈 수 있어요`);return}
     Q.boat.push(i);tone([600],.1,.04,.06);drawStage()},
   onOpt(b){const k=b.dataset.k;
-    if(k==='reset'){Object.assign(Q,{mask:0,f:0,boat:[],moves:0,hb:null});drawStage();drawOpts();return}
+    if(Q.busy)return;if(k==='reset'){Object.assign(Q,{mask:0,f:0,boat:[],moves:0,hb:null});drawStage();drawOpts();return}
     if(k==='go'){let nm=Q.mask;Q.boat.forEach(i=>nm^=1<<i);const bad=rvBad(Q,nm,Q.f);
       if(bad){Q.fails++;tone([220,165],.14,.3,.14);fx('nope',420);mMsg(`<b>앗! ${RVJ[Q.items[bad[0]]]||''} ${Q.items[bad[0]]}가 ${RVJ[Q.items[bad[1]]]||''} ${Q.items[bad[1]]}를 먹으려고 해요!</b> 다른 방법을 생각해 봐요`);return}
-      if(Q.busy)return;
-      const done=()=>{Q.busy=0;Q.mask=nm;Q.f=1-Q.f;Q.boat=[];Q.moves++;Q.hb=null;$('fb').innerHTML='';drawStage();drawOpts();
+      const q=Q,done=()=>{if(Q!==q)return;Q.busy=0;Q.mask=nm;Q.f=1-Q.f;Q.boat=[];Q.moves++;Q.hb=null;$('fb').innerHTML='';drawStage();drawOpts();
         if(Q.mask===(1<<Q.items.length)-1&&Q.f===1){if(Q.lim&&Q.moves>Q.lim)Q.fails=(Q.fails||0)+1;gxWin()}};
       tone([520,660],.07,.1,.1);const g=document.getElementById('rvboat'),dx=GX.river.bx(Q,1-Q.f)-GX.river.bx(Q,Q.f);
       if(g&&g.animate&&motionOK()){Q.busy=1;g.animate([{transform:'translate(0px,0px)'},{transform:`translate(${dx*.5}px,-4px)`},{transform:`translate(${dx}px,0px)`}],{duration:650,easing:'ease-in-out',fill:'forwards'});setTimeout(done,660)}else done()}},
   explain:Q=>`<p>${Q.moves}번 건너서 성공! 가장 짧게는 ${Q.min}번이에요</p>`,
-  hint(Q){const p=rvBFS(Q,Q.mask,Q.f);if(!p)return;Q.peek=1;Q.boat=[];Q.hb=p[0];drawStage();mMsg(p[0].length?`초록 테두리를 배에 태우고 건너 봐요`:'이번엔 혼자 건너 봐요')}};
+  hint(Q){if(Q.busy)return;const p=rvBFS(Q,Q.mask,Q.f);if(!p)return;Q.peek=1;Q.boat=[];Q.hb=p[0];drawStage();mMsg(p[0].length?`초록 테두리를 배에 태우고 건너 봐요`:'이번엔 혼자 건너 봐요')}};
 
 /* ---------- 논리: 물길 잇기 ---------- */
 const prot=m=>((m<<1)|(m>>3))&15;
@@ -2140,7 +2162,7 @@ GX.out={name:'블록 빼내기',cat:'logic',hn:'다음 한 수',
   onStage(){},
   onOpt(b){const k=b.dataset.k;if(bod||Q.fin)return;if(k==='reset'){Q.st=[...Q.s0];Q.hist=[];Q.moves=0}else if(k==='undo'&&Q.hist.length){Q.st=Q.hist.pop();Q.moves--}else return;Q.sel=Q.hm=null;tone([440],.1,.06,.08);$('fb').innerHTML='';drawStage();drawOpts()},
   explain:Q=>`<p>${Q.moves}번 만에 ${Q.L.pk?'주차장에서 빼냈어요!':'모두 내보냈어요!'}${Q.moves>Q.lim?` 다음엔 ${Q.lim}번 안에 도전!`:!Q.board&&Q.moves<=Q.min?' 가장 짧은 방법이에요!':!Q.board?` (가장 짧게는 ${Q.min}번)`:''}</p>`,
-  hint(Q){if(bod||Q.fin)return;const pk=Q.L.pk,w=pk?'자동차':'블록',r=pk?pkSolve(Q.L,Q.st):boSolve(Q.L,Q.st,{cap:8000,ms:350})||boSolve(Q.L,Q.st,{cap:40000,ms:1200,first:true});if(!r||!r.path.length){mMsg('지금은 힌트를 찾기 어려워요. 조금 옮기고 다시 눌러 봐요');return}
+  hint(Q){if(bod||Q.fin)return;const pk=Q.L.pk,w=pk?'자동차':'블록',r=pk?pkSolve(Q.L,Q.st,150000,2000):boSolve(Q.L,Q.st,{cap:8000,ms:350})||boSolve(Q.L,Q.st,{cap:40000,ms:1000,first:true});if(!r||!r.path.length){mMsg('지금은 힌트를 찾기 어려워요. 조금 옮기고 다시 눌러 봐요');return}
     Q.peek=1;Q.hm=r.path[0];Q.sel=null;drawStage();mMsg(Q.hm.to!=null?`반짝이는 ${w}${pk?'를':'을'} 점선 자리로 옮겨 줘요`:`반짝이는 ${w}${pk?'는':'은'} 지금 나갈 수 있어요`)}};
 let bod=null;
 function boTurn(prev){Q.hist.push(prev);Q.moves++;Q.hm=null;$('fb').className='fb';$('fb').innerHTML=''}
@@ -2298,14 +2320,17 @@ async function wLoad(key){
     const pw=(x1-x0)*.04+10,ph=(y1-y0)*.04+10,view=[x0-pw,y0-ph,x1-x0+2*pw,y1-y0+2*ph];
     items.forEach(c=>{if(!c.x&&Math.max(c.b[2]-c.b[0],c.b[3]-c.b[1])<view[2]*.012)c.x=1});
     return {items,ctx:WMAP.c.filter(c=>c.k!==id),view}}
-  if(!WCACHE[id]){const r=await fetch('map/'+id+'.json');if(!r.ok)throw new Error('map');WCACHE[id]=await r.json()}
+  if(!WCACHE[id]){WCACHE[id]=await wGet('map/'+id+'.json')}
   const D=WCACHE[id];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;D.p.forEach(c=>{x0=Math.min(x0,c.b[0]);y0=Math.min(y0,c.b[1]);x1=Math.max(x1,c.b[2]);y1=Math.max(y1,c.b[3])});const pad=Math.max(x1-x0,y1-y0)*.03;return {items:D.p.map(p=>({...p})),ctx:[],view:[x0-pad,y0-pad,x1-x0+2*pad,y1-y0+2*pad]}}
 let X=null,xd=null;
+const wGet=u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);return fetch(u,{signal:c.signal}).then(r=>{if(!r.ok)throw new Error('map');return r.json()}).finally(()=>clearTimeout(t))};
+let wTok=0;
 async function wOpen(key){
-  wReset();
+  const tk=++wTok;wReset();
   show('wexp');$('wxt').textContent=wTitle(key);$('wxst').innerHTML='<p class="wxload">지도를 펼치는 중…</p>';$('wxo').innerHTML='';$('wxfb').innerHTML='';
-  if(key==='N:KOR-'||/^N:KOR-/.test(key))try{if(!WCACHE.KOR){const r=await fetch('map/KOR.json');WCACHE.KOR=await r.json()}}catch(e){}
-  let M;try{M=await wLoad(key)}catch(e){$('wxst').innerHTML='<p class="wxload">지도를 불러오지 못했어요. 인터넷을 켜고 다시 열어 봐요</p>';return}
+  if(key==='N:KOR-'||/^N:KOR-/.test(key))try{if(!WCACHE.KOR){WCACHE.KOR=await wGet('map/KOR.json')}}catch(e){}
+  let M;try{M=await wLoad(key)}catch(e){if(tk!==wTok||$('wexp').hidden)return;X=null;$('wxst').innerHTML='<p class="wxload">지도를 불러오지 못했어요. 인터넷을 켜고 다시 열어 봐요</p>';return}
+  if(tk!==wTok||$('wexp').hidden)return;
   const W=wmS(),done=new Set(W.p[key]||[]);
   const pcs=M.items.map(c=>({c,col:hashC(c.i),pl:!!c.x||done.has(c.i),fixed:!!c.x,ch:wChildKey(key,c)}));
   W.t[key]=pcs.filter(p=>!p.fixed).length;save();
@@ -2425,7 +2450,7 @@ function wDone(){const W=wmS(),k=X.key,first=!W.c[k],n=X.pcs.filter(p=>!p.fixed)
   // 다시 채운 지도 보너스는 지도마다 하루 한 번만
   const bonus=first?3+Math.floor(n/2):again?Math.min(3,Math.floor(n/3)):0,g=earn(bonus),star=first||again;if(star)award();save();burst();tone([523,659,784,1047,1319],.1,.22,.2);
   const par=wParent(k);
-  setTimeout(()=>modal({av:avatar(S.lv,{island:1}),h:`${wTitle(k)} 완성!`,t:first?`${n}곳을 모두 채웠어요! 위 지도에서 금색으로 빛나요`:'또 한 번 다 채웠어요!',d:star?`별 +1${g?` · 코인 +${g}`:''}`:'오늘은 이 지도로 별·코인을 이미 받았어요. 연습은 얼마든지 좋아요!',b1:par?`${wTitle(par)} 지도로`:'좋아!',b2:'여기 더 보기',f1:par?()=>wOpen(par):null,f2:()=>wDraw()}),700);
+  setTimeout(()=>modal({av:avatar(S.lv,{island:1}),h:`${wTitle(k)} 완성!`,t:first?`${n}곳을 모두 채웠어요! 위 지도에서 금색으로 빛나요`:'또 한 번 다 채웠어요!',d:star?`별 +1${g?` · 코인 +${g}`:''}`:'오늘은 이 지도로 별·코인을 이미 받았어요. 연습은 얼마든지 좋아요!',b1:par?`${wTitle(par)} 지도로`:'좋아!',b2:'여기 더 보기',f1:par?()=>wOpen(par):null,f2:()=>{if(X)wDraw()}}),700);
   wDraw()}
 $('wxback').onclick=()=>{const p=X&&wParent(X.key);if(p)wOpen(p);else{X=null;show('home')}};
 $('wxhome').onclick=()=>{X=null;show('home')};
@@ -2507,7 +2532,7 @@ const MILE={out:{3:'ㄱ자 블록',10:'바둑판 대탈출!',15:'주차장 맛�
  pairs:{21:'카드 36장',29:'카드 42장'},simon:{21:'더 길게, 더 빠르게'},diff:{21:'더 많은 그림',27:'다른 곳 10군데 이상'},flash:{23:'7×7 판',29:'8×8 판'}};
 
 let ac=null;
-function tone(fs,gap=.12,len=.26,vol=.18){if(!S.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t0=ac.currentTime;
+function tone(fs,gap=.12,len=.26,vol=.18){if(!S.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running'){ac.resume().catch(()=>{});if(ac.currentTime>0)return}const t0=ac.currentTime;
   fs.forEach((f,i)=>{const t=t0+i*gap;[[f,'triangle',vol*.6],[f*2,'sine',vol*.16]].forEach(([fr,ty,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=fr;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+len+.05)})})}catch(e){}}
 function burst(){const el=$('cf'),cols=['#ff5b4f','#3d8ef0','#ffd23f','#25ad57','#a66bff','#ff8a3d'];
   for(let i=0;i<34;i++){const s=document.createElement('i');s.className=pick(['','c','r']);s.style.left=Math.random()*100+'vw';s.style.background=pick(cols);s.style.setProperty('--dx',(Math.random()*30-15).toFixed(1)+'vw');s.style.setProperty('--rot',R(-720,720)+'deg');s.style.animationDuration=(1.2+Math.random()*.7).toFixed(2)+'s';s.style.animationDelay=(Math.random()*.35).toFixed(2)+'s';el.appendChild(s);setTimeout(()=>s.remove(),2600)}}
@@ -2539,6 +2564,7 @@ function drawHome(){
   $('snd').textContent=S.sound?'소리 켬':'소리 끔';$('vce').textContent=S.voice===false?'읽어 주기 끔':'읽어 주기 켬';$('vce').hidden=!canSay();
   $('trialBtn').textContent=trial?'체험 모드 켬':'체험 모드 끔';$('trialBtn').setAttribute('aria-pressed',trial);
   $('trial').hidden=!trial;
+  {let a=[];try{a=JSON.parse(localStorage.getItem(ELOG)||'[]')}catch(e){}$('elog').hidden=!a.length;$('elog').textContent=a.length?'최근 오류 기록: '+a.slice(-3).reverse().join(' / '):''}
 }
 function drawHud(){$('coin').innerHTML=COIN_SVG+' '+S.coin.bal.toLocaleString('ko-KR');$('mini').innerHTML=avatar(S.lv,{head:1});$('gLv').textContent='Lv.'+S.lv;$('gXp').innerHTML=bar();$('star').innerHTML=`<em>★</em> ${S.stars}${combo>=2?`<small>연속 ${combo}</small>`:''}`}
 let curCat=null,Dly=false,curNew=false,qT0=0;
@@ -2644,10 +2670,27 @@ function drawOpts(){
   else if(G==='match'){const mv=moved(Q);o.className='opts mopt';o.innerHTML=`<div class="mstat">옮긴 성냥 <b>${mv}</b> / ${Q.M}개</div><button class="opt sm bk" data-m="reset">처음으로</button>`}
   else{o.className='opts bld';o.innerHTML=`<button class="opt sm bk" data-m="add" aria-pressed="${Q.mode==='add'}">+ 쌓기</button><button class="opt sm bk" data-m="del" aria-pressed="${Q.mode==='del'}">− 빼기</button><button class="opt sm bk" data-m="clr">다시</button>`}
 }
-function newQ(){
-  solved=false;tries=0;hint=false;rotDeg=0;const st0=stage(G),st=effSt(G,st0);let q='',sub='',hn=HINT[G];
+// 오류 기록(부모 메뉴에서 볼 수 있어요)
+const ELOG='blockisland_err';
+function logErr(m){try{const a=JSON.parse(localStorage.getItem(ELOG)||'[]');a.push(`${ymd()} ${new Date().toTimeString().slice(0,5)} ${$('game').hidden?'':`${GNAME[G]} ${stage(G)}단계 `}${String(m).slice(0,160)}`);localStorage.setItem(ELOG,JSON.stringify(a.slice(-10)))}catch(_){}}
+let errT=0;
+function onErr(m){logErr(m);if(Date.now()-errT<1500)return;errT=Date.now();
+  try{dropDrags();wReset();if(Q)Q.busy=false;if(!$('game').hidden&&!solved){drawStage();mMsg("앗, 잠깐 멈췄어요. 이어서 하거나 '다른 문제'를 눌러요")}}catch(_){}}
+addEventListener('error',e=>{if(e.message)onErr(e.message+' @'+(e.lineno||''))});
+addEventListener('unhandledrejection',e=>onErr(e.reason&&e.reason.message||e.reason));
+// 문제 만들기에 실패하면 한두 단계 쉬운 문제로 다시 만들어요
+function newQ(){dropDrags();const t0=performance.now();
+  for(let k=0;k<4;k++)try{makeQ(k*2);const ms=performance.now()-t0;if(ms>3000)logErr(`문제 만들기 ${Math.round(ms/1000)}초`);return}catch(e){logErr(e.message);S.plays[G]=Math.max(0,(S.plays[G]||1)-1)}
+  show('home')}
+// 계산이 오래 걸리는 게임은 '만드는 중'을 먼저 보여 줘요
+const HEAVY=new Set(['push','water','tri']);let making=0,mkN=0;
+function goQ(){if(!HEAVY.has(G)){making=0;newQ();return}
+  const tk=making=++mkN,g=G;dropDrags();solved=true;unlock();clearInterval(tgIv);$('game').classList.remove('done');$('stage').innerHTML='<p class="wxload">문제를 만드는 중…</p>';$('opts').innerHTML='';$('fb').innerHTML='';$('q').textContent=GNAME[g];$('sub').textContent='';
+  setTimeout(()=>{if(tk!==making)return;making=0;if(G===g&&!$('game').hidden)newQ()},40)}
+function makeQ(dn){
+  solved=false;tries=0;hint=false;rotDeg=0;const st0=stage(G),st=Math.max(1,effSt(G,st0)-dn);let q='',sub='',hn=HINT[G];
   curNew=!S.plays[G];S.plays[G]=(S.plays[G]||0)+1;qT0=performance.now();
-  if(GX[G]){let gq=null;for(let s2=st;s2>=1&&!gq;s2--)gq=GX[G].gen(s2);Q=gq;q=Q.q;sub=Q.sub;hn=GX[G].hn||'힌트'}
+  if(GX[G]){let gq=null;for(let s2=st;s2>=1&&!gq;s2--)gq=GX[G].gen(s2);if(!gq)throw new Error('문제를 만들지 못했어요');Q=gq;q=Q.q;sub=Q.sub;hn=GX[G].hn||'힌트'}
   else if(G==='count'){const [n,mh,a,b]=CT[st];const h=genH(n,mh,a,b);Q={h,mh,ans:total(h)};Q.opts=numOpts(Q.ans,st).map(v=>({v,ok:v===Q.ans}));
     q='블록은 모두 몇 개?';sub=mh>1?'아래에 숨은 블록도 있어요!':'하나씩 짚으며 세어 봐요';}
   else if(G==='shadow'){
@@ -2851,8 +2894,8 @@ $('hint').onclick=()=>{
     else mMsg('주사위에서 붙어 있는 두 칸은 전개도를 접었을 때도 붙어야 해요');
     return}
   if(G==='tangram'){if(solved)return;Q.peek=1;hint=true;drawStage();mMsg('반짝이는 점선 자리에 맞는 조각을 찾아 돌려 봐요');return}
-  if(G==='push'){if(solved)return;const ck=[...Q.boxes].sort((a,b)=>a-b).join(),pm=(Q.path||[]).find(x=>x.key===ck&&skReach(Q.m,Q.boxes,Q.p).has(x.mv.stand)),sol=pm?[pm.mv]:skSolve(Q.m,Q.boxes,Q.p,60000);
-    if(!sol){mMsg('지금 상태로는 풀 수 없어요. 되돌리기나 처음부터를 눌러요');return}
+  if(G==='push'){if(solved)return;const ck=[...Q.boxes].sort((a,b)=>a-b).join(),pm=(Q.path||[]).find(x=>x.key===ck&&skReach(Q.m,Q.boxes,Q.p).has(x.mv.stand)),sol=pm?[pm.mv]:skSolve(Q.m,Q.boxes,Q.p,80000);
+    if(!sol||!sol.length){mMsg('여기서는 길을 찾기 어려워요. 되돌리기나 처음부터를 눌러요');return}
     Q.peek=1;Q.hintM=sol[0];drawStage();mMsg('반짝이는 칸에 서서 초록 화살표 쪽으로 상자를 밀어 봐요');return}
   if(G==='maze'){if(solved)return;Q.peek=1;
     const from=Q.mode==='trace'?Q.path[Q.path.length-1]:Q.s,tg=Q.gem!=null&&Q.mode!=='trace'?Q.gem:Q.g;
@@ -2924,7 +2967,7 @@ $('stage').addEventListener('pointerdown',e=>{if(G!=='maze'||solved||Q.mode!=='t
 $('stage').addEventListener('pointermove',e=>{if(mzd&&G==='maze')mzTrace(mzCellAt(e))});
 $('stage').addEventListener('pointerup',()=>{mzd=false});$('stage').addEventListener('pointercancel',()=>{mzd=false});
 let pzd=null;
-function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function svgPt(svg,e){const p=svg.createSVGPoint(),m=svg.getScreenCTM();if(!m||!(m.a*m.d-m.b*m.c)){p.x=p.y=-1e5;return p}p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse())}
 $('stage').addEventListener('pointerdown',e=>{
   if(G!=='puzzle'||solved)return;const g=e.target.closest('.pc');if(!g)return;
   e.preventDefault();const svg=g.ownerSVGElement,i=+g.dataset.p,p=Q.pcs[i],pt=svgPt(svg,e),[px,py]=pzPos(p);
@@ -2958,23 +3001,23 @@ function pzEnd(e,cancel){
 }
 $('stage').addEventListener('pointerup',e=>pzEnd(e,false));
 $('stage').addEventListener('pointercancel',e=>pzEnd(e,true));
-$('next').onclick=()=>{if(solved){if(Date.now()-doneT<450)return;window.scrollTo(0,0)}if(fails>=3){rest();return}
+$('next').onclick=()=>{if(making)return;if(solved){if(Date.now()-doneT<450)return;window.scrollTo(0,0)}if(fails>=3){rest();return}
   if(Dly&&solved){S.daily.idx++;save();
     if(S.daily.idx>=3){S.daily.done=true;S.stamps=(S.stamps||0)+1;S.stars+=2;const dc=earn(20);save();Dly=false;burst();tone([523,659,784,1047,1319],.1,.22,.2);modal({av:avatar(S.lv,{island:1}),h:'오늘의 도전 완료!',t:`도장 쾅! 지금까지 도장 ${S.stamps}개`,d:'보너스 별 +2'+(dc?` · 코인 +${dc}`:''),b1:'홈으로',f1:()=>show('home')});return}
     G=S.daily.list[S.daily.idx]}
-  newQ()};
+  goQ()};
 function rest(){
   fails=0;let n=10;
-  modal({av:avatar(S.lv,{island:1}),h:'잠깐 쉬어 가요',t:'천천히 생각하는 사람이 진짜 블록 박사!',d:'숨을 크게 쉬고, 다음 문제는 손가락으로 하나씩 짚으며 풀어 봐요',b1:`${n}`,f1:newQ});
+  modal({av:avatar(S.lv,{island:1}),h:'잠깐 쉬어 가요',t:'천천히 생각하는 사람이 진짜 블록 박사!',d:'숨을 크게 쉬고, 다음 문제는 손가락으로 하나씩 짚으며 풀어 봐요',b1:`${n}`,f1:goQ});
   const b=$('m1');b.disabled=true;
   const iv=setInterval(()=>{n--;if(n>0)b.textContent=`${n}`;else{clearInterval(iv);b.disabled=false;b.textContent='다시 도전!'}},1000);
 }
-$('back').onclick=()=>{unlock();tgTk++;clearInterval(tgIv);if(Dly||!curCat){Dly=false;show('home')}else show('catv')};
+$('back').onclick=()=>{making=0;dropDrags();unlock();tgTk++;clearInterval(tgIv);if(Dly||!curCat){Dly=false;show('home')}else show('catv')};
 $('cback').onclick=()=>show('home');
 $('isles').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;if(b.dataset.cat==='world'){wOpen('W');return}curCat=b.dataset.cat;show('catv')});
 $('quest').addEventListener('click',e=>{if(!e.target.closest('#chest')||!S.quest||S.quest.chest!==1)return;S.quest.chest=2;S.stars+=3;S.gems++;const qc=earn(15);save();tone([523,659,784,1047,1319],.07,.3,.2);burst();
   modal({av:'<svg viewBox="0 0 80 64" aria-hidden="true"><rect x="8" y="26" width="64" height="34" rx="5" fill="#c98a4e" stroke="#1b1f2e" stroke-width="3"/><path d="M8 26q0-20 32-20t32 20z" fill="#e2ad72" stroke="#1b1f2e" stroke-width="3"/><rect x="34" y="22" width="12" height="16" rx="3" fill="#ffd23f" stroke="#1b1f2e" stroke-width="2.5"/><path d="M14 4l4 8M40 0v8M66 4l-4 8" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/></svg>',h:'보물상자 열기!',t:'별 +3 · 보석 +1'+(qc?` · 코인 +${qc}`:''),d:'오늘의 퀘스트를 모두 끝냈어요. 내일 또 새로운 퀘스트가 와요!'});drawHome()});
-$('daily').addEventListener('click',e=>{if(!e.target.closest('#dgo'))return;ensureDaily();if(S.daily.done)return;Dly=true;curCat=null;G=S.daily.list[S.daily.idx];show('game');newQ()});
+$('daily').addEventListener('click',e=>{if(!e.target.closest('#dgo'))return;ensureDaily();if(S.daily.done)return;Dly=true;curCat=null;G=S.daily.list[S.daily.idx];show('game');goQ()});
 
 /* ================= 이벤트 게임 ================= */
 let E=null;
@@ -3094,7 +3137,7 @@ $('eb').addEventListener('click',e=>{
 $('eback').onclick=()=>show('home');
 
 /* ================= 홈 버튼들 ================= */
-$('games').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;Dly=false;G=b.dataset.g;show('game');newQ()});
+$('games').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;Dly=false;G=b.dataset.g;show('game');goQ()});
 $('evb').onclick=()=>{if(S.pend)startEvent(evType(S.pend),evCyc(S.pend),false,S.pend)};
 $('tros').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=S.tro[+b.dataset.t];if(t)startEvent(t.t,evCyc(t.lv),true,t.lv)});
 $('stc').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const g=b.dataset.g;S.sk[g]=Math.max(1,Math.min(999,Math.floor(S.sk[g])+ +b.dataset.a));save();drawHome()});
@@ -3243,7 +3286,7 @@ function bcFinish(){bcClear();const a={d:ymd(),age:BC.age,form:BC.form,mr:BC.mr,
   $('tstc').innerHTML=`<div class="tin"><h2>두뇌 체크 끝! 수고했어요</h2><p>${trial?'체험 모드라 결과는 저장하지 않았어요.':'별 +5를 받았어요.'}</p>${BC_SUB.map(k=>`<div class="rdom"><span class="rdn" style="color:${BC_META[k].col}">${BC_META[k].name}</span><i class="rbar"><i style="width:${sc[k]}%;background:${BC_META[k].col}"></i></i><b>${sc[k]}점</b><span class="rsub">${BC_META[k].raw(a)}</span></div>`).join('')}<button class="bk dgo" id="tdone">성장 리포트 보기</button></div>`}
 
 load();if(!S.plays.water&&(S.sk.water||1)<=1&&S.sk.hanoi>1){S.sk.water=Math.floor(S.sk.hanoi);save()}drawHome();
-if(/selftest/.test(location.search)){window.__X=()=>X;window.__wZ=()=>wZ();window.__wOpen=wOpen;window.__xd=()=>xd;window.__q=()=>Q;window.__t={fold,NETS,vOK,NORM,tgAtoms,tgShape,TG_SQUARE,skSolve,GX,sdLogic,GMAX,stage};window.__play=(g,st)=>{G=g;S.sk[g]=st;Dly=false;show('game');newQ();return Q};window.__S=()=>S;window.__bc=()=>BC;window.__bcx={pkey:c=>pkey(c),norm:c=>norm(c)}}
+if(/selftest/.test(location.search)){window.__X=()=>X;window.__wZ=()=>wZ();window.__wOpen=wOpen;window.__xd=()=>xd;window.__q=()=>Q;window.__t={fold,NETS,vOK,NORM,tgAtoms,tgShape,TG_SQUARE,skSolve,GX,sdLogic,GMAX,stage};window.__play=(g,st)=>{G=g;S.sk[g]=st;Dly=false;show('game');newQ();return Q};window.__S=()=>S;window.__bc=()=>BC;window.__drag=()=>({bod:!!bod,any:dragOn()});window.__mk={skQ,triBuild,triNorm,triRot,triFlip,skReach,onErr};window.__bcx={pkey:c=>pkey(c),norm:c=>norm(c)}}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
