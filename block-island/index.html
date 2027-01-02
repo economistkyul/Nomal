@@ -358,6 +358,15 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 .row button{min-height:54px;font-size:19px}
 #hint{flex:1}#next{flex:1.4;background:#3d8ef0;color:#fff}
 #next.go{background:var(--ok)}
+/* 문제를 끝내면 '다음' 줄이 화면 아래에 딱 붙어서 스크롤 없이 바로 눌러요 */
+#nmsg{display:none}
+#game.done .row{position:fixed;left:0;right:0;bottom:0;z-index:12;margin:0;justify-content:center;align-items:center;gap:14px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:3px solid var(--line);animation:nbar .25s ease-out}
+#game.done #hint{display:none}
+#game.done #nmsg{display:block;white-space:nowrap;font-family:"Black Han Sans";font-size:24px;line-height:1.15;color:var(--ok)}
+#game.done #nmsg.bad{color:var(--acc)}
+#game.done #next{flex:0 1 340px;min-height:60px;font-size:24px}
+#game.done{padding-bottom:96px}
+@keyframes nbar{from{transform:translateY(100%)}}
 @media(max-width:700px){.play{grid-template-columns:minmax(0,1fr)}.opts:not(.pic):not(.bld):not(.pic4):not(.mzo):not(.mopt):not(.mopt2){grid-template-columns:repeat(4,minmax(0,1fr))}.stage svg{max-height:38vh}}
 .plus{position:fixed;font-family:"Black Han Sans";font-size:32px;color:var(--gold);-webkit-text-stroke:1.5px #1b1f2e;animation:upf 1.1s ease-out forwards;pointer-events:none;z-index:15}
 @keyframes upf{to{transform:translateY(-70px);opacity:0}}
@@ -385,7 +394,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-
 <h2 class="q" id="q"></h2><p class="sub" id="sub"></p>
 <div class="play" id="play"><div class="stage" id="stage"></div>
 <div><div class="think" id="think" hidden></div><div class="opts" id="opts"></div><div class="fb" id="fb" aria-live="polite"></div>
-<div class="row"><button class="bk" id="hint">힌트</button><button class="bk" id="next">다른 문제</button></div></div></div>
+<div class="row"><b id="nmsg" aria-hidden="true"></b><button class="bk" id="hint">힌트</button><button class="bk" id="next">다른 문제</button></div></div></div>
 </div>
 </section>
 
@@ -2675,7 +2684,7 @@ function newQ(){
   $('play').classList.toggle('full',['water','out','tri','puzzle','tangram','diff','pattern','paper','target','river'].includes(G)||(G==='sudoku'&&Q.n>=8)||(G==='nono'&&Q.n>=11)||(G==='pairs'&&Q.cw>=7));
   $('stg').textContent=(Dly?`오늘의 도전 ${S.daily.idx+1}/3 · `:'')+`${GNAME[G]} ${stLabel(G)}`;
   $('q').textContent=q;$('sub').textContent=sub;if(G!==saidG){saidG=G;sayBtn=$('sayQ');speak(q+'. '+sub)}$('hint').textContent=hn;
-  $('next').textContent='다른 문제';$('next').classList.remove('go');
+  $('next').textContent='다른 문제';$('next').classList.remove('go');$('game').classList.remove('done');
   $('fb').className='fb';$('fb').innerHTML='';
   drawStage();drawOpts();drawHud();fx('enter',520);
   if(G==='count'||G==='shadow'||G==='rotate'||G==='net'||(GX[G]&&GX[G].choice))lockOpts(st<=5?2000:st<=12?3000:4000,'잘 보는 시간');else unlock();
@@ -2716,9 +2725,13 @@ function win(){
   const ex=explain();
   $('fb').className='fb good';
   $('fb').innerHTML=`<div class="big">${first?pick(['정답!','최고야!','우와, 맞았어!','블록 박사!']):'찾았어요'}</div>${up?`<span class="up">단계 업! ${stage(G)}단계</span>${stage(G)===GMAX[G]+1?'<span class="up">마스터 단계 도착! 이제 가장 어려운 문제들이 섞여 나와요</span>':MILE[G]&&MILE[G][stage(G)]?`<span class="up">새 도전 — ${MILE[G][stage(G)]}</span>`:''}`:''}${bonus}${first?'':G==='tangram'&&Q.late?'<p class="note">모래시계보다 늦었지만 끝까지 해냈어요! 다음엔 시간 안에 도전!</p>':'<p class="note">다시 생각해서 찾았어요! 별은 한 번에 맞히면 받아요</p>'}${ex}`;
-  $('next').textContent='다음 ▶';$('next').classList.add('go');
+  nextBar();
   document.querySelectorAll('#opts .opt[data-i]').forEach(b=>b.disabled=true);
 }
+// 끝난 뒤 '다음' 줄을 화면 아래에 붙이기. 막 누르던 손가락에 바로 넘어가지 않게 잠깐 기다려요
+let doneT=0;
+function nextBar(){const b=$('fb').querySelector('.big'),m=$('nmsg');m.textContent=b?b.textContent:'';m.className=$('fb').classList.contains('bad')?'bad':'';
+  $('next').textContent='다음 ▶';$('next').classList.add('go');$('game').classList.add('done');doneT=Date.now()}
 function giveUp(){
   if(!trial){const t=S.stats[G]||(S.stats[G]={n:0,f:0,t:0,g:0});t.g=(t.g||0)+1}
   solved=true;unlock();S.sk[G]=Math.max(1,S.sk[G]-.5);combo=0;fails++;save();drawHud();
@@ -2729,7 +2742,7 @@ function giveUp(){
   const ex=explain();
   $('fb').className='fb bad';
   $('fb').innerHTML=`<div class="big">정답은 이거예요</div><p>기회를 다 썼어요. 천천히 짚어 보며 생각하면 맞힐 수 있어요!</p>${ex}`;
-  $('next').textContent='다음 ▶';$('next').classList.add('go');
+  nextBar();
 }
 function explain(){
   let ex='';
@@ -2945,7 +2958,7 @@ function pzEnd(e,cancel){
 }
 $('stage').addEventListener('pointerup',e=>pzEnd(e,false));
 $('stage').addEventListener('pointercancel',e=>pzEnd(e,true));
-$('next').onclick=()=>{if(fails>=3){rest();return}
+$('next').onclick=()=>{if(solved){if(Date.now()-doneT<450)return;window.scrollTo(0,0)}if(fails>=3){rest();return}
   if(Dly&&solved){S.daily.idx++;save();
     if(S.daily.idx>=3){S.daily.done=true;S.stamps=(S.stamps||0)+1;S.stars+=2;const dc=earn(20);save();Dly=false;burst();tone([523,659,784,1047,1319],.1,.22,.2);modal({av:avatar(S.lv,{island:1}),h:'오늘의 도전 완료!',t:`도장 쾅! 지금까지 도장 ${S.stamps}개`,d:'보너스 별 +2'+(dc?` · 코인 +${dc}`:''),b1:'홈으로',f1:()=>show('home')});return}
     G=S.daily.list[S.daily.idx]}
